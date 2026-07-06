@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Customer Reviews — bloomsbyVisaka</title>
+<meta name="description" content="Read real reviews from customers who celebrated with bloomsbyVisaka handcrafted Indian wedding garlands, bridal bouquets, gajra and floral jewellery." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1B3A8F; --blue-deep:#13286A; --red:#C8202E; --red-lt:#E2515E;
+    --blush:#EAF0FB; --cream:#F4F6FA; --ink:#23262E; --muted:#646A77;
+    --line:rgba(27,58,143,.16); --shadow:0 22px 48px -26px rgba(19,40,106,.42);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:#fff;color:var(--ink);font-family:"Poppins",sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 26px;}
+  .eyebrow{display:block;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--red);margin:0 0 .9rem;}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;border:none;font-family:inherit;font-size:.95rem;font-weight:500;text-decoration:none;padding:.78rem 1.6rem;border-radius:999px;transition:transform .2s,background .2s;}
+  .btn.solid{background:var(--blue);color:#fff;}
+  .btn.solid:hover{background:#2A4FA6;transform:translateY(-1px);}
+  .btn.ghost{background:transparent;color:var(--blue);border:1.6px solid var(--blue);}
+  .btn.ghost:hover{background:var(--blue);color:#fff;}
+
+  header.bar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .logo{font-family:"Poppins",sans-serif;font-weight:600;font-size:1.46rem;text-decoration:none;}
+  .logo .b1{color:var(--blue);} .logo .b2{color:var(--red);}
+  nav.links{display:flex;align-items:center;gap:.4rem;}
+  nav.links a{text-decoration:none;font-size:.95rem;color:var(--ink);padding:.5rem .95rem;border-radius:999px;transition:background .2s;}
+  nav.links a:hover{color:var(--blue);}
+  nav.links a.here{background:var(--blush);color:var(--blue);font-weight:500;}
+  nav.links .btn{margin-left:.5rem;}
+
+  /* HERO STRIP */
+  .hero-strip{background:linear-gradient(135deg,#16306E 0%,#2A4FA6 100%);padding:60px 0;}
+  .hero-strip .eyebrow{color:#fca5a5;}
+  .hero-strip h1{font-size:clamp(2.2rem,5vw,3.6rem);color:#fff;margin:.2rem 0 .8rem;}
+  .hero-strip p{color:#cbd5e1;max-width:52ch;font-size:1.05rem;}
+  .rating-summary{display:flex;align-items:center;gap:1.2rem;margin-top:1.4rem;flex-wrap:wrap;}
+  .big-star{font-size:2.4rem;color:#e9c46a;line-height:1;}
+  .rating-num{font-family:"Cormorant Garamond",serif;font-size:3rem;font-weight:700;color:#fff;line-height:1;}
+  .rating-info{color:#cbd5e1;font-size:.9rem;}
+  .rating-info strong{color:#fff;}
+
+  /* FILTERS */
+  .filter-bar{background:var(--cream);border-bottom:1px solid var(--line);padding:18px 0;}
+  .filter-bar .wrap{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;}
+  .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:.45rem 1.1rem;border-radius:999px;font-size:.88rem;font-family:inherit;cursor:pointer;transition:all .18s;}
+  .chip:hover{border-color:var(--red);}
+  .chip[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue);}
+  .filter-label{font-size:.83rem;font-weight:600;color:var(--muted);margin-right:.2rem;}
+
+  /* REVIEWS GRID */
+  .reviews-wrap{padding:60px 0;}
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;}
+  .review-card{background:var(--cream);border-radius:16px;padding:28px 28px 24px;border:1px solid var(--line);display:flex;flex-direction:column;gap:.8rem;}
+  .review-stars{display:flex;gap:3px;}
+  .review-stars span{font-size:1.15rem;color:#e9c46a;}
+  .review-card blockquote{margin:0;font-size:.97rem;color:#4a423c;line-height:1.7;font-style:italic;flex:1;}
+  .review-card blockquote::before{content:'"';font-size:1.8rem;color:var(--red);opacity:.4;line-height:0;vertical-align:-.5rem;margin-right:.15rem;}
+  .review-meta{display:flex;align-items:center;gap:.65rem;padding-top:.6rem;border-top:1px solid var(--line);}
+  .review-avatar{width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;font-size:.9rem;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;}
+  .review-meta .name{font-weight:600;font-size:.9rem;color:var(--ink);}
+  .review-meta .product{font-size:.8rem;color:var(--muted);}
+
+  .empty{text-align:center;color:var(--muted);font-style:italic;padding:4rem 0;grid-column:1/-1;}
+  .loading-msg{text-align:center;color:var(--muted);padding:4rem 0;grid-column:1/-1;}
+
+  /* WRITE A REVIEW */
+  .write-section{background:var(--blush);padding:64px 0;}
+  .form-wrap{background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px;max-width:720px;}
+  .form-wrap h2{font-size:2rem;color:var(--blue);margin:.2rem 0 .4rem;}
+  .form-wrap .sub{color:var(--muted);font-size:.9rem;margin-bottom:1.6rem;}
+  .ok-msg{display:none;background:var(--blush);border:1.5px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1rem;color:var(--blue);font-size:.9rem;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px;color:var(--ink);}
+  .field input,.field textarea,.field select{width:100%;padding:.75rem 1rem;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:.95rem;}
+  .field textarea{min-height:120px;resize:vertical;}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent;}
+  .star-input{display:flex;gap:6px;margin-bottom:20px;}
+  .star-input label{font-size:2rem;cursor:pointer;color:#d1d5db;transition:color .15s;line-height:1;}
+  .star-input input{display:none;}
+  .star-input label:hover,.star-input label.on{color:#e9c46a;}
+  .err{color:#b21f33;font-size:.85rem;}
+
+  footer{background:var(--blue-deep);color:#F3D9D0;padding:50px 0 36px;}
+  footer .cols{display:flex;flex-wrap:wrap;gap:44px;justify-content:space-between;}
+  footer .logo .b1{color:#fff;} footer .logo .b2{color:var(--red-lt);}
+  footer p{color:#E4BEB3;}
+  footer .col h4{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red-lt);margin:0 0 .9rem;}
+  footer .col a,footer .col p{display:block;font-size:.9rem;margin:.3rem 0;color:#E4BEB3;text-decoration:none;}
+  footer .col a:hover{color:#fff;}
+  footer .legal{border-top:1px solid rgba(255,255,255,.14);margin-top:34px;padding-top:18px;font-size:.82rem;color:#C79A90;}
+
+  @media(max-width:880px){nav.links a:not(.btn){display:none;}}
+  @media(max-width:560px){.two{grid-template-columns:1fr;}.form-wrap{padding:24px 20px;}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="b1">bloomsby</span><span class="b2">Visaka</span></a>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="/#catalog">Collection</a>
+      <a class="here" href="/testimonials.html">Reviews</a>
+      <a href="/#mission">About</a>
+      <a href="/#enquiry">Contact</a>
+      <a class="btn solid" href="/#enquiry">Send an enquiry</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero-strip">
+  <div class="wrap">
+    <span class="eyebrow">Customer testimonials</span>
+    <h1>What our customers say</h1>
+    <p>Real reviews from families across the USA who trusted bloomsbyVisaka for their weddings, poojas and celebrations.</p>
+    <div class="rating-summary" id="rating-summary" style="display:none;">
+      <div class="big-star">★</div>
+      <div class="rating-num" id="avg-rating">—</div>
+      <div class="rating-info">
+        <strong id="total-reviews">—</strong> verified reviews<br>
+        Average customer rating
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORY FILTER -->
+<div class="filter-bar">
+  <div class="wrap">
+    <span class="filter-label">Filter:</span>
+    <button class="chip" aria-pressed="true" data-cat="All">All</button>
+    <button class="chip" aria-pressed="false" data-cat="Wedding">Wedding</button>
+    <button class="chip" aria-pressed="false" data-cat="Bridal">Bridal</button>
+    <button class="chip" aria-pressed="false" data-cat="Bridal Bouquets">Bridal Bouquets</button>
+    <button class="chip" aria-pressed="false" data-cat="Gajra/Gajre/Bracelet">Gajra/Gajre/Bracelet</button>
+    <button class="chip" aria-pressed="false" data-cat="Floral Jewellery">Floral Jewellery</button>
+    <button class="chip" aria-pressed="false" data-cat="Corsages">Corsages</button>
+    <button class="chip" aria-pressed="false" data-cat="Boutonnieres">Boutonnieres</button>
+    <button class="chip" aria-pressed="false" data-cat="Pooja & Festival">Pooja &amp; Festival</button>
+    <button class="chip" aria-pressed="false" data-cat="Tanjore Art">Tanjore Art</button>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews-wrap">
+  <div class="wrap">
+    <div class="reviews-grid" id="reviews-grid">
+      <p class="loading-msg">Loading reviews…</p>
+    </div>
+  </div>
+</section>
+
+<!-- WRITE A REVIEW -->
+<section class="write-section" id="write-review">
+  <div class="wrap">
+    <div class="form-wrap">
+      <span class="eyebrow">Share your experience</span>
+      <h2>Write a review</h2>
+      <p class="sub">Ordered from us? We'd love to hear how your celebration went. Reviews appear after approval.</p>
+      <div class="ok-msg" id="okMsg">🌸 Thank you! Your review will appear on this page once approved.</div>
+      <div class="two">
+        <div class="field"><label for="rv-name">Your name *</label><input id="rv-name" type="text" placeholder="e.g. Priya S." autocomplete="name" /></div>
+        <div class="field">
+          <label for="rv-product">Which item?</label>
+          <select id="rv-product"><option value="">— select a product (optional) —</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Your rating *</label>
+        <div class="star-input" id="star-input" role="radiogroup" aria-label="Rating">
+          <input type="radio" name="r" id="s1" value="1"><label for="s1" title="1 star">★</label>
+          <input type="radio" name="r" id="s2" value="2"><label for="s2" title="2 stars">★</label>
+          <input type="radio" name="r" id="s3" value="3"><label for="s3" title="3 stars">★</label>
+          <input type="radio" name="r" id="s4" value="4"><label for="s4" title="4 stars">★</label>
+          <input type="radio" name="r" id="s5" value="5" checked><label for="s5" title="5 stars">★</label>
+        </div>
+      </div>
+      <div class="field"><label for="rv-text">Your review *</label><textarea id="rv-text" placeholder="Tell us about your experience — the occasion, how the flowers looked, your overall impression…"></textarea></div>
+      <button class="btn solid" id="submitBtn" type="button">Submit review</button>
+      <p class="err" id="errMsg" style="margin-top:.6rem;"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div class="col" style="max-width:28ch;">
+        <a class="logo" href="/"><span class="b1">bloomsby</span><span class="b2">Visaka</span></a>
+        <p style="margin-top:.8rem;">Handcrafted Indian wedding &amp; pooja garlands, made to order and shipped across the USA.</p>
+      </div>
+      <div class="col">
+        <h4>Contact</h4>
+        <a href="tel:+19196028947">(919) 602-8947</a>
+        <a href="mailto:soundaryas@bloomsbyvisaka.com">soundaryas@bloomsbyvisaka.com</a>
+      </div>
+      <div class="col">
+        <h4>Explore</h4>
+        <a href="/">Home</a>
+        <a href="/#catalog">Collection</a>
+        <a href="/testimonials.html">All reviews</a>
+        <a href="/#enquiry">Send an enquiry</a>
+        <a href="/return-policy.html">Return Policy</a>
+      </div>
+    </div>
+    <div class="legal">© <span id="yr"></span> Soundaryas LLC. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  let allReviews = [];
+  let activeFilter = 'All';
+  let productNames = [];
+
+  /* ── LOAD REVIEWS ── */
+  async function loadReviews() {
+    try {
+      const r = await fetch('/.netlify/functions/api/reviews');
+      allReviews = await r.json();
+      renderReviews();
+      renderSummary();
+    } catch(e) {
+      document.getElementById('reviews-grid').innerHTML = '<p class="loading-msg">Could not load reviews right now.</p>';
+    }
+  }
+
+  function renderSummary() {
+    if (!allReviews.length) return;
+    const avg = (allReviews.reduce((s,r) => s + (r.rating||5), 0) / allReviews.length).toFixed(1);
+    document.getElementById('avg-rating').textContent  = avg;
+    document.getElementById('total-reviews').textContent = allReviews.length;
+    document.getElementById('rating-summary').style.display = 'flex';
+  }
+
+  function renderReviews() {
+    const grid = document.getElementById('reviews-grid');
+    let filtered = activeFilter === 'All'
+      ? allReviews
+      : allReviews.filter(r => r.productName && r.productName.toLowerCase().includes(activeFilter.toLowerCase()));
+    if (!filtered.length) {
+      grid.innerHTML = '<p class="empty">No reviews in this category yet — be the first!</p>';
+      return;
+    }
+    grid.innerHTML = filtered.map(reviewCard).join('');
+  }
+
+  function stars(n) {
+    return Array.from({length:5}, (_,i) =>
+      `<span style="color:${i<n?'#e9c46a':'#d1d5db'}">★</span>`
+    ).join('');
+  }
+
+  function reviewCard(r) {
+    const initials = (r.customerName||'?').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    return `<div class="review-card">
+      <div class="review-stars">${stars(r.rating||5)}</div>
+      <blockquote>${esc(r.reviewText)}</blockquote>
+      <div class="review-meta">
+        <div class="review-avatar">${initials}</div>
+        <div>
+          <div class="name">${esc(r.customerName)}</div>
+          ${r.productName ? `<div class="product">${esc(r.productName)}</div>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function esc(s) {
+    return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  /* ── CATEGORY FILTER CHIPS ── */
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed','false'));
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.dataset.cat;
+      renderReviews();
+    });
+  });
+
+  /* ── LOAD PRODUCTS FOR SELECT ── */
+  async function loadProductNames() {
+    try {
+      const r = await fetch('/.netlify/functions/api/products');
+      const products = await r.json();
+      productNames = products.map(p => p.name || p.title || '').filter(Boolean);
+      const sel = document.getElementById('rv-product');
+      sel.innerHTML = '<option value="">— select a product (optional) —</option>' +
+        productNames.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    } catch(e) {}
+  }
+
+  /* ── STAR INPUT UX ── */
+  (function(){
+    const labels = document.querySelectorAll('#star-input label');
+    function update(){
+      const checked = document.querySelector('#star-input input:checked');
+      const val = checked ? parseInt(checked.value) : 5;
+      labels.forEach((l,i) => l.classList.toggle('on', i < val));
+    }
+    document.querySelectorAll('#star-input input').forEach(r => r.addEventListener('change', update));
+    update();
+  })();
+
+  /* ── SUBMIT REVIEW ── */
+  document.getElementById('submitBtn').addEventListener('click', async () => {
+    const name   = document.getElementById('rv-name').value.trim();
+    const text   = document.getElementById('rv-text').value.trim();
+    const product= document.getElementById('rv-product').value;
+    const rEl    = document.querySelector('#star-input input:checked');
+    const rating = rEl ? parseInt(rEl.value) : 5;
+    const errEl  = document.getElementById('errMsg');
+    errEl.textContent = '';
+
+    if (!name) { errEl.textContent = 'Please enter your name.'; return; }
+    if (!text) { errEl.textContent = 'Please write your review.'; return; }
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = 'Submitting…';
+    btn.disabled    = true;
+
+    try {
+      const r = await fetch('/.netlify/functions/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customerName:name, rating, reviewText:text, productName:product })
+      });
+      if (r.ok) {
+        document.getElementById('okMsg').style.display = 'block';
+        document.getElementById('rv-name').value  = '';
+        document.getElementById('rv-text').value  = '';
+        document.getElementById('rv-product').value = '';
+        document.getElementById('write-review').scrollIntoView({behavior:'smooth'});
+      } else {
+        errEl.textContent = 'Something went wrong — please try again.';
+      }
+    } catch(e) {
+      errEl.textContent = 'Network error — please try again.';
+    }
+    btn.textContent = 'Submit review';
+    btn.disabled    = false;
+  });
+
+  /* ── INIT ── */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  loadReviews();
+  loadProductNames();
+</script>
+</body>
+</html>
