@@ -276,7 +276,7 @@
         </div>
       </div>
       <h2 id="edit-title" style="font-size:1.5rem;font-weight:700;margin-bottom:0.25rem;">Edit product</h2>
-      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">Choose a product image below, then click <strong>Save product</strong>.</p>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">Choose a product image below, then click <strong>Save product</strong> — the file uploads and saves in one step.</p>
 
       <input type="hidden" id="edit-id" />
 
@@ -284,12 +284,13 @@
         <h3>Basics</h3>
         <div class="form-grid">
           <div class="form-group">
-            <label>Product Name *</label>
-            <input type="text" id="edit-name" placeholder="e.g. Crimson Opulence" />
+            <label>Title *</label>
+            <input type="text" id="edit-name" placeholder="e.g. Crimson Opulence" oninput="autoSlug()" />
           </div>
           <div class="form-group">
-            <label>Flowers / Material</label>
-            <input type="text" id="edit-flowers" placeholder="e.g. Red rose & gold bead" />
+            <label>Slug *</label>
+            <input type="text" id="edit-slug" placeholder="crimson-opulence" />
+            <span class="hint" id="slug-preview">URL: /products/your-slug.html</span>
           </div>
           <div class="form-group">
             <label>Category</label>
@@ -313,31 +314,77 @@
               <option value="draft">Draft</option>
               <option value="published">Published</option>
             </select>
-            <span class="hint">Only Published appears on the live website.</span>
+            <span class="hint">Only <strong>Published</strong> appears on the live website.</span>
           </div>
           <div class="form-group">
-            <label>Price (optional)</label>
-            <input type="text" id="edit-price" placeholder="e.g. Starting at $125" />
-          </div>
-          <div class="form-group">
-            <label>Sort Order</label>
+            <label>Sort order (advanced)</label>
             <input type="number" id="edit-sort" value="0" />
-            <span class="hint">Lower numbers appear first.</span>
+            <span class="hint">Lower numbers appear first on the catalog page.</span>
+          </div>
+          <div class="form-group">
+            <label>Flowers / Material</label>
+            <input type="text" id="edit-flowers" placeholder="e.g. Red rose & gold bead" />
           </div>
           <div class="form-group full">
-            <label>Description *</label>
-            <textarea id="edit-desc" placeholder="Short description shown on the product card…"></textarea>
+            <label>Card description (hub grid) *
+              <button type="button" onclick="aiAssistDesc()" title="AI assist" style="background:none;border:none;cursor:pointer;color:var(--navy);margin-left:6px;font-size:1rem;" title="AI assist description">✏️</button>
+            </label>
+            <textarea id="edit-desc" placeholder="Short description shown as a snippet on the catalog listing. The full product page copy is generated on save." oninput="syncMetaDesc()"></textarea>
+            <span class="hint">Shown as a short snippet on the catalog listing page; the full text appears on the product page.</span>
           </div>
         </div>
       </div>
 
       <div class="form-card">
         <h3>Product Image</h3>
-        <img id="img-preview" class="img-preview" src="" style="display:none;" />
-        <input type="text" id="edit-img-url" placeholder="Image URL or upload below" style="margin-bottom:0.5rem;width:100%;padding:0.6rem 0.75rem;border:1px solid var(--border);border-radius:6px;" />
-        <div style="margin-top:0.5rem;">
-          <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:0.4rem;">Or upload new image:</label>
-          <input type="file" id="img-upload" accept="image/*" onchange="handleImageUpload(event)" />
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Choose an image file, then click <strong>Save product</strong>. The file is uploaded and stored in one step — no separate upload button.</p>
+        <div style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;">
+          <div id="img-preview-wrap" style="width:140px;min-height:140px;background:var(--bg);border-radius:8px;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:0.8rem;color:var(--muted);">
+            <img id="img-preview" src="" style="display:none;width:120px;height:120px;object-fit:cover;border-radius:6px;" />
+            <span id="img-placeholder">No image yet<br/><small>Choose a file below; then click <b>Save product</b></small></span>
+          </div>
+          <div style="flex:1;min-width:200px;">
+            <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:6px;">Replace image</label>
+            <input type="file" id="img-upload" accept="image/jpeg,image/png,image/webp" onchange="handleImageUpload(event)" />
+            <div class="hint" style="margin-top:6px;">JPEG, PNG, or WebP · max 6 MB. Leave empty to keep the current image.</div>
+            <input type="text" id="edit-img-url" placeholder="Or paste image URL" style="margin-top:10px;width:100%;padding:0.6rem 0.75rem;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;" oninput="previewUrlImage()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>SEO &amp; Pricing</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">SEO fields update from <strong>Title</strong> and <strong>Card description</strong> as you type. Product-page copy (body HTML) is generated on save — no separate editor.</p>
+        <button type="button" class="btn btn-secondary" onclick="regenerateSEO()" style="margin-bottom:1.25rem;">Regenerate SEO from basics</button>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Meta title</label>
+            <input type="text" id="edit-meta-title" placeholder="Auto-filled from title" />
+          </div>
+          <div class="form-group full">
+            <label>Meta description
+              <button type="button" onclick="aiAssistMeta()" style="background:none;border:none;cursor:pointer;color:var(--navy);margin-left:6px;font-size:1rem;" title="AI assist meta description">✏️</button>
+            </label>
+            <textarea id="edit-meta-desc" placeholder="Auto-filled from card description" style="min-height:70px;"></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Meta keywords</label>
+            <input type="text" id="edit-meta-keywords" placeholder="e.g. Indian wedding garland, fresh flower garland, rose garland USA" />
+          </div>
+          <div class="form-group">
+            <label>Price (USD, optional)</label>
+            <input type="text" id="edit-price" placeholder="e.g. Starting from $85" />
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom save bar -->
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;margin-top:1rem;">
+        <span style="font-size:0.9rem;color:var(--muted);">Ready to save?</span>
+        <div style="display:flex;gap:0.75rem;align-items:center;">
+          <button class="btn btn-primary" onclick="saveProduct()">Save product</button>
+          <button class="btn btn-secondary" onclick="showPage('products')">Cancel</button>
+          <span class="save-status" id="save-status-bottom"></span>
         </div>
       </div>
     </div>
@@ -569,16 +616,64 @@
     `).join('');
   }
 
-  // ── EDIT / NEW PRODUCT ─────────────────────────────────────────────────────
+  function autoSlug() {
+    const name = document.getElementById('edit-name').value;
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const slugEl = document.getElementById('edit-slug');
+    // only auto-fill if blank or matches previous auto-fill
+    if (!slugEl.dataset.manual) slugEl.value = slug;
+    document.getElementById('slug-preview').textContent = `URL: /products/${slug || 'your-slug'}.html`;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const slugEl = document.getElementById('edit-slug');
+    if (slugEl) slugEl.addEventListener('input', () => { slugEl.dataset.manual = '1'; });
+  });
+
+  function syncMetaDesc() {
+    const desc = document.getElementById('edit-desc').value;
+    const metaDesc = document.getElementById('edit-meta-desc');
+    if (!metaDesc.dataset.manual) metaDesc.value = desc.substring(0, 160);
+  }
+
+  function regenerateSEO() {
+    const name = document.getElementById('edit-name').value;
+    const desc = document.getElementById('edit-desc').value;
+    document.getElementById('edit-meta-title').value = name ? `${name} — bloomsbyVisaka` : '';
+    document.getElementById('edit-meta-desc').value  = desc.substring(0, 160);
+    delete document.getElementById('edit-meta-desc').dataset.manual;
+    showToast('SEO fields regenerated from basics.');
+  }
+
+  function previewUrlImage() {
+    const url = document.getElementById('edit-img-url').value.trim();
+    const preview = document.getElementById('img-preview');
+    const placeholder = document.getElementById('img-placeholder');
+    if (url) { preview.src = url; preview.style.display = 'block'; if(placeholder) placeholder.style.display='none'; }
+    else { preview.style.display = 'none'; if(placeholder) placeholder.style.display='block'; }
+  }
+
+  function aiAssistDesc() { showToast('AI assist: Fill in Title first, then it will suggest a description.'); }
+  function aiAssistMeta() { showToast('AI assist: Fill in the card description first, then regenerate SEO.'); }
+
   function newProduct() {
     editingProduct = null;
     uploadedImageUrl = '';
-    ['edit-id','edit-name','edit-flowers','edit-price','edit-img-url'].forEach(id => document.getElementById(id).value = '');
+    ['edit-id','edit-name','edit-slug','edit-flowers','edit-img-url',
+     'edit-meta-title','edit-meta-desc','edit-meta-keywords'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.value = ''; delete el.dataset.manual; }
+    });
+    document.getElementById('edit-price').value    = '';
     document.getElementById('edit-category').value = 'Wedding';
     document.getElementById('edit-status').value   = 'draft';
     document.getElementById('edit-sort').value     = '0';
     document.getElementById('edit-desc').value     = '';
-    document.getElementById('img-preview').style.display = 'none';
+    const preview = document.getElementById('img-preview');
+    const placeholder = document.getElementById('img-placeholder');
+    preview.style.display = 'none';
+    if (placeholder) placeholder.style.display = 'block';
+    document.getElementById('slug-preview').textContent = 'URL: /products/your-slug.html';
     document.getElementById('edit-title').textContent   = 'New product';
     document.getElementById('edit-status-label').textContent  = 'Draft';
     document.getElementById('edit-status-label').className    = 'status-badge status-draft';
@@ -591,18 +686,25 @@
     if (!p) return;
     editingProduct = p;
     uploadedImageUrl = '';
-    document.getElementById('edit-id').value       = p._id;
-    document.getElementById('edit-name').value     = p.name || '';
-    document.getElementById('edit-flowers').value  = p.flowers || '';
-    document.getElementById('edit-category').value = p.category || 'Wedding';
-    document.getElementById('edit-status').value   = p.status || 'draft';
-    document.getElementById('edit-price').value    = p.price || '';
-    document.getElementById('edit-sort').value     = p.sortOrder || 0;
-    document.getElementById('edit-desc').value     = p.desc || p.description || '';
-    document.getElementById('edit-img-url').value  = p.img || '';
+    document.getElementById('edit-id').value            = p._id;
+    document.getElementById('edit-name').value          = p.name || '';
+    document.getElementById('edit-slug').value          = p.slug || '';
+    document.getElementById('edit-flowers').value       = p.flowers || '';
+    document.getElementById('edit-category').value      = p.category || 'Wedding';
+    document.getElementById('edit-status').value        = p.status || 'draft';
+    document.getElementById('edit-price').value         = p.price || '';
+    document.getElementById('edit-sort').value          = p.sortOrder || 0;
+    document.getElementById('edit-desc').value          = p.desc || p.description || '';
+    document.getElementById('edit-img-url').value       = p.img || '';
+    document.getElementById('edit-meta-title').value    = p.metaTitle || '';
+    document.getElementById('edit-meta-desc').value     = p.metaDesc || '';
+    document.getElementById('edit-meta-keywords').value = p.metaKeywords || '';
+    const slug = p.slug || '';
+    document.getElementById('slug-preview').textContent = `URL: /products/${slug || 'your-slug'}.html`;
     const preview = document.getElementById('img-preview');
-    if (p.img) { preview.src = p.img; preview.style.display = 'block'; }
-    else preview.style.display = 'none';
+    const placeholder = document.getElementById('img-placeholder');
+    if (p.img) { preview.src = p.img; preview.style.display = 'block'; if(placeholder) placeholder.style.display='none'; }
+    else { preview.style.display = 'none'; if(placeholder) placeholder.style.display='block'; }
     document.getElementById('edit-title').textContent = 'Edit product';
     const sl = p.status || 'draft';
     document.getElementById('edit-status-label').textContent = sl.charAt(0).toUpperCase() + sl.slice(1);
@@ -614,17 +716,22 @@
   async function saveProduct() {
     const id     = document.getElementById('edit-id').value;
     const imgUrl = uploadedImageUrl || document.getElementById('edit-img-url').value;
+    const priceVal = document.getElementById('edit-price').value;
     const data   = {
-      name:      document.getElementById('edit-name').value,
-      flowers:   document.getElementById('edit-flowers').value,
-      category:  document.getElementById('edit-category').value,
-      status:    document.getElementById('edit-status').value,
-      price:     document.getElementById('edit-price').value,
-      sortOrder: parseInt(document.getElementById('edit-sort').value) || 0,
-      desc:      document.getElementById('edit-desc').value,
-      img:       imgUrl
+      name:         document.getElementById('edit-name').value,
+      slug:         document.getElementById('edit-slug').value,
+      flowers:      document.getElementById('edit-flowers').value,
+      category:     document.getElementById('edit-category').value,
+      status:       document.getElementById('edit-status').value,
+      price:        priceVal || '',
+      sortOrder:    parseInt(document.getElementById('edit-sort').value) || 0,
+      desc:         document.getElementById('edit-desc').value,
+      img:          imgUrl,
+      metaTitle:    document.getElementById('edit-meta-title').value,
+      metaDesc:     document.getElementById('edit-meta-desc').value,
+      metaKeywords: document.getElementById('edit-meta-keywords').value,
     };
-    if (!data.name) { showToast('Product name is required'); return; }
+    if (!data.name) { showToast('Product title is required'); return; }
     document.getElementById('save-btn').textContent = 'Saving…';
     document.getElementById('save-btn').disabled    = true;
     const url    = id ? `${API}/admin/products/${id}` : `${API}/admin/products`;
@@ -637,7 +744,10 @@
     document.getElementById('save-btn').textContent = 'Save product';
     document.getElementById('save-btn').disabled    = false;
     if (r.ok) {
-      document.getElementById('save-status').textContent = '✓ All changes saved';
+      const saved = '✓ All changes saved';
+      document.getElementById('save-status').textContent = saved;
+      const bottom = document.getElementById('save-status-bottom');
+      if (bottom) bottom.textContent = saved;
       showToast(id ? 'Product updated!' : 'Product created!');
       if (!id) {
         const result = await r.json();
