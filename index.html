@@ -129,6 +129,36 @@
   .mission .art{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(155deg,var(--blue),var(--blue-deep));display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);}
   .mission .art svg{width:52%;height:52%;}
 
+  /* REVIEWS SECTION */
+  .reviews-section{background:#fff;}
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-bottom:2.6rem;}
+  .review-card{background:var(--cream);border-radius:16px;padding:24px 26px;border:1px solid var(--line);}
+  .review-stars{display:flex;gap:3px;margin-bottom:.8rem;}
+  .review-stars span{font-size:1.1rem;color:#e9c46a;}
+  .review-card blockquote{margin:0 0 1rem;font-size:.97rem;color:#4a423c;line-height:1.65;font-style:italic;}
+  .review-card blockquote::before{content:'"';font-size:1.6rem;color:var(--red);opacity:.5;line-height:0;vertical-align:-.4rem;margin-right:.2rem;}
+  .review-meta{display:flex;align-items:center;gap:.6rem;}
+  .review-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-size:.9rem;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;}
+  .review-meta .name{font-weight:600;font-size:.9rem;color:var(--ink);}
+  .review-meta .product{font-size:.8rem;color:var(--muted);}
+  .no-reviews{color:var(--muted);font-style:italic;padding:1rem 0;}
+
+  /* REVIEW FORM */
+  .review-form-wrap{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:32px 36px;max-width:680px;margin-top:2rem;}
+  .review-form-wrap h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;color:var(--blue);margin:0 0 .4rem;}
+  .review-form-wrap p{font-size:.9rem;color:var(--muted);margin:0 0 1.4rem;}
+  .star-input{display:flex;gap:6px;margin-bottom:18px;}
+  .star-input label{font-size:1.8rem;cursor:pointer;color:#d1d5db;transition:color .15s;line-height:1;}
+  .star-input input{display:none;}
+  .star-input label:hover,.star-input label.selected{color:#e9c46a;}
+  .review-field{margin-bottom:14px;}
+  .review-field label{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px;color:var(--ink);}
+  .review-field input,.review-field textarea,.review-field select{width:100%;padding:.75rem 1rem;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:.95rem;}
+  .review-field textarea{min-height:110px;resize:vertical;}
+  .review-field input:focus,.review-field textarea:focus,.review-field select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red);}
+  .review-ok{display:none;background:#fff;border:1.5px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1rem;color:var(--blue);font-size:.9rem;}
+  .review-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
   .enquiry{background:#fff;}
   .form-card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:38px;max-width:780px;}
   .ok-msg{display:none;background:#fff;border:1.5px solid var(--red);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.3rem;color:var(--blue);}
@@ -155,12 +185,14 @@
     .mission .cols{grid-template-columns:1fr;gap:34px;}
     .card-glass{padding:36px 30px;}
     nav.links a:not(.btn){display:none;}
+    .review-two{grid-template-columns:1fr;}
   }
   @media (max-width:560px){
     .trust{grid-template-columns:1fr;}
     .two{grid-template-columns:1fr;}
     section{padding:64px 0;}
     .hero{min-height:auto;padding:40px 0;}
+    .review-form-wrap{padding:24px 20px;}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
   a:focus-visible,button:focus-visible,.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px;}
@@ -191,7 +223,8 @@
     <a class="logo" href="#top"><span class="b1">bloomsby</span><span class="b2">Visaka</span></a>
     <nav class="links">
       <a class="here" href="#top">Home</a>
-      <a href="#catalog">Garlands</a>
+      <a href="#catalog">Collection</a>
+      <a href="#reviews">Reviews</a>
       <a href="#mission">About</a>
       <a href="#enquiry">Contact</a>
       <a class="btn solid" href="#enquiry">Send an enquiry</a>
@@ -205,9 +238,9 @@
     <div class="card-glass">
       <span class="eyebrow">Handcrafted · Fresh Flowers · Ships Nationwide</span>
       <h1>Indian Wedding &amp; Pooja Garlands, Made to Order</h1>
-      <p class="lede">Fresh-flower garlands for weddings, engagements, pooja and festivals — handcrafted to order and shipped across the USA. Rose, carnation and custom designs for every ritual, plus authentic <a href="#catalog">Tanjore art</a> coming soon.</p>
+      <p class="lede">Fresh-flower garlands for weddings, engagements, pooja and festivals — handcrafted to order and shipped across the USA. Rose, carnation and custom designs for every ritual, including bridal bouquets, gajra, floral jewellery, corsages and more.</p>
       <div class="cta-row">
-        <a class="btn solid" href="#catalog">Explore garlands</a>
+        <a class="btn solid" href="#catalog">Explore collection</a>
         <a class="btn ghost" href="#enquiry">Send an enquiry</a>
       </div>
       <div class="trust">
@@ -225,12 +258,12 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">The collection</span>
-      <h2>Our garland catalog</h2>
-      <p>Carnation, rose and custom designs, handcrafted to order. Found one you love? Tap <b>Enquire</b> and we'll prepare a quote — pricing depends on flowers, length and quantity, so every order is made to measure.</p>
+      <h2>Our full catalog</h2>
+      <p>Garlands, bridal bouquets, gajra, floral jewellery, corsages and boutonnieres — all handcrafted to order. Found something you love? Tap <b>Enquire</b> and we'll prepare a quote.</p>
     </div>
-    <div class="filters" id="filters" role="group" aria-label="Filter garlands by occasion"></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
     <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>No garlands in this category yet — check back soon.</p>
+    <p class="empty" id="empty" hidden>No items in this category yet — check back soon.</p>
     <p class="soon">More on the way: <b>Tanjore paintings</b> and seasonal collections. The catalog is built to add new categories without rebuilding.</p>
   </div>
 </section>
@@ -242,7 +275,7 @@
       <div>
         <span class="eyebrow">Our mission</span>
         <h2>Tradition, crafted with care</h2>
-        <p>At bloomsbyVisaka, we believe culture is woven into the moments we celebrate. We craft fresh-flower garlands by hand for weddings, engagements, pooja and festivals — and ship them across the USA so families can mark their traditions, wherever they are.</p>
+        <p>At bloomsbyVisaka, we believe culture is woven into the moments we celebrate. We craft fresh-flower garlands, bridal bouquets, gajra, floral jewellery and more by hand — and ship them across the USA so families can mark their traditions, wherever they are.</p>
         <ul class="pts">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M20 6 9 17l-5-5"/></svg><span><b>Made to order</b><small>Strung close to your event date for freshness.</small></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M20 6 9 17l-5-5"/></svg><span><b>Custom designs</b><small>Any flower, length or colour to match your theme.</small></span></li>
@@ -250,6 +283,55 @@
         </ul>
       </div>
       <div class="art" style="background:none;padding:0;overflow:hidden;"><img src="/.netlify/functions/image/6a44e18f4c494f981c0e60b6" alt="Indian wedding mandap with fresh flower garlands" style="width:100%;height:100%;object-fit:cover;border-radius:20px;" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REVIEWS ===================== -->
+<section class="reviews-section" id="reviews">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2.6rem;">
+      <div class="sec-head" style="margin-bottom:0;">
+        <span class="eyebrow">Happy customers</span>
+        <h2>What our customers say</h2>
+        <p>Real reviews from real families who celebrated with bloomsbyVisaka.</p>
+      </div>
+      <a href="/testimonials.html" class="btn ghost" style="flex:none;">See all reviews →</a>
+    </div>
+    <div class="reviews-grid" id="reviews-grid">
+      <p class="no-reviews" id="reviews-loading">Loading reviews…</p>
+    </div>
+    <!-- Submit a review form -->
+    <div class="review-form-wrap">
+      <h3>Share your experience</h3>
+      <p>Ordered from us? We'd love to hear about your celebration.</p>
+      <div class="review-ok" id="reviewOk">🌸 Thank you! Your review will appear once approved.</div>
+      <div class="review-two">
+        <div class="review-field">
+          <label for="rv-name">Your name *</label>
+          <input id="rv-name" type="text" placeholder="e.g. Priya S." autocomplete="name" />
+        </div>
+        <div class="review-field">
+          <label for="rv-product">Which item?</label>
+          <select id="rv-product"><option value="">— select a product —</option></select>
+        </div>
+      </div>
+      <div class="review-field">
+        <label>Your rating *</label>
+        <div class="star-input" id="star-input" role="radiogroup" aria-label="Rating">
+          <input type="radio" name="rating" id="s1" value="1"><label for="s1" title="1 star">★</label>
+          <input type="radio" name="rating" id="s2" value="2"><label for="s2" title="2 stars">★</label>
+          <input type="radio" name="rating" id="s3" value="3"><label for="s3" title="3 stars">★</label>
+          <input type="radio" name="rating" id="s4" value="4"><label for="s4" title="4 stars">★</label>
+          <input type="radio" name="rating" id="s5" value="5" checked><label for="s5" title="5 stars">★</label>
+        </div>
+      </div>
+      <div class="review-field">
+        <label for="rv-text">Your review *</label>
+        <textarea id="rv-text" placeholder="Tell us about your experience — the occasion, how the flowers looked, your overall impression…"></textarea>
+      </div>
+      <button class="btn solid" id="submitReviewBtn" type="button">Submit review</button>
+      <p class="form-note" id="reviewErr"></p>
     </div>
   </div>
 </section>
@@ -270,7 +352,7 @@
       </div>
       <div class="two">
         <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" /></div>
-        <div class="field"><label for="f-product">Garland of interest</label><select id="f-product"></select></div>
+        <div class="field"><label for="f-product">Item of interest</label><select id="f-product"></select></div>
       </div>
       <div class="field"><label for="f-msg">Occasion, length, quantity, date…</label><textarea id="f-msg" placeholder="e.g. A pair of var-mala garlands for a wedding on July 12, shipped to Chicago."></textarea></div>
       <button class="btn solid" id="sendBtn" type="button">Send enquiry</button>
@@ -294,7 +376,9 @@
       </div>
       <div class="col">
         <h4>Explore</h4>
-        <a href="#catalog">Garlands</a>
+        <a href="#catalog">Collection</a>
+        <a href="#reviews">Reviews</a>
+        <a href="/testimonials.html">All testimonials</a>
         <a href="#mission">About</a>
         <a href="#enquiry">Send an enquiry</a>
         <a href="/return-policy.html">Return Policy</a>
@@ -306,7 +390,7 @@
 
 <script>
 /* ============================================================
-   1) CONFIG — your enquiry inbox & phone
+   CONFIG
    ============================================================ */
 const CONFIG = {
   enquiryEmail: "soundaryas@bloomsbyvisaka.com",
@@ -314,14 +398,13 @@ const CONFIG = {
 };
 
 /* ============================================================
-   2) PRODUCTS — now loaded LIVE from your admin database.
-   No more hardcoding: add/edit/publish products in /admin and
-   they'll appear here automatically on next page load.
+   PRODUCTS
    ============================================================ */
 let PRODUCTS = [];
 
 function normalizeProduct(p){
   return {
+    _id: p._id,
     name: p.name || p.title || "",
     flowers: p.flowers || p.material || "",
     category: p.category || "Other",
@@ -331,11 +414,34 @@ function normalizeProduct(p){
   };
 }
 
+/* per-category placeholder gradient */
+const CAT_TINT = {
+  "Wedding":        ["#C8202E","#7d121b"],
+  "Bridal":         ["#1B3A8F","#13286A"],
+  "Bridal Bouquets":["#D4437C","#8f1b4e"],
+  "Pooja & Festival":["#D5402F","#8f2014"],
+  "Condolence":     ["#5D6A82","#39424f"],
+  "Fragrant Soaps": ["#3E8E7E","#22504A"],
+  "Tanjore Paintings":["#B0822B","#6e4f12"],
+  "Tanjore Art":      ["#C49A22","#7a5e0e"],
+  "Gajra/Gajre/Bracelet":["#7B5EA7","#4a2d75"],
+  "Floral Jewellery":["#C06B2E","#7a3e14"],
+  "Corsages":       ["#2E8B57","#1a5c38"],
+  "Boutonnieres":   ["#1B6A8F","#0e3d54"]
+};
+const DEFAULT_TINT = ["#1B3A8F","#13286A"];
+
+const grid        = document.getElementById('grid');
+const filtersEl   = document.getElementById('filters');
+const emptyEl     = document.getElementById('empty');
+let categories    = ["All"];
+let active        = "All";
+
 async function loadProducts(){
   try{
-    const res = await fetch('/.netlify/functions/api/products');
+    const res  = await fetch('/.netlify/functions/api/products');
     const data = await res.json();
-    PRODUCTS = (Array.isArray(data) ? data : []).map(normalizeProduct);
+    PRODUCTS   = (Array.isArray(data) ? data : []).map(normalizeProduct);
   }catch(e){
     console.error('Failed to load products', e);
     PRODUCTS = [];
@@ -343,35 +449,25 @@ async function loadProducts(){
   categories = ["All", ...[...new Set(PRODUCTS.map(p=>p.category))]];
   renderFilters();
   renderGrid();
+
+  // Populate enquiry product select
+  const productSelect = document.getElementById('f-product');
   productSelect.innerHTML = `<option value="">General enquiry</option>` +
-    PRODUCTS.map(p=>`<option value="${p.name}">${p.name} — ${p.flowers}</option>`).join("");
+    PRODUCTS.map(p=>`<option value="${p.name}">${p.name}${p.flowers ? ' — '+p.flowers : ''}</option>`).join("");
+
+  // Populate review product select
+  const rvSelect = document.getElementById('rv-product');
+  rvSelect.innerHTML = `<option value="">— select a product —</option>` +
+    PRODUCTS.map(p=>`<option value="${p.name}">${p.name}</option>`).join("");
 }
 
-/* per-category placeholder gradient */
-const CAT_TINT = {
-  "Wedding":["#C8202E","#7d121b"],
-  "Bridal":["#1B3A8F","#13286A"],
-  "Pooja & Festival":["#D5402F","#8f2014"],
-  "Condolence":["#5D6A82","#39424f"],
-  "Fragrant Soaps":["#3E8E7E","#22504A"],
-  "Tanjore Paintings":["#B0822B","#6e4f12"]
-};
-const DEFAULT_TINT = ["#1B3A8F","#13286A"];
-
-/* ---------- render filters + grid ---------- */
-const grid=document.getElementById('grid');
-const filtersEl=document.getElementById('filters');
-const emptyEl=document.getElementById('empty');
-let categories=["All"];
-let active="All";
-
 function placeholder(cat){
-  const [a,b]=CAT_TINT[cat]||DEFAULT_TINT;
+  const [a,b] = CAT_TINT[cat] || DEFAULT_TINT;
   return `<div class="photo" style="background:linear-gradient(160deg,${a},${b})"><svg class="ph-bloom"><use href="#bloom"/></svg>`;
 }
 function cardHTML(p){
   const open = p.img
-    ? `<div class="photo"><img src="${p.img}" alt="${p.name} garland — ${p.flowers}"/>`
+    ? `<div class="photo"><img src="${p.img}" alt="${p.name} — ${p.flowers}" loading="lazy"/>`
     : placeholder(p.category);
   const priceHTML = p.price ? `<div class="price">${p.price}</div>` : "";
   return `<article class="card">
@@ -391,7 +487,7 @@ function renderGrid(){
   emptyEl.hidden = list.length>0;
   document.querySelectorAll('.enquire-link').forEach(b=>{
     b.addEventListener('click',()=>{
-      document.getElementById('f-product').value=b.dataset.product;
+      document.getElementById('f-product').value = b.dataset.product;
       document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});
       setTimeout(()=>document.getElementById('f-name').focus(),500);
     });
@@ -401,32 +497,131 @@ function renderFilters(){
   filtersEl.innerHTML = categories.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c===active}">${c}</button>`).join("");
   filtersEl.querySelectorAll('.chip').forEach(ch=>{
     ch.addEventListener('click',()=>{
-      active=ch.dataset.cat;
+      active = ch.dataset.cat;
       filtersEl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat===active));
       renderGrid();
     });
   });
 }
 
-/* ---------- enquiry select + submit ---------- */
-const productSelect=document.getElementById('f-product');
-
+/* ============================================================
+   ENQUIRY FORM
+   ============================================================ */
 document.getElementById('sendBtn').addEventListener('click',()=>{
-  const v=id=>document.getElementById(id).value.trim();
+  const v = id => document.getElementById(id).value.trim();
   const name=v('f-name'),phone=v('f-phone'),email=v('f-email'),
         product=v('f-product')||"General enquiry",msg=v('f-msg');
-  const err=document.getElementById('errNote'); err.textContent="";
+  const err = document.getElementById('errNote'); err.textContent="";
   if(!name){err.className="form-note err";err.textContent="Please add your name.";return;}
   if(!phone&&!email){err.className="form-note err";err.textContent="Please add a phone number or email so we can reply.";return;}
-  const subject=`Garland enquiry: ${product}`;
-  const body=`Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nGarland: ${product}\n\n${msg}`;
-  window.location.href=`mailto:${CONFIG.enquiryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.getElementById('okMsg').style.display="block";
+  const subject = `Garland enquiry: ${product}`;
+  const body    = `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nItem: ${product}\n\n${msg}`;
+  window.location.href = `mailto:${CONFIG.enquiryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  document.getElementById('okMsg').style.display = "block";
 });
 
-/* ---------- init ---------- */
+/* ============================================================
+   REVIEWS — load & display
+   ============================================================ */
+async function loadReviews(){
+  const container = document.getElementById('reviews-grid');
+  try{
+    const res     = await fetch('/.netlify/functions/api/reviews');
+    const reviews = await res.json();
+    document.getElementById('reviews-loading').remove();
+    if(!reviews.length){
+      container.innerHTML = '<p class="no-reviews">No reviews yet — be the first to share your experience!</p>';
+      return;
+    }
+    // Show up to 6 on homepage
+    const shown = reviews.slice(0,6);
+    container.innerHTML = shown.map(reviewCardHTML).join("");
+  }catch(e){
+    document.getElementById('reviews-loading').textContent = "Couldn't load reviews right now.";
+  }
+}
+
+function stars(n){
+  return Array.from({length:5},(_,i)=>`<span style="color:${i<n?'#e9c46a':'#d1d5db'}">★</span>`).join('');
+}
+function reviewCardHTML(r){
+  const initials = (r.customerName||'?').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  return `<div class="review-card">
+    <div class="review-stars">${stars(r.rating||5)}</div>
+    <blockquote>${escHtml(r.reviewText)}</blockquote>
+    <div class="review-meta">
+      <div class="review-avatar">${initials}</div>
+      <div>
+        <div class="name">${escHtml(r.customerName)}</div>
+        ${r.productName ? `<div class="product">${escHtml(r.productName)}</div>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+function escHtml(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ============================================================
+   REVIEWS — star input UX
+   ============================================================ */
+(function(){
+  const labels = document.querySelectorAll('#star-input label');
+  function updateStars(){
+    const checked = document.querySelector('#star-input input:checked');
+    const val     = checked ? parseInt(checked.value) : 5;
+    labels.forEach((l,i)=>l.classList.toggle('selected', i < val));
+  }
+  document.querySelectorAll('#star-input input').forEach(r=>{
+    r.addEventListener('change', updateStars);
+  });
+  updateStars();
+})();
+
+/* ============================================================
+   REVIEWS — submit form
+   ============================================================ */
+document.getElementById('submitReviewBtn').addEventListener('click', async ()=>{
+  const name   = document.getElementById('rv-name').value.trim();
+  const text   = document.getElementById('rv-text').value.trim();
+  const product= document.getElementById('rv-product').value;
+  const ratingEl = document.querySelector('#star-input input:checked');
+  const rating = ratingEl ? parseInt(ratingEl.value) : 5;
+  const errEl  = document.getElementById('reviewErr');
+  errEl.textContent = "";
+  if(!name){errEl.className="form-note err";errEl.textContent="Please enter your name.";return;}
+  if(!text){errEl.className="form-note err";errEl.textContent="Please write your review.";return;}
+
+  const btn = document.getElementById('submitReviewBtn');
+  btn.textContent = "Submitting…";
+  btn.disabled    = true;
+  try{
+    const r = await fetch('/.netlify/functions/api/reviews',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ customerName:name, rating, reviewText:text, productName:product })
+    });
+    if(r.ok){
+      document.getElementById('reviewOk').style.display = "block";
+      document.getElementById('rv-name').value  = "";
+      document.getElementById('rv-text').value  = "";
+      document.getElementById('rv-product').value = "";
+    } else {
+      errEl.className="form-note err";errEl.textContent="Something went wrong — please try again.";
+    }
+  }catch(e){
+    errEl.className="form-note err";errEl.textContent="Network error — please try again.";
+  }
+  btn.textContent = "Submit review";
+  btn.disabled    = false;
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
 loadProducts();
-document.getElementById('yr').textContent=new Date().getFullYear();
+loadReviews();
+document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
