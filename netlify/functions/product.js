@@ -165,4 +165,6 @@ exports.handler = async (event) => {
   }
 };
 
-module.exports = { page, relatedFor, slugOf };
+exports.page = page;
+exports.relatedFor = relatedFor;
+exports.slugOf = slugOf;
