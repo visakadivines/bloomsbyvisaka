@@ -1,8 +1,37 @@
 [build]
-  command = "node build.js"
   publish = "."
+  functions = "netlify/functions"
 
 [[redirects]]
   from = "/admin"
   to = "/admin/index.html"
   status = 200
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/image/*"
+  to = "/.netlify/functions/image/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/products/*"
+  to = "/.netlify/functions/product/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/product-image/*"
+  to = "/.netlify/functions/product/image/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/product/sitemap"
+  status = 200
+  force = true
+
+[[plugins]]
+  package = "@netlify/plugin-functions-install-core"

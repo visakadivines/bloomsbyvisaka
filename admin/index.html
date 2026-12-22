@@ -16,17 +16,15 @@
       --muted: #6b7280;
       --green: #16a34a;
       --amber: #d97706;
+      --purple: #7c3aed;
     }
     body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--dark); }
 
     /* LOGIN */
-    #login-screen {
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    }
+    #login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
     .login-box {
       background: var(--white); border-radius: 12px; padding: 2.5rem;
-      width: 100%; max-width: 400px; box-shadow: 0 4px 24px rgba(0,0,0,0.1);
-      text-align: center;
+      width: 100%; max-width: 400px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); text-align: center;
     }
     .login-box .brand { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem; }
     .login-box .brand .b1 { color: var(--navy); }
@@ -71,17 +69,13 @@
     main { padding: 2rem 1.5rem; max-width: 1200px; margin: 0 auto; }
 
     /* DASHBOARD */
-    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
-    .stat-card {
-      background: var(--white); border-radius: 10px; padding: 1.5rem;
-      border: 1px solid var(--border);
-    }
+    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 2rem; }
+    .stat-card { background: var(--white); border-radius: 10px; padding: 1.5rem; border: 1px solid var(--border); }
     .stat-card .num { font-size: 2.5rem; font-weight: 700; color: var(--navy); }
     .stat-card .label { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
-    .info-card {
-      background: var(--white); border-radius: 10px; padding: 1.5rem;
-      border: 1px solid var(--border); margin-bottom: 1rem;
-    }
+    .stat-card.alert .num { color: var(--red); }
+    .stat-card.review-stat .num { color: var(--purple); }
+    .info-card { background: var(--white); border-radius: 10px; padding: 1.5rem; border: 1px solid var(--border); margin-bottom: 1rem; }
     .info-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
     .info-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
     .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
@@ -89,13 +83,14 @@
     .btn-primary { background: var(--navy); color: white; }
     .btn-secondary { background: white; color: var(--dark); border: 1px solid var(--border); }
     .btn-danger { background: #fee2e2; color: var(--red); }
+    .btn-success { background: #dcfce7; color: var(--green); }
     .btn-small { padding: 0.3rem 0.75rem; font-size: 0.8rem; }
 
     /* PRODUCTS LIST */
     .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
     .page-header h2 { font-size: 1.5rem; font-weight: 700; }
     .page-header p { color: var(--muted); font-size: 0.9rem; }
-    .filters { display: flex; gap: 0.75rem; margin-bottom: 1rem; }
+    .filters { display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
     .filters select {
       padding: 0.5rem 0.75rem; border: 1px solid var(--border);
       border-radius: 6px; font-size: 0.9rem; background: white;
@@ -104,12 +99,11 @@
     th { background: var(--bg); padding: 0.75rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
     td { padding: 0.75rem 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; vertical-align: middle; }
     td img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
-    .status-badge {
-      display: inline-block; padding: 2px 10px; border-radius: 999px;
-      font-size: 0.75rem; font-weight: 600;
-    }
+    .status-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
     .status-published { background: #dcfce7; color: var(--green); }
     .status-draft { background: #fef3c7; color: var(--amber); }
+    .status-pending { background: #ede9fe; color: var(--purple); }
+    .status-approved { background: #dcfce7; color: var(--green); }
 
     /* EDIT FORM */
     .form-card { background: white; border-radius: 10px; border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1rem; }
@@ -133,6 +127,11 @@
     .enquiry-row td:first-child { font-weight: 600; }
     .new-badge { background: var(--navy); color: white; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
 
+    /* REVIEWS */
+    .review-text-cell { max-width: 300px; font-size: 0.85rem; color: var(--muted); font-style: italic; }
+    .stars-display { color: #e9c46a; letter-spacing: 1px; }
+    .review-actions { display: flex; gap: 0.4rem; }
+
     /* TOAST */
     #toast {
       position: fixed; bottom: 2rem; right: 2rem; background: var(--dark); color: white;
@@ -141,6 +140,9 @@
     }
     #toast.show { opacity: 1; }
 
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
     @media (max-width: 768px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .form-grid { grid-template-columns: 1fr; }
@@ -167,10 +169,10 @@
       <button onclick="showPage('dashboard')" id="nav-dashboard" class="active">Dashboard</button>
       <button onclick="showPage('products')" id="nav-products">Products</button>
       <button onclick="showPage('enquiries')" id="nav-enquiries">Enquiries <span id="enquiry-badge"></span></button>
+      <button onclick="showPage('reviews')" id="nav-reviews">Reviews <span id="review-badge"></span></button>
     </nav>
     <div class="header-right">
       <a href="https://bloomsbyvisaka.com" target="_blank">View site</a>
-      <span id="admin-email" style="color:#9ca3af;font-size:0.85rem;"></span>
       <button class="logout-btn" onclick="logout()">Logout</button>
     </div>
   </header>
@@ -181,19 +183,25 @@
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;">
         <div>
           <h2 style="font-size:1.75rem;font-weight:700;">Dashboard</h2>
-          <p style="color:var(--muted);">Manage your product catalog and enquiries.</p>
+          <p style="color:var(--muted);">Manage your catalog, enquiries and customer reviews.</p>
         </div>
         <button class="btn btn-primary" onclick="showPage('products')">Manage products</button>
       </div>
       <div class="stats-grid">
-        <div class="stat-card"><div class="num" id="stat-published">—</div><div class="label">Published Products</div></div>
+        <div class="stat-card"><div class="num" id="stat-published">—</div><div class="label">Published</div></div>
         <div class="stat-card"><div class="num" id="stat-drafts">—</div><div class="label">Drafts</div></div>
-        <div class="stat-card"><div class="num" id="stat-enquiries">—</div><div class="label">New Enquiries</div></div>
         <div class="stat-card"><div class="num" id="stat-total">—</div><div class="label">All Products</div></div>
+        <div class="stat-card alert"><div class="num" id="stat-enquiries">—</div><div class="label">New Enquiries</div></div>
+        <div class="stat-card review-stat"><div class="num" id="stat-reviews">—</div><div class="label">Pending Reviews</div></div>
+      </div>
+      <div class="info-card">
+        <h3>Pending customer reviews</h3>
+        <p id="review-summary">Loading…</p>
+        <button class="btn btn-secondary" onclick="showPage('reviews')">Moderate reviews</button>
       </div>
       <div class="info-card">
         <h3>Garland enquiries</h3>
-        <p id="enquiry-summary">Loading...</p>
+        <p id="enquiry-summary">Loading…</p>
         <button class="btn btn-secondary" onclick="showPage('enquiries')">View enquiries</button>
       </div>
       <div class="info-card">
@@ -201,6 +209,7 @@
           <button class="btn btn-primary" onclick="newProduct()">New product</button>
           <button class="btn btn-secondary" onclick="showPage('products')">View all products</button>
           <a href="https://bloomsbyvisaka.com" target="_blank" class="btn btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;">Open website</a>
+          <a href="https://bloomsbyvisaka.com/testimonials.html" target="_blank" class="btn btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;">View testimonials page</a>
         </div>
       </div>
     </div>
@@ -212,15 +221,24 @@
           <h2>Products</h2>
           <p id="products-count"></p>
         </div>
-        <button class="btn btn-primary" onclick="newProduct()">New product</button>
+        <div style="display:flex;gap:0.75rem;">
+          <button class="btn btn-secondary" id="publish-selected-btn" onclick="publishSelected()" style="display:none;">Publish selected (<span id="selected-count">0</span>)</button>
+          <button class="btn btn-primary" onclick="newProduct()">New product</button>
+        </div>
       </div>
       <div class="filters">
         <select id="filter-category" onchange="filterProducts()">
           <option value="">All categories</option>
           <option value="Wedding">Wedding</option>
           <option value="Bridal">Bridal</option>
-          <option value="Pooja & Festival">Pooja & Festival</option>
+          <option value="Bridal Bouquets">Bridal Bouquets</option>
+          <option value="Gajra/Gajre/Bracelet">Gajra/Gajre/Bracelet</option>
+          <option value="Floral Jewellery">Floral Jewellery</option>
+          <option value="Corsages">Corsages</option>
+          <option value="Boutonnieres">Boutonnieres</option>
+          <option value="Pooja & Festival">Pooja &amp; Festival</option>
           <option value="Fragrant Soaps">Fragrant Soaps</option>
+          <option value="Tanjore Art">Tanjore Art</option>
           <option value="Condolence">Condolence</option>
         </select>
         <select id="filter-status" onchange="filterProducts()">
@@ -232,6 +250,7 @@
       <table>
         <thead>
           <tr>
+            <th><input type="checkbox" id="select-all-checkbox" onchange="toggleSelectAll(this)" /></th>
             <th></th>
             <th>Title</th>
             <th>Category</th>
@@ -257,7 +276,7 @@
         </div>
       </div>
       <h2 id="edit-title" style="font-size:1.5rem;font-weight:700;margin-bottom:0.25rem;">Edit product</h2>
-      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">Choose a product image below, then click <strong>Save product</strong>.</p>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">Choose a product image below, then click <strong>Save product</strong> — the file uploads and saves in one step.</p>
 
       <input type="hidden" id="edit-id" />
 
@@ -265,20 +284,27 @@
         <h3>Basics</h3>
         <div class="form-grid">
           <div class="form-group">
-            <label>Product Name *</label>
-            <input type="text" id="edit-name" placeholder="e.g. Crimson Opulence" />
+            <label>Title *</label>
+            <input type="text" id="edit-name" placeholder="e.g. Crimson Opulence" oninput="autoSlug()" />
           </div>
           <div class="form-group">
-            <label>Flowers / Material</label>
-            <input type="text" id="edit-flowers" placeholder="e.g. Red rose & gold bead" />
+            <label>Slug *</label>
+            <input type="text" id="edit-slug" placeholder="crimson-opulence" />
+            <span class="hint" id="slug-preview">URL: /products/your-slug.html</span>
           </div>
           <div class="form-group">
             <label>Category</label>
             <select id="edit-category">
               <option value="Wedding">Wedding</option>
               <option value="Bridal">Bridal</option>
-              <option value="Pooja & Festival">Pooja & Festival</option>
+              <option value="Bridal Bouquets">Bridal Bouquets</option>
+              <option value="Gajra/Gajre/Bracelet">Gajra/Gajre/Bracelet</option>
+              <option value="Floral Jewellery">Floral Jewellery</option>
+              <option value="Corsages">Corsages</option>
+              <option value="Boutonnieres">Boutonnieres</option>
+              <option value="Pooja & Festival">Pooja &amp; Festival</option>
               <option value="Fragrant Soaps">Fragrant Soaps</option>
+              <option value="Tanjore Art">Tanjore Art</option>
               <option value="Condolence">Condolence</option>
             </select>
           </div>
@@ -288,31 +314,77 @@
               <option value="draft">Draft</option>
               <option value="published">Published</option>
             </select>
-            <span class="hint">Only Published appears on the live website.</span>
+            <span class="hint">Only <strong>Published</strong> appears on the live website.</span>
           </div>
           <div class="form-group">
-            <label>Price (optional)</label>
-            <input type="text" id="edit-price" placeholder="e.g. Starting at $125" />
-          </div>
-          <div class="form-group">
-            <label>Sort Order</label>
+            <label>Sort order (advanced)</label>
             <input type="number" id="edit-sort" value="0" />
-            <span class="hint">Lower numbers appear first.</span>
+            <span class="hint">Lower numbers appear first on the catalog page.</span>
+          </div>
+          <div class="form-group">
+            <label>Flowers / Material</label>
+            <input type="text" id="edit-flowers" placeholder="e.g. Red rose & gold bead" />
           </div>
           <div class="form-group full">
-            <label>Description *</label>
-            <textarea id="edit-desc" placeholder="Short description shown on the garland card..."></textarea>
+            <label>Card description (hub grid) *
+              <button type="button" onclick="aiAssistDesc()" title="AI assist" style="background:none;border:none;cursor:pointer;color:var(--navy);margin-left:6px;font-size:1rem;" title="AI assist description">✏️</button>
+            </label>
+            <textarea id="edit-desc" placeholder="Short description shown as a snippet on the catalog listing. The full product page copy is generated on save." oninput="syncMetaDesc()"></textarea>
+            <span class="hint">Shown as a short snippet on the catalog listing page; the full text appears on the product page.</span>
           </div>
         </div>
       </div>
 
       <div class="form-card">
         <h3>Product Image</h3>
-        <img id="img-preview" class="img-preview" src="" style="display:none;" />
-        <input type="text" id="edit-img-url" placeholder="Image URL or upload below" style="margin-bottom:0.5rem;width:100%;padding:0.6rem 0.75rem;border:1px solid var(--border);border-radius:6px;" />
-        <div style="margin-top:0.5rem;">
-          <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:0.4rem;">Or upload new image:</label>
-          <input type="file" id="img-upload" accept="image/*" onchange="handleImageUpload(event)" />
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Choose an image file, then click <strong>Save product</strong>. The file is uploaded and stored in one step — no separate upload button.</p>
+        <div style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;">
+          <div id="img-preview-wrap" style="width:140px;min-height:140px;background:var(--bg);border-radius:8px;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:0.8rem;color:var(--muted);">
+            <img id="img-preview" src="" style="display:none;width:120px;height:120px;object-fit:cover;border-radius:6px;" />
+            <span id="img-placeholder">No image yet<br/><small>Choose a file below; then click <b>Save product</b></small></span>
+          </div>
+          <div style="flex:1;min-width:200px;">
+            <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:6px;">Replace image</label>
+            <input type="file" id="img-upload" accept="image/jpeg,image/png,image/webp" onchange="handleImageUpload(event)" />
+            <div class="hint" style="margin-top:6px;">JPEG, PNG, or WebP · max 6 MB. Leave empty to keep the current image.</div>
+            <input type="text" id="edit-img-url" placeholder="Or paste image URL" style="margin-top:10px;width:100%;padding:0.6rem 0.75rem;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;" oninput="previewUrlImage()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>SEO &amp; Pricing</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">SEO fields update from <strong>Title</strong> and <strong>Card description</strong> as you type. Product-page copy (body HTML) is generated on save — no separate editor.</p>
+        <button type="button" class="btn btn-secondary" onclick="regenerateSEO()" style="margin-bottom:1.25rem;">Regenerate SEO from basics</button>
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Meta title</label>
+            <input type="text" id="edit-meta-title" placeholder="Auto-filled from title" />
+          </div>
+          <div class="form-group full">
+            <label>Meta description
+              <button type="button" onclick="aiAssistMeta()" style="background:none;border:none;cursor:pointer;color:var(--navy);margin-left:6px;font-size:1rem;" title="AI assist meta description">✏️</button>
+            </label>
+            <textarea id="edit-meta-desc" placeholder="Auto-filled from card description" style="min-height:70px;"></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Meta keywords</label>
+            <input type="text" id="edit-meta-keywords" placeholder="e.g. Indian wedding garland, fresh flower garland, rose garland USA" />
+          </div>
+          <div class="form-group">
+            <label>Price (USD, optional)</label>
+            <input type="text" id="edit-price" placeholder="e.g. Starting from $85" />
+          </div>
+        </div>
+      </div>
+
+      <!-- bottom save bar -->
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;margin-top:1rem;">
+        <span style="font-size:0.9rem;color:var(--muted);">Ready to save?</span>
+        <div style="display:flex;gap:0.75rem;align-items:center;">
+          <button class="btn btn-primary" onclick="saveProduct()">Save product</button>
+          <button class="btn btn-secondary" onclick="showPage('products')">Cancel</button>
+          <span class="save-status" id="save-status-bottom"></span>
         </div>
       </div>
     </div>
@@ -340,6 +412,38 @@
         <tbody id="enquiries-table-body"></tbody>
       </table>
     </div>
+
+    <!-- REVIEWS -->
+    <div id="page-reviews" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h2>Customer Reviews</h2>
+          <p>Approve reviews to show them on the website. Reject to delete.</p>
+        </div>
+      </div>
+      <div class="filters">
+        <select id="filter-review-status" onchange="filterReviews()">
+          <option value="">All reviews</option>
+          <option value="pending">Pending approval</option>
+          <option value="approved">Approved</option>
+        </select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Rating</th>
+            <th>Product</th>
+            <th>Review</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reviews-table-body"></tbody>
+      </table>
+    </div>
+
   </main>
 </div>
 
@@ -349,10 +453,12 @@
   const API = '/.netlify/functions/api';
   let TOKEN = '';
   let allProducts = [];
+  let allReviews = [];
   let editingProduct = null;
   let uploadedImageUrl = '';
+  let selectedIds = new Set();
 
-  // LOGIN
+  // ── LOGIN ──────────────────────────────────────────────────────────────────
   function login() {
     const pwd = document.getElementById('pwd-input').value;
     TOKEN = pwd;
@@ -379,91 +485,198 @@
     document.getElementById('app').style.display = 'none';
   }
 
-  // NAVIGATION
+  // ── NAVIGATION ─────────────────────────────────────────────────────────────
   function showPage(page) {
-    ['dashboard','products','edit','enquiries'].forEach(p => {
+    ['dashboard','products','edit','enquiries','reviews'].forEach(p => {
       document.getElementById(`page-${p}`).style.display = p === page ? 'block' : 'none';
     });
-    ['dashboard','products','enquiries'].forEach(p => {
+    ['dashboard','products','enquiries','reviews'].forEach(p => {
       const btn = document.getElementById(`nav-${p}`);
       if (btn) btn.classList.toggle('active', p === page);
     });
-    if (page === 'dashboard') loadDashboard();
-    if (page === 'products') loadProducts();
-    if (page === 'enquiries') loadEnquiries();
+    if (page === 'dashboard')  loadDashboard();
+    if (page === 'products')   loadProducts();
+    if (page === 'enquiries')  loadEnquiries();
+    if (page === 'reviews')    loadReviews();
   }
 
-  // DASHBOARD
+  // ── DASHBOARD ──────────────────────────────────────────────────────────────
   async function loadDashboard() {
     const r = await fetch(`${API}/admin/stats`, { headers: { Authorization: `Bearer ${TOKEN}` } });
     const s = await r.json();
-    document.getElementById('stat-published').textContent = s.published;
-    document.getElementById('stat-drafts').textContent = s.drafts;
-    document.getElementById('stat-total').textContent = s.total;
-    document.getElementById('stat-enquiries').textContent = s.newEnquiries;
+    document.getElementById('stat-published').textContent  = s.published;
+    document.getElementById('stat-drafts').textContent     = s.drafts;
+    document.getElementById('stat-total').textContent      = s.total;
+    document.getElementById('stat-enquiries').textContent  = s.newEnquiries;
+    document.getElementById('stat-reviews').textContent    = s.pendingReviews ?? 0;
+
     document.getElementById('enquiry-summary').textContent =
-      s.newEnquiries > 0 ? `${s.newEnquiries} new enquiry awaiting review.` : 'No new enquiries.';
+      s.newEnquiries > 0 ? `${s.newEnquiries} new enquiry awaiting your reply.` : 'No new enquiries.';
+
+    document.getElementById('review-summary').textContent =
+      (s.pendingReviews ?? 0) > 0
+        ? `${s.pendingReviews} review${s.pendingReviews > 1 ? 's' : ''} waiting for your approval.`
+        : 'No pending reviews.';
+
     if (s.newEnquiries > 0) {
-      document.getElementById('enquiry-badge').innerHTML = `<span style="background:var(--red);color:white;border-radius:999px;padding:1px 6px;font-size:0.7rem;margin-left:4px;">${s.newEnquiries}</span>`;
+      document.getElementById('enquiry-badge').innerHTML =
+        `<span style="background:var(--red);color:white;border-radius:999px;padding:1px 6px;font-size:0.7rem;margin-left:4px;">${s.newEnquiries}</span>`;
+    }
+    if ((s.pendingReviews ?? 0) > 0) {
+      document.getElementById('review-badge').innerHTML =
+        `<span style="background:var(--purple);color:white;border-radius:999px;padding:1px 6px;font-size:0.7rem;margin-left:4px;">${s.pendingReviews}</span>`;
     }
   }
 
-  // PRODUCTS
+  // ── PRODUCTS ───────────────────────────────────────────────────────────────
   async function loadProducts() {
     const r = await fetch(`${API}/admin/products`, { headers: { Authorization: `Bearer ${TOKEN}` } });
     allProducts = await r.json();
     document.getElementById('products-count').textContent = `${allProducts.length} items`;
     renderProductsTable(allProducts);
+    updateSelectedCount();
   }
 
   function filterProducts() {
-    const cat = document.getElementById('filter-category').value;
+    const cat    = document.getElementById('filter-category').value;
     const status = document.getElementById('filter-status').value;
     let filtered = allProducts;
-    if (cat) filtered = filtered.filter(p => p.category === cat);
+    if (cat)    filtered = filtered.filter(p => p.category === cat);
     if (status) filtered = filtered.filter(p => p.status === status);
     renderProductsTable(filtered);
+  }
+
+  function toggleSelectAll(checkbox) {
+    const rowBoxes = document.querySelectorAll('.row-checkbox');
+    rowBoxes.forEach(cb => {
+      cb.checked = checkbox.checked;
+      if (checkbox.checked) selectedIds.add(cb.dataset.id);
+      else selectedIds.delete(cb.dataset.id);
+    });
+    updateSelectedCount();
+  }
+
+  function toggleRowSelect(checkbox) {
+    if (checkbox.checked) selectedIds.add(checkbox.dataset.id);
+    else selectedIds.delete(checkbox.dataset.id);
+    updateSelectedCount();
+  }
+
+  function updateSelectedCount() {
+    const btn = document.getElementById('publish-selected-btn');
+    document.getElementById('selected-count').textContent = selectedIds.size;
+    btn.style.display = selectedIds.size > 0 ? 'inline-block' : 'none';
+  }
+
+  async function publishSelected() {
+    if (selectedIds.size === 0) return;
+    if (!confirm(`Publish ${selectedIds.size} selected product(s)?`)) return;
+    const btn = document.getElementById('publish-selected-btn');
+    btn.textContent = 'Publishing…';
+    btn.disabled = true;
+    let success = 0, failed = 0;
+    for (const id of [...selectedIds]) {
+      try {
+        const r = await fetch(`${API}/admin/products/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
+          body: JSON.stringify({ status: 'published' })
+        });
+        if (r.ok) success++; else failed++;
+      } catch (e) { failed++; }
+    }
+    selectedIds.clear();
+    showToast(`Published ${success} product(s)${failed ? `, ${failed} failed` : ''}.`);
+    btn.disabled = false;
+    btn.innerHTML = 'Publish selected (<span id="selected-count">0</span>)';
+    document.getElementById('select-all-checkbox').checked = false;
+    loadProducts();
   }
 
   function renderProductsTable(products) {
     const tbody = document.getElementById('products-table-body');
     if (products.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:2rem;">No products found.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:2rem;">No products found.</td></tr>';
       return;
     }
     tbody.innerHTML = products.map(p => `
       <tr>
+        <td><input type="checkbox" class="row-checkbox" data-id="${p._id}" ${selectedIds.has(p._id) ? 'checked' : ''} onchange="toggleRowSelect(this)" /></td>
         <td>${p.img ? `<img src="${p.img}" onerror="this.style.display='none'" />` : '<div style="width:48px;height:48px;background:#f3f4f6;border-radius:6px;"></div>'}</td>
-        <td style="font-weight:600;max-width:300px;">${p.name || '—'}</td>
-        <td style="color:var(--muted);">${p.category || '—'}</td>
+        <td style="font-weight:600;max-width:280px;">${p.name || '—'}</td>
+        <td style="color:var(--muted);font-size:0.85rem;">${p.category || '—'}</td>
         <td><span class="status-badge status-${p.status || 'draft'}">${p.status || 'draft'}</span></td>
         <td style="color:var(--muted);">${p.sortOrder || 0}</td>
         <td style="color:var(--muted);font-size:0.8rem;">${p.updatedAt ? new Date(p.updatedAt).toLocaleDateString() : '—'}</td>
         <td>
           <button class="btn btn-secondary btn-small" onclick="editProduct('${p._id}')">Edit</button>
-          <button class="btn btn-danger btn-small" style="margin-left:4px;" onclick="deleteProduct('${p._id}','${p.name}')">Delete</button>
+          <button class="btn btn-danger btn-small" style="margin-left:4px;" onclick="deleteProduct('${p._id}','${(p.name||'').replace(/'/g,"\\'")}')">Delete</button>
         </td>
       </tr>
     `).join('');
   }
 
-  // EDIT / NEW PRODUCT
+  function autoSlug() {
+    const name = document.getElementById('edit-name').value;
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const slugEl = document.getElementById('edit-slug');
+    // only auto-fill if blank or matches previous auto-fill
+    if (!slugEl.dataset.manual) slugEl.value = slug;
+    document.getElementById('slug-preview').textContent = `URL: /products/${slug || 'your-slug'}.html`;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const slugEl = document.getElementById('edit-slug');
+    if (slugEl) slugEl.addEventListener('input', () => { slugEl.dataset.manual = '1'; });
+  });
+
+  function syncMetaDesc() {
+    const desc = document.getElementById('edit-desc').value;
+    const metaDesc = document.getElementById('edit-meta-desc');
+    if (!metaDesc.dataset.manual) metaDesc.value = desc.substring(0, 160);
+  }
+
+  function regenerateSEO() {
+    const name = document.getElementById('edit-name').value;
+    const desc = document.getElementById('edit-desc').value;
+    document.getElementById('edit-meta-title').value = name ? `${name} — bloomsbyVisaka` : '';
+    document.getElementById('edit-meta-desc').value  = desc.substring(0, 160);
+    delete document.getElementById('edit-meta-desc').dataset.manual;
+    showToast('SEO fields regenerated from basics.');
+  }
+
+  function previewUrlImage() {
+    const url = document.getElementById('edit-img-url').value.trim();
+    const preview = document.getElementById('img-preview');
+    const placeholder = document.getElementById('img-placeholder');
+    if (url) { preview.src = url; preview.style.display = 'block'; if(placeholder) placeholder.style.display='none'; }
+    else { preview.style.display = 'none'; if(placeholder) placeholder.style.display='block'; }
+  }
+
+  function aiAssistDesc() { showToast('AI assist: Fill in Title first, then it will suggest a description.'); }
+  function aiAssistMeta() { showToast('AI assist: Fill in the card description first, then regenerate SEO.'); }
+
   function newProduct() {
     editingProduct = null;
     uploadedImageUrl = '';
-    document.getElementById('edit-id').value = '';
-    document.getElementById('edit-name').value = '';
-    document.getElementById('edit-flowers').value = '';
+    ['edit-id','edit-name','edit-slug','edit-flowers','edit-img-url',
+     'edit-meta-title','edit-meta-desc','edit-meta-keywords'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.value = ''; delete el.dataset.manual; }
+    });
+    document.getElementById('edit-price').value    = '';
     document.getElementById('edit-category').value = 'Wedding';
-    document.getElementById('edit-status').value = 'draft';
-    document.getElementById('edit-price').value = '';
-    document.getElementById('edit-sort').value = '0';
-    document.getElementById('edit-desc').value = '';
-    document.getElementById('edit-img-url').value = '';
-    document.getElementById('img-preview').style.display = 'none';
-    document.getElementById('edit-title').textContent = 'New product';
-    document.getElementById('edit-status-label').textContent = 'Draft';
-    document.getElementById('edit-status-label').className = 'status-badge status-draft';
+    document.getElementById('edit-status').value   = 'draft';
+    document.getElementById('edit-sort').value     = '0';
+    document.getElementById('edit-desc').value     = '';
+    const preview = document.getElementById('img-preview');
+    const placeholder = document.getElementById('img-placeholder');
+    preview.style.display = 'none';
+    if (placeholder) placeholder.style.display = 'block';
+    document.getElementById('slug-preview').textContent = 'URL: /products/your-slug.html';
+    document.getElementById('edit-title').textContent   = 'New product';
+    document.getElementById('edit-status-label').textContent  = 'Draft';
+    document.getElementById('edit-status-label').className    = 'status-badge status-draft';
     document.getElementById('save-status').textContent = '';
     showPage('edit');
   }
@@ -473,59 +686,68 @@
     if (!p) return;
     editingProduct = p;
     uploadedImageUrl = '';
-    document.getElementById('edit-id').value = p._id;
-    document.getElementById('edit-name').value = p.name || '';
-    document.getElementById('edit-flowers').value = p.flowers || '';
-    document.getElementById('edit-category').value = p.category || 'Wedding';
-    document.getElementById('edit-status').value = p.status || 'draft';
-    document.getElementById('edit-price').value = p.price || '';
-    document.getElementById('edit-sort').value = p.sortOrder || 0;
-    document.getElementById('edit-desc').value = p.desc || p.description || '';
-    document.getElementById('edit-img-url').value = p.img || '';
+    document.getElementById('edit-id').value            = p._id;
+    document.getElementById('edit-name').value          = p.name || '';
+    document.getElementById('edit-slug').value          = p.slug || '';
+    document.getElementById('edit-flowers').value       = p.flowers || '';
+    document.getElementById('edit-category').value      = p.category || 'Wedding';
+    document.getElementById('edit-status').value        = p.status || 'draft';
+    document.getElementById('edit-price').value         = p.price || '';
+    document.getElementById('edit-sort').value          = p.sortOrder || 0;
+    document.getElementById('edit-desc').value          = p.desc || p.description || '';
+    document.getElementById('edit-img-url').value       = p.img || '';
+    document.getElementById('edit-meta-title').value    = p.metaTitle || '';
+    document.getElementById('edit-meta-desc').value     = p.metaDesc || '';
+    document.getElementById('edit-meta-keywords').value = p.metaKeywords || '';
+    const slug = p.slug || '';
+    document.getElementById('slug-preview').textContent = `URL: /products/${slug || 'your-slug'}.html`;
     const preview = document.getElementById('img-preview');
-    if (p.img) { preview.src = p.img; preview.style.display = 'block'; }
-    else preview.style.display = 'none';
+    const placeholder = document.getElementById('img-placeholder');
+    if (p.img) { preview.src = p.img; preview.style.display = 'block'; if(placeholder) placeholder.style.display='none'; }
+    else { preview.style.display = 'none'; if(placeholder) placeholder.style.display='block'; }
     document.getElementById('edit-title').textContent = 'Edit product';
-    const statusLabel = p.status || 'draft';
-    document.getElementById('edit-status-label').textContent = statusLabel.charAt(0).toUpperCase() + statusLabel.slice(1);
-    document.getElementById('edit-status-label').className = `status-badge status-${statusLabel}`;
+    const sl = p.status || 'draft';
+    document.getElementById('edit-status-label').textContent = sl.charAt(0).toUpperCase() + sl.slice(1);
+    document.getElementById('edit-status-label').className   = `status-badge status-${sl}`;
     document.getElementById('save-status').textContent = '';
     showPage('edit');
   }
 
   async function saveProduct() {
-    const id = document.getElementById('edit-id').value;
+    const id     = document.getElementById('edit-id').value;
     const imgUrl = uploadedImageUrl || document.getElementById('edit-img-url').value;
-    const data = {
-      name: document.getElementById('edit-name').value,
-      flowers: document.getElementById('edit-flowers').value,
-      category: document.getElementById('edit-category').value,
-      status: document.getElementById('edit-status').value,
-      price: document.getElementById('edit-price').value,
-      sortOrder: parseInt(document.getElementById('edit-sort').value) || 0,
-      desc: document.getElementById('edit-desc').value,
-      img: imgUrl
+    const priceVal = document.getElementById('edit-price').value;
+    const data   = {
+      name:         document.getElementById('edit-name').value,
+      slug:         document.getElementById('edit-slug').value,
+      flowers:      document.getElementById('edit-flowers').value,
+      category:     document.getElementById('edit-category').value,
+      status:       document.getElementById('edit-status').value,
+      price:        priceVal || '',
+      sortOrder:    parseInt(document.getElementById('edit-sort').value) || 0,
+      desc:         document.getElementById('edit-desc').value,
+      img:          imgUrl,
+      metaTitle:    document.getElementById('edit-meta-title').value,
+      metaDesc:     document.getElementById('edit-meta-desc').value,
+      metaKeywords: document.getElementById('edit-meta-keywords').value,
     };
-
-    if (!data.name) { showToast('Product name is required'); return; }
-
-    document.getElementById('save-btn').textContent = 'Saving...';
-    document.getElementById('save-btn').disabled = true;
-
-    const url = id ? `${API}/admin/products/${id}` : `${API}/admin/products`;
+    if (!data.name) { showToast('Product title is required'); return; }
+    document.getElementById('save-btn').textContent = 'Saving…';
+    document.getElementById('save-btn').disabled    = true;
+    const url    = id ? `${API}/admin/products/${id}` : `${API}/admin/products`;
     const method = id ? 'PUT' : 'POST';
-
     const r = await fetch(url, {
       method,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
       body: JSON.stringify(data)
     });
-
     document.getElementById('save-btn').textContent = 'Save product';
-    document.getElementById('save-btn').disabled = false;
-
+    document.getElementById('save-btn').disabled    = false;
     if (r.ok) {
-      document.getElementById('save-status').textContent = '✓ All changes saved';
+      const saved = '✓ All changes saved';
+      document.getElementById('save-status').textContent = saved;
+      const bottom = document.getElementById('save-status-bottom');
+      if (bottom) bottom.textContent = saved;
       showToast(id ? 'Product updated!' : 'Product created!');
       if (!id) {
         const result = await r.json();
@@ -539,22 +761,19 @@
 
   async function deleteProduct(id, name) {
     if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
-    await fetch(`${API}/admin/products/${id}`, {
-      method: 'DELETE',
-      headers: { Authorization: `Bearer ${TOKEN}` }
-    });
+    await fetch(`${API}/admin/products/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${TOKEN}` } });
     showToast('Product deleted');
     loadProducts();
   }
 
-  // IMAGE UPLOAD
+  // ── IMAGE UPLOAD ───────────────────────────────────────────────────────────
   async function handleImageUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = async (e) => {
       const base64 = e.target.result.split(',')[1];
-      showToast('Uploading image...');
+      showToast('Uploading image…');
       const r = await fetch('/.netlify/functions/upload', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
@@ -575,7 +794,7 @@
     reader.readAsDataURL(file);
   }
 
-  // ENQUIRIES
+  // ── ENQUIRIES ──────────────────────────────────────────────────────────────
   async function loadEnquiries() {
     const r = await fetch(`${API}/admin/enquiries`, { headers: { Authorization: `Bearer ${TOKEN}` } });
     const enquiries = await r.json();
@@ -590,7 +809,7 @@
         <td>${e.name || '—'}</td>
         <td style="color:var(--muted);">${e.email || '—'}</td>
         <td>${e.eventDate || '—'}</td>
-        <td style="max-width:250px;color:var(--muted);font-size:0.85rem;">${(e.message || '').substring(0, 80)}${(e.message || '').length > 80 ? '...' : ''}</td>
+        <td style="max-width:250px;color:var(--muted);font-size:0.85rem;">${(e.message || '').substring(0, 80)}${(e.message || '').length > 80 ? '…' : ''}</td>
         <td>${e.status === 'new' ? '<span class="new-badge">New</span>' : '<span style="color:var(--muted);font-size:0.85rem;">Seen</span>'}</td>
         <td><button class="btn btn-secondary btn-small" onclick="markSeen('${e._id}')">Mark seen</button></td>
       </tr>
@@ -606,7 +825,85 @@
     loadEnquiries();
   }
 
-  // TOAST
+  // ── REVIEWS ────────────────────────────────────────────────────────────────
+  async function loadReviews() {
+    const r = await fetch(`${API}/admin/reviews`, { headers: { Authorization: `Bearer ${TOKEN}` } });
+    allReviews = await r.json();
+    renderReviewsTable(allReviews);
+  }
+
+  function filterReviews() {
+    const filter = document.getElementById('filter-review-status').value;
+    let filtered = allReviews;
+    if (filter === 'pending')  filtered = allReviews.filter(r => !r.approved);
+    if (filter === 'approved') filtered = allReviews.filter(r =>  r.approved);
+    renderReviewsTable(filtered);
+  }
+
+  function renderStars(n) {
+    return '★'.repeat(n) + '☆'.repeat(5 - n);
+  }
+
+  function renderReviewsTable(reviews) {
+    const tbody = document.getElementById('reviews-table-body');
+    if (reviews.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:2rem;">No reviews found.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = reviews.map(r => `
+      <tr>
+        <td style="font-size:0.8rem;white-space:nowrap;">${new Date(r.createdAt).toLocaleDateString()}</td>
+        <td style="font-weight:600;">${escHtml(r.customerName || '—')}</td>
+        <td><span class="stars-display" title="${r.rating} out of 5">${renderStars(r.rating || 5)}</span></td>
+        <td style="color:var(--muted);font-size:0.85rem;">${escHtml(r.productName || '—')}</td>
+        <td class="review-text-cell">"${escHtml((r.reviewText || '').substring(0, 100))}${(r.reviewText || '').length > 100 ? '…' : ''}"</td>
+        <td>
+          <span class="status-badge ${r.approved ? 'status-approved' : 'status-pending'}">
+            ${r.approved ? 'Approved' : 'Pending'}
+          </span>
+        </td>
+        <td>
+          <div class="review-actions">
+            ${!r.approved ? `<button class="btn btn-success btn-small" onclick="approveReview('${r._id}')">✓ Approve</button>` : ''}
+            <button class="btn btn-danger btn-small" onclick="deleteReview('${r._id}')">✕ Delete</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function approveReview(id) {
+    const r = await fetch(`${API}/admin/reviews/${id}/approve`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${TOKEN}` }
+    });
+    if (r.ok) {
+      showToast('Review approved! It is now live on the website.');
+      loadReviews();
+    } else {
+      showToast('Error approving review.');
+    }
+  }
+
+  async function deleteReview(id) {
+    if (!confirm('Delete this review? This cannot be undone.')) return;
+    const r = await fetch(`${API}/admin/reviews/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${TOKEN}` }
+    });
+    if (r.ok) {
+      showToast('Review deleted.');
+      loadReviews();
+    } else {
+      showToast('Error deleting review.');
+    }
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── TOAST ──────────────────────────────────────────────────────────────────
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -614,7 +911,7 @@
     setTimeout(() => t.classList.remove('show'), 3000);
   }
 
-  // INIT
+  // ── INIT ───────────────────────────────────────────────────────────────────
   showPage('dashboard');
 </script>
 </body>

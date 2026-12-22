@@ -9,33 +9,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* ============================================================
-     BLOOMS BY VISAKA — single-file catalog (bloomsbyvisaka.com)
-     EDIT POINTS, all near the bottom <script>:
-       1) CONFIG    — your enquiry email + phone
-       2) PRODUCTS  — your garland list (copy a {} to add one)
-     Add a NEW category (e.g. "Tanjore Paintings") just by typing a
-     new "category" value — the filters rebuild themselves.
-     Swap a placeholder for a real photo:  img:"photos/your-file.jpg"
-     Swap the hero photo: see --hero-bg below.
-     ============================================================ */
-
   :root{
-    --blue:#1B3A8F;       /* primary: headlines + buttons */
+    --blue:#1B3A8F;
     --blue-deep:#13286A;
-    --red:#C8202E;        /* accent (logo 2nd word, links) */
+    --red:#C8202E;
     --red-lt:#E2515E;
-    --navy:#1B3A8F;         /* logo 1st word = primary blue */
-    --blush:#EAF0FB;        /* soft blue section band */
-    --cream:#F4F6FA;        /* cool catalog background */
+    --navy:#1B3A8F;
+    --blush:#EAF0FB;
+    --cream:#F4F6FA;
     --ink:#23262E;
     --muted:#646A77;
     --line:rgba(27,58,143,.16);
     --shadow:0 22px 48px -26px rgba(19,40,106,.42);
     --maxw:1180px;
-
-    /* HERO BACKGROUND — replace with a photo when you have one, e.g.
-       --hero-bg: url("photos/hero.jpg") center/cover no-repeat;        */
     --hero-bg:
       radial-gradient(110% 90% at 82% 18%, rgba(200,32,46,.42), transparent 50%),
       radial-gradient(120% 120% at 10% 90%, rgba(13,28,82,.66), transparent 55%),
@@ -59,7 +45,6 @@
     font-weight:600;color:var(--red);margin:0 0 .9rem;
   }
 
-  /* buttons */
   .btn{
     display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;border:none;
     font-family:inherit;font-size:.95rem;font-weight:500;text-decoration:none;
@@ -72,7 +57,6 @@
   .btn.light{background:#fff;color:var(--blue);}
   .btn.light:hover{background:#fff;transform:translateY(-1px);}
 
-  /* ---------- top bar ---------- */
   header.bar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
   .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;}
   .logo{font-family:"Poppins",sans-serif;font-weight:600;font-size:1.46rem;letter-spacing:.01em;text-decoration:none;}
@@ -84,7 +68,6 @@
   nav.links a.here{background:var(--blush);color:var(--blue);font-weight:500;}
   nav.links .btn{margin-left:.5rem;}
 
-  /* ---------- hero ---------- */
   .hero{position:relative;background:var(--hero-bg);min-height:90vh;display:flex;align-items:center;}
   .hero .wrap{width:100%;padding-top:60px;padding-bottom:60px;}
   .card-glass{
@@ -103,13 +86,11 @@
   .trust b{display:block;font-size:.86rem;font-weight:600;color:var(--ink);line-height:1.3;}
   .trust small{font-size:.8rem;color:var(--muted);}
 
-  /* ---------- generic section ---------- */
   section{padding:92px 0;}
   .sec-head{max-width:62ch;margin-bottom:2.6rem;}
   .sec-head h2{font-size:clamp(2rem,4.4vw,3rem);color:var(--blue);margin:.1rem 0 .7rem;}
   .sec-head p{margin:0;color:var(--muted);}
 
-  /* ---------- catalog ---------- */
   .catalog{background:var(--cream);}
   .filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.6rem;}
   .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:.5rem 1.15rem;border-radius:999px;font-size:.9rem;font-family:inherit;cursor:pointer;transition:all .18s;}
@@ -127,15 +108,38 @@
   .card .body h3{font-size:1.5rem;color:var(--blue);margin:0;}
   .card .body .flowers{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);}
   .card .body p{margin:.15rem 0 0;font-size:.92rem;color:var(--muted);flex:1;}
+  .card .price{font-size:.85rem;font-weight:600;color:var(--blue);margin-top:.3rem;}
   .card .enquire-link{margin-top:1rem;align-self:flex-start;background:none;border:none;padding:0;font-family:inherit;font-size:.92rem;font-weight:600;color:var(--blue);cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;}
   .card .enquire-link:hover{color:var(--red);}
   .card .enquire-link .arr{transition:transform .2s;}
   .card .enquire-link:hover .arr{transform:translateX(3px);}
   .empty{color:var(--muted);font-style:italic;padding:2rem 0;}
   .soon{margin-top:2.6rem;font-size:.9rem;color:var(--muted);}
+
+  /* PRODUCT MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(19,40,106,.55);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;}
+  .modal-overlay.open{opacity:1;pointer-events:all;}
+  .modal-box{position:relative;background:#fff;border-radius:20px;width:100%;max-width:820px;max-height:90vh;overflow-y:auto;box-shadow:0 40px 80px -20px rgba(19,40,106,.5);display:grid;grid-template-columns:1fr 1fr;transform:translateY(16px);transition:transform .28s;}
+  .modal-overlay.open .modal-box{transform:translateY(0);}
+  .modal-photo{aspect-ratio:3/4;position:relative;background:linear-gradient(160deg,var(--blue),var(--blue-deep));border-radius:20px 0 0 20px;overflow:hidden;min-height:300px;}
+  .modal-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .modal-photo .ph{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;opacity:.7;}
+  .modal-body{padding:36px 32px;display:flex;flex-direction:column;}
+  .modal-cat{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--red);margin-bottom:.5rem;}
+  .modal-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.1rem;font-weight:700;color:var(--blue);line-height:1.1;margin-bottom:.4rem;}
+  .modal-flowers{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;}
+  .modal-price{font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:1rem;}
+  .modal-desc{font-size:.95rem;color:#4a423c;line-height:1.8;flex:1;margin-bottom:1.4rem;overflow-y:auto;max-height:240px;padding-right:4px;}
+  .modal-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+  .modal-close:hover{background:#fff;}
+  .modal-actions{display:flex;gap:.75rem;flex-wrap:wrap;}
+  @media(max-width:640px){
+    .modal-box{grid-template-columns:1fr;}
+    .modal-photo{border-radius:20px 20px 0 0;aspect-ratio:16/9;min-height:180px;}
+    .modal-body{padding:24px 20px;}
+  }
   .soon b{color:var(--blue);}
 
-  /* ---------- mission (blush band) ---------- */
   .mission{background:var(--blush);}
   .mission .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;}
   .mission h2{font-size:clamp(2rem,4.4vw,3rem);color:var(--blue);margin:.2rem 0 1rem;}
@@ -148,7 +152,36 @@
   .mission .art{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(155deg,var(--blue),var(--blue-deep));display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);}
   .mission .art svg{width:52%;height:52%;}
 
-  /* ---------- enquiry ---------- */
+  /* REVIEWS SECTION */
+  .reviews-section{background:#fff;}
+  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-bottom:2.6rem;}
+  .review-card{background:var(--cream);border-radius:16px;padding:24px 26px;border:1px solid var(--line);}
+  .review-stars{display:flex;gap:3px;margin-bottom:.8rem;}
+  .review-stars span{font-size:1.1rem;color:#e9c46a;}
+  .review-card blockquote{margin:0 0 1rem;font-size:.97rem;color:#4a423c;line-height:1.65;font-style:italic;}
+  .review-card blockquote::before{content:'"';font-size:1.6rem;color:var(--red);opacity:.5;line-height:0;vertical-align:-.4rem;margin-right:.2rem;}
+  .review-meta{display:flex;align-items:center;gap:.6rem;}
+  .review-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-size:.9rem;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;}
+  .review-meta .name{font-weight:600;font-size:.9rem;color:var(--ink);}
+  .review-meta .product{font-size:.8rem;color:var(--muted);}
+  .no-reviews{color:var(--muted);font-style:italic;padding:1rem 0;}
+
+  /* REVIEW FORM */
+  .review-form-wrap{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:32px 36px;max-width:680px;margin-top:2rem;}
+  .review-form-wrap h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;color:var(--blue);margin:0 0 .4rem;}
+  .review-form-wrap p{font-size:.9rem;color:var(--muted);margin:0 0 1.4rem;}
+  .star-input{display:flex;gap:6px;margin-bottom:18px;}
+  .star-input label{font-size:1.8rem;cursor:pointer;color:#d1d5db;transition:color .15s;line-height:1;}
+  .star-input input{display:none;}
+  .star-input label:hover,.star-input label.selected{color:#e9c46a;}
+  .review-field{margin-bottom:14px;}
+  .review-field label{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px;color:var(--ink);}
+  .review-field input,.review-field textarea,.review-field select{width:100%;padding:.75rem 1rem;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:.95rem;}
+  .review-field textarea{min-height:110px;resize:vertical;}
+  .review-field input:focus,.review-field textarea:focus,.review-field select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red);}
+  .review-ok{display:none;background:#fff;border:1.5px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1rem;color:var(--blue);font-size:.9rem;}
+  .review-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+
   .enquiry{background:#fff;}
   .form-card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:38px;max-width:780px;}
   .ok-msg{display:none;background:#fff;border:1.5px solid var(--red);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.3rem;color:var(--blue);}
@@ -161,7 +194,6 @@
   .form-note{font-size:.84rem;color:var(--muted);margin:1rem 0 0;}
   .err{color:#b21f33;font-weight:500;}
 
-  /* ---------- footer ---------- */
   footer{background:var(--blue-deep);color:#F3D9D0;padding:60px 0 40px;}
   footer .cols{display:flex;flex-wrap:wrap;gap:44px;justify-content:space-between;}
   footer .logo .b1{color:#fff;}
@@ -172,17 +204,18 @@
   footer .col a:hover{color:#fff;}
   footer .legal{border-top:1px solid rgba(255,255,255,.14);margin-top:38px;padding-top:20px;font-size:.82rem;color:#C79A90;}
 
-  /* ---------- responsive ---------- */
   @media (max-width:880px){
     .mission .cols{grid-template-columns:1fr;gap:34px;}
     .card-glass{padding:36px 30px;}
     nav.links a:not(.btn){display:none;}
+    .review-two{grid-template-columns:1fr;}
   }
   @media (max-width:560px){
     .trust{grid-template-columns:1fr;}
     .two{grid-template-columns:1fr;}
     section{padding:64px 0;}
     .hero{min-height:auto;padding:40px 0;}
+    .review-form-wrap{padding:24px 20px;}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
   a:focus-visible,button:focus-visible,.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px;}
@@ -190,7 +223,6 @@
 </head>
 <body>
 
-<!-- reusable bloom symbol (rose-like layered flower) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="bloom" viewBox="0 0 100 100">
     <g>
@@ -214,7 +246,8 @@
     <a class="logo" href="#top"><span class="b1">bloomsby</span><span class="b2">Visaka</span></a>
     <nav class="links">
       <a class="here" href="#top">Home</a>
-      <a href="#catalog">Garlands</a>
+      <a href="#catalog">Collection</a>
+      <a href="#reviews">Reviews</a>
       <a href="#mission">About</a>
       <a href="#enquiry">Contact</a>
       <a class="btn solid" href="#enquiry">Send an enquiry</a>
@@ -228,9 +261,9 @@
     <div class="card-glass">
       <span class="eyebrow">Handcrafted · Fresh Flowers · Ships Nationwide</span>
       <h1>Indian Wedding &amp; Pooja Garlands, Made to Order</h1>
-      <p class="lede">Fresh-flower garlands for weddings, engagements, pooja and festivals — handcrafted to order and shipped across the USA. Rose, carnation and custom designs for every ritual, plus authentic <a href="#catalog">Tanjore art</a> coming soon.</p>
+      <p class="lede">Fresh-flower garlands for weddings, engagements, pooja and festivals — handcrafted to order and shipped across the USA. Rose, carnation and custom designs for every ritual, including bridal bouquets, gajra, floral jewellery, corsages and more.</p>
       <div class="cta-row">
-        <a class="btn solid" href="#catalog">Explore garlands</a>
+        <a class="btn solid" href="#catalog">Explore collection</a>
         <a class="btn ghost" href="#enquiry">Send an enquiry</a>
       </div>
       <div class="trust">
@@ -248,12 +281,12 @@
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">The collection</span>
-      <h2>Our garland catalog</h2>
-      <p>Carnation, rose and custom designs, handcrafted to order. Found one you love? Tap <b>Enquire</b> and we'll prepare a quote — pricing depends on flowers, length and quantity, so every order is made to measure.</p>
+      <h2>Our full catalog</h2>
+      <p>Garlands, bridal bouquets, gajra, floral jewellery, corsages and boutonnieres — all handcrafted to order. Found something you love? Tap <b>Enquire</b> and we'll prepare a quote.</p>
     </div>
-    <div class="filters" id="filters" role="group" aria-label="Filter garlands by occasion"></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
     <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>No garlands in this category yet — check back soon.</p>
+    <p class="empty" id="empty" hidden>No items in this category yet — check back soon.</p>
     <p class="soon">More on the way: <b>Tanjore paintings</b> and seasonal collections. The catalog is built to add new categories without rebuilding.</p>
   </div>
 </section>
@@ -265,14 +298,63 @@
       <div>
         <span class="eyebrow">Our mission</span>
         <h2>Tradition, crafted with care</h2>
-        <p>At bloomsbyVisaka, we believe culture is woven into the moments we celebrate. We craft fresh-flower garlands by hand for weddings, engagements, pooja and festivals — and ship them across the USA so families can mark their traditions, wherever they are.</p>
+        <p>At bloomsbyVisaka, we believe culture is woven into the moments we celebrate. We craft fresh-flower garlands, bridal bouquets, gajra, floral jewellery and more by hand — and ship them across the USA so families can mark their traditions, wherever they are.</p>
         <ul class="pts">
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M20 6 9 17l-5-5"/></svg><span><b>Made to order</b><small>Strung close to your event date for freshness.</small></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M20 6 9 17l-5-5"/></svg><span><b>Custom designs</b><small>Any flower, length or colour to match your theme.</small></span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M20 6 9 17l-5-5"/></svg><span><b>Local pickup &amp; nationwide shipping</b><small>Collect locally or have it delivered to your door.</small></span></li>
         </ul>
       </div>
-      <div class="art"><svg><use href="#bloom"/></svg></div>
+      <div class="art" style="background:none;padding:0;overflow:hidden;"><img src="/.netlify/functions/image/6a44e18f4c494f981c0e60b6" alt="Indian wedding mandap with fresh flower garlands" style="width:100%;height:100%;object-fit:cover;border-radius:20px;" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== REVIEWS ===================== -->
+<section class="reviews-section" id="reviews">
+  <div class="wrap">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2.6rem;">
+      <div class="sec-head" style="margin-bottom:0;">
+        <span class="eyebrow">Happy customers</span>
+        <h2>What our customers say</h2>
+        <p>Real reviews from real families who celebrated with bloomsbyVisaka.</p>
+      </div>
+      <a href="/testimonials.html" class="btn ghost" style="flex:none;">See all reviews →</a>
+    </div>
+    <div class="reviews-grid" id="reviews-grid">
+      <p class="no-reviews" id="reviews-loading">Loading reviews…</p>
+    </div>
+    <!-- Submit a review form -->
+    <div class="review-form-wrap">
+      <h3>Share your experience</h3>
+      <p>Ordered from us? We'd love to hear about your celebration.</p>
+      <div class="review-ok" id="reviewOk">🌸 Thank you! Your review will appear once approved.</div>
+      <div class="review-two">
+        <div class="review-field">
+          <label for="rv-name">Your name *</label>
+          <input id="rv-name" type="text" placeholder="e.g. Priya S." autocomplete="name" />
+        </div>
+        <div class="review-field">
+          <label for="rv-product">Which item?</label>
+          <select id="rv-product"><option value="">— select a product —</option></select>
+        </div>
+      </div>
+      <div class="review-field">
+        <label>Your rating *</label>
+        <div class="star-input" id="star-input" role="radiogroup" aria-label="Rating">
+          <input type="radio" name="rating" id="s1" value="1"><label for="s1" title="1 star">★</label>
+          <input type="radio" name="rating" id="s2" value="2"><label for="s2" title="2 stars">★</label>
+          <input type="radio" name="rating" id="s3" value="3"><label for="s3" title="3 stars">★</label>
+          <input type="radio" name="rating" id="s4" value="4"><label for="s4" title="4 stars">★</label>
+          <input type="radio" name="rating" id="s5" value="5" checked><label for="s5" title="5 stars">★</label>
+        </div>
+      </div>
+      <div class="review-field">
+        <label for="rv-text">Your review *</label>
+        <textarea id="rv-text" placeholder="Tell us about your experience — the occasion, how the flowers looked, your overall impression…"></textarea>
+      </div>
+      <button class="btn solid" id="submitReviewBtn" type="button">Submit review</button>
+      <p class="form-note" id="reviewErr"></p>
     </div>
   </div>
 </section>
@@ -293,7 +375,7 @@
       </div>
       <div class="two">
         <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email" /></div>
-        <div class="field"><label for="f-product">Garland of interest</label><select id="f-product"></select></div>
+        <div class="field"><label for="f-product">Item of interest</label><select id="f-product"></select></div>
       </div>
       <div class="field"><label for="f-msg">Occasion, length, quantity, date…</label><textarea id="f-msg" placeholder="e.g. A pair of var-mala garlands for a wedding on July 12, shipped to Chicago."></textarea></div>
       <button class="btn solid" id="sendBtn" type="button">Send enquiry</button>
@@ -301,6 +383,26 @@
     </div>
   </div>
 </section>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-photo" id="modal-photo">
+      <svg class="ph" viewBox="0 0 100 100"><use href="#bloom"/></svg>
+    </div>
+    <div class="modal-body">
+      <div class="modal-cat" id="modal-cat"></div>
+      <div class="modal-name" id="modal-title"></div>
+      <div class="modal-flowers" id="modal-flowers"></div>
+      <div class="modal-price" id="modal-price"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+      <div class="modal-actions">
+        <button class="btn solid" id="modal-enquire-btn">Request a Quote</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -317,7 +419,9 @@
       </div>
       <div class="col">
         <h4>Explore</h4>
-        <a href="#catalog">Garlands</a>
+        <a href="#catalog">Collection</a>
+        <a href="#reviews">Reviews</a>
+        <a href="/testimonials.html">All testimonials</a>
         <a href="#mission">About</a>
         <a href="#enquiry">Send an enquiry</a>
         <a href="/return-policy.html">Return Policy</a>
@@ -329,291 +433,126 @@
 
 <script>
 /* ============================================================
-   1) CONFIG — your enquiry inbox & phone
+   CONFIG
    ============================================================ */
 const CONFIG = {
-  enquiryEmail: "soundaryas@bloomsbyvisaka.com",   // <-- where enquiries are sent
+  enquiryEmail: "soundaryas@bloomsbyvisaka.com",
   phone: "(919) 602-8947"
 };
 
 /* ============================================================
-   2) PRODUCTS — your catalog.
-   Add a product: copy a { } block.   Add a category: type a new
-   "category" value (e.g. "Tanjore Paintings") — filters auto-update.
-   Real photo:  img:"photos/your-file.jpg"  (portrait works best).
+   PRODUCTS
    ============================================================ */
-const PRODUCTS = [
-  {
-    "name": "Angel Blossoms",
-    "flowers": "Ivory rose, white mums & soft greens",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_a3a29047df26400c.png",
-    "desc": "Ivory roses, white mums and soft greenery — a serene, photo-friendly wedding garland.",
-    "price": ""
-  },
-  {
-    "name": "Blush Champagne & White Rose",
-    "flowers": "Blush champagne rose, pearl & baby's breath",
-    "category": "Bridal",
-    "img": "https://visakadivines.com/images/uploads/upl_c4f2388c4dbe4380.png",
-    "desc": "Blush-champagne roses woven with pearls and baby's breath for a refined, luminous bridal look.",
-    "price": ""
-  },
-  {
-    "name": "Blushing Bride",
-    "flowers": "Pink & white carnation, gold ribbon",
-    "category": "Bridal",
-    "img": "https://visakadivines.com/images/uploads/upl_f8a8182b1651d2d4.png",
-    "desc": "Soft pink and white carnations in lush sections, tied with gold ribbon bows and a pink carnation ball finish.",
-    "price": ""
-  },
-  {
-    "name": "Crimson Opulence",
-    "flowers": "Red rose petal & gold bead",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_47858346a7b268b1.png",
-    "desc": "Closely strung fresh red rose petals and lustrous gold beads, handstrung into a bold, ceremonial garland.",
-    "price": ""
-  },
-  {
-    "name": "Crimson Royale",
-    "flowers": "Crimson rose, baby's breath & gold beads",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_231784bdf7a64d72.png",
-    "desc": "Deeply rich crimson roses and closely strung petals, crowned with elegant gold-bead accents.",
-    "price": ""
-  },
-  {
-    "name": "Dewy Pearls",
-    "flowers": "Carnation & silver pearl strands",
-    "category": "Bridal",
-    "img": "https://visakadivines.com/images/uploads/upl_101f91fcaf714216.jpg",
-    "desc": "Soft carnations draped with silver pearl strands — classic, graceful and wedding-ready.",
-    "price": ""
-  },
-  {
-    "name": "Emerald Whispers",
-    "flowers": "Rose, button mums & emerald greens",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_a49d84e0eef117b6.png",
-    "desc": "Rose heads, button mums and emerald greens for a fresh, garden-style varmala.",
-    "price": ""
-  },
-  {
-    "name": "Ivory Blush",
-    "flowers": "Blush rose, white mums & baby's breath",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_72ec9e92df8b391f.png",
-    "desc": "Soft blush-pink roses and white mums, layered with baby's breath and finished with flowing pearl tassels.",
-    "price": ""
-  },
-  {
-    "name": "Majesty's Grace",
-    "flowers": "Rose & carnation blend",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_85bfe0a555d6bd4f.png",
-    "desc": "Stately rose and carnation blend — full-bodied, traditional, and made for the mandapam.",
-    "price": ""
-  },
-  {
-    "name": "Pastel Perfection",
-    "flowers": "Pink rose & mums",
-    "category": "Bridal",
-    "img": "https://visakadivines.com/images/uploads/upl_d501356b50bf1755.jpg",
-    "desc": "Pink roses and mums in soft pastels — dreamy and contemporary for engagements.",
-    "price": ""
-  },
-  {
-    "name": "Peach Carnation & Rose",
-    "flowers": "Peach carnation & rose",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_f00ab0de61e9a438.png",
-    "desc": "Peach carnations mixed with fresh rose heads — warm, wedding-ready and full of texture.",
-    "price": ""
-  },
-  {
-    "name": "Peach Icing",
-    "flowers": "Peach rose & cushion mums",
-    "category": "Bridal",
-    "img": "https://visakadivines.com/images/uploads/upl_ee427edddae60f64.png",
-    "desc": "Peach roses and cushion mums in a soft, dreamy bridal combination.",
-    "price": ""
-  },
-  {
-    "name": "Peach Rose & Baby's Breath",
-    "flowers": "Peach rose & baby's breath",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_e0b76d8222d850cd.png",
-    "desc": "Soft peach roses and delicate baby's breath, handstrung into a graceful garland with flowing tassels.",
-    "price": ""
-  },
-  {
-    "name": "Pearl Serenity",
-    "flowers": "White baby's breath & rose tassels",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_8d733c4752219c05.png",
-    "desc": "Pure white baby's breath, delicately handstrung and finished with soft white rose-bud tassels.",
-    "price": ""
-  },
-  {
-    "name": "Pink Whole Rose & Carnation",
-    "flowers": "Pink whole rose & carnation",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_7ee2afc8018426cf.png",
-    "desc": "Pink whole roses blended with carnations — soft, festive and full-bodied.",
-    "price": ""
-  },
-  {
-    "name": "Pretty in Pink",
-    "flowers": "Pink rose & mums",
-    "category": "Bridal",
-    "img": "prettyinpink.png",
-    "desc": "Dreamy pink roses and mums — soft, romantic and made for bridal moments.",
-    "price": ""
-  },
-  {
-    "name": "Red & White Carnation",
-    "flowers": "Red & white carnation",
-    "category": "Pooja & Festival",
-    "img": "https://visakadivines.com/images/uploads/upl_64bf9e7aedbd6562.png",
-    "desc": "Crisp red and white carnations — a traditional South Indian wedding and pooja favourite.",
-    "price": ""
-  },
-  {
-    "name": "Red & White Rose",
-    "flowers": "Red & white whole rose",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_c1818d226ad6f734.png",
-    "desc": "Fresh red and white roses hand-strung with care — made to order for your wedding, pooja, or festival.",
-    "price": ""
-  },
-  {
-    "name": "Red & White Whole Rose",
-    "flowers": "Red & white whole rose",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_7dd118fb4057f417.png",
-    "desc": "Hand-strung whole roses in red and white — a traditional, full-volume wedding garland.",
-    "price": ""
-  },
-  {
-    "name": "Red Whole Rose",
-    "flowers": "Fresh red whole rose",
-    "category": "Bridal",
-    "img": "https://visakadivines.com/images/thumbs/3.jpg",
-    "desc": "Dense whole-rose garland in classic red — for bridal varmala and traditional ceremonies.",
-    "price": ""
-  },
-  {
-    "name": "Rose Radiance",
-    "flowers": "Rose, pearl & baby's breath",
-    "category": "Bridal",
-    "img": "https://visakadivines.com/images/uploads/upl_5637b2ff48a86d20.png",
-    "desc": "Roses woven with pearls and baby's breath — luminous, romantic and bridal.",
-    "price": ""
-  },
-  {
-    "name": "Royal Velvette",
-    "flowers": "Spray rose & cushion mums",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_e20298ec34dd8c77.jpg",
-    "desc": "Spray roses and cushion mums in a regal, full-bodied wedding garland.",
-    "price": ""
-  },
-  {
-    "name": "Ruby Elegance",
-    "flowers": "Ruby rose & cushion mums",
-    "category": "Bridal",
-    "img": "https://visakadivines.com/images/uploads/upl_ca31fb2b4f5fc25b.png",
-    "desc": "Deep ruby roses and cushion mums in a bold, photogenic varmala for the grandest entrances.",
-    "price": ""
-  },
-  {
-    "name": "Ruby Frost",
-    "flowers": "Red & white carnation",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_450d596b9d602256.png",
-    "desc": "Bold red and pure white carnations alternating in lush sections, finished with a rich red carnation tassel.",
-    "price": ""
-  },
-  {
-    "name": "Summer Meadow",
-    "flowers": "Rose & cushion mums",
-    "category": "Pooja & Festival",
-    "img": "https://visakadivines.com/images/uploads/upl_b03db045dea4fa51.png",
-    "desc": "Rose and cushion mums in a fresh, vibrant garland for pooja and festivals.",
-    "price": ""
-  },
-  {
-    "name": "Violet Fascination",
-    "flowers": "Violet cushion mums & white rose",
-    "category": "Bridal",
-    "img": "https://visakadivines.com/images/uploads/upl_300af6d67bf774b1.jpg",
-    "desc": "Violet cushion mums and white roses — a distinctive, standout pairing for a memorable wedding.",
-    "price": ""
-  },
-  {
-    "name": "White & Pink Carnation Rose",
-    "flowers": "White & pink carnation with rose",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/thumbs/CAR_ROSE_WHITE_PINK1.jpg",
-    "desc": "White and pink carnations with rose accents — a bright, classic combination for any ceremony.",
-    "price": ""
-  },
-  {
-    "name": "White Whispers",
-    "flowers": "White rose, button mums & baby's breath",
-    "category": "Wedding",
-    "img": "https://visakadivines.com/images/uploads/upl_7e621f23a6c8afbc.jpg",
-    "desc": "Crisp white carnations and delicate baby's breath — timeless and elegant.",
-    "price": ""
-  }
-];
+let PRODUCTS = [];
+
+function normalizeProduct(p){
+  return {
+    _id: p._id,
+    name: p.name || p.title || "",
+    flowers: p.flowers || p.material || "",
+    category: p.category || "Other",
+    img: p.img || p.image || p.imageUrl || "",
+    desc: p.desc || p.description || "",
+    price: p.price || "",
+    slug: p.slug || "",
+    _id: p._id
+  };
+}
 
 /* per-category placeholder gradient */
 const CAT_TINT = {
-  "Wedding":["#C8202E","#7d121b"],
-  "Bridal":["#1B3A8F","#13286A"],
+  "Wedding":        ["#C8202E","#7d121b"],
+  "Bridal":         ["#1B3A8F","#13286A"],
+  "Bridal Bouquets":["#D4437C","#8f1b4e"],
   "Pooja & Festival":["#D5402F","#8f2014"],
-  "Condolence":["#5D6A82","#39424f"],
-  "Fragrant Soaps":["#3E8E7E","#22504A"],
-  "Tanjore Paintings":["#B0822B","#6e4f12"]
+  "Condolence":     ["#5D6A82","#39424f"],
+  "Fragrant Soaps": ["#3E8E7E","#22504A"],
+  "Tanjore Paintings":["#B0822B","#6e4f12"],
+  "Tanjore Art":      ["#C49A22","#7a5e0e"],
+  "Gajra/Gajre/Bracelet":["#7B5EA7","#4a2d75"],
+  "Floral Jewellery":["#C06B2E","#7a3e14"],
+  "Corsages":       ["#2E8B57","#1a5c38"],
+  "Boutonnieres":   ["#1B6A8F","#0e3d54"]
 };
 const DEFAULT_TINT = ["#1B3A8F","#13286A"];
 
-/* ---------- render filters + grid ---------- */
-const grid=document.getElementById('grid');
-const filtersEl=document.getElementById('filters');
-const emptyEl=document.getElementById('empty');
-const categories=["All",...[...new Set(PRODUCTS.map(p=>p.category))]];
-let active="All";
+const grid        = document.getElementById('grid');
+const filtersEl   = document.getElementById('filters');
+const emptyEl     = document.getElementById('empty');
+let categories    = ["All"];
+let active        = "All";
+
+function preselectProduct(){
+  const name = new URLSearchParams(location.search).get("product");
+  if(!name) return;
+  document.getElementById("f-product").value = name;
+  document.getElementById("enquiry").scrollIntoView();
+}
+
+async function loadProducts(){
+  try{
+    const res  = await fetch('/.netlify/functions/api/products');
+    const data = await res.json();
+    PRODUCTS   = (Array.isArray(data) ? data : []).map(normalizeProduct);
+  }catch(e){
+    console.error('Failed to load products', e);
+    PRODUCTS = [];
+  }
+  categories = ["All", ...[...new Set(PRODUCTS.map(p=>p.category))]];
+  renderFilters();
+  renderGrid();
+
+  // Populate enquiry product select
+  const productSelect = document.getElementById('f-product');
+  productSelect.innerHTML = `<option value="">General enquiry</option>` +
+    PRODUCTS.map(p=>`<option value="${p.name}">${p.name}${p.flowers ? ' — '+p.flowers : ''}</option>`).join("");
+
+  // Populate review product select
+  const rvSelect = document.getElementById('rv-product');
+  rvSelect.innerHTML = `<option value="">— select a product —</option>` +
+    PRODUCTS.map(p=>`<option value="${p.name}">${p.name}</option>`).join("");
+  preselectProduct();
+}
 
 function placeholder(cat){
-  const [a,b]=CAT_TINT[cat]||DEFAULT_TINT;
+  const [a,b] = CAT_TINT[cat] || DEFAULT_TINT;
   return `<div class="photo" style="background:linear-gradient(160deg,${a},${b})"><svg class="ph-bloom"><use href="#bloom"/></svg>`;
 }
+function truncate(str, n){
+  if (!str) return '';
+  return str.length > n ? str.substring(0, n).trimEnd() + '…' : str;
+}
+function slugOf(p){
+  const s = v => String(v||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return s(p.slug || p.name) || String(p._id);
+}
+
 function cardHTML(p){
   const open = p.img
-    ? `<div class="photo"><img src="${p.img}" alt="${p.name} garland — ${p.flowers}"/>`
+    ? `<div class="photo"><img src="${p.img}" alt="${p.name} — ${p.flowers}" loading="lazy"/>`
     : placeholder(p.category);
-  return `<article class="card">
+  const priceHTML = p.price ? `<div class="price">${p.price}</div>` : "";
+  const shortDesc = truncate(p.desc, 120);
+  const id = encodeURIComponent(p._id || p.name);
+  return `<a class="card" style="text-decoration:none;color:inherit;" href="/products/${slugOf(p)}.html">
     ${open}<span class="tag">${p.category}</span></div>
     <div class="body">
       <span class="flowers">${p.flowers}</span>
       <h3>${p.name}</h3>
-      <p>${p.desc}</p>
-      <button class="enquire-link" data-product="${p.name}">Enquire <span class="arr">›</span></button>
+      <p>${shortDesc}</p>
+      ${priceHTML}
+      <span class="enquire-link">View details <span class="arr">›</span></span>
     </div>
-  </article>`;
+  </a>`;
 }
 function renderGrid(){
   const list = active==="All" ? PRODUCTS : PRODUCTS.filter(p=>p.category===active);
   grid.innerHTML = list.map(cardHTML).join("");
   emptyEl.hidden = list.length>0;
-  document.querySelectorAll('.enquire-link').forEach(b=>{
-    b.addEventListener('click',()=>{
-      document.getElementById('f-product').value=b.dataset.product;
-      document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});
-      setTimeout(()=>document.getElementById('f-name').focus(),500);
+  // keyboard support for cards
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('keydown', e=>{
+      if(e.key==='Enter'||e.key===' ') card.click();
     });
   });
 }
@@ -621,35 +560,179 @@ function renderFilters(){
   filtersEl.innerHTML = categories.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c===active}">${c}</button>`).join("");
   filtersEl.querySelectorAll('.chip').forEach(ch=>{
     ch.addEventListener('click',()=>{
-      active=ch.dataset.cat;
+      active = ch.dataset.cat;
       filtersEl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat===active));
       renderGrid();
     });
   });
 }
 
-/* ---------- enquiry select + submit ---------- */
-const productSelect=document.getElementById('f-product');
-productSelect.innerHTML = `<option value="">General enquiry</option>` +
-  PRODUCTS.map(p=>`<option value="${p.name}">${p.name} — ${p.flowers}</option>`).join("");
-
+/* ============================================================
+   ENQUIRY FORM
+   ============================================================ */
 document.getElementById('sendBtn').addEventListener('click',()=>{
-  const v=id=>document.getElementById(id).value.trim();
+  const v = id => document.getElementById(id).value.trim();
   const name=v('f-name'),phone=v('f-phone'),email=v('f-email'),
         product=v('f-product')||"General enquiry",msg=v('f-msg');
-  const err=document.getElementById('errNote'); err.textContent="";
+  const err = document.getElementById('errNote'); err.textContent="";
   if(!name){err.className="form-note err";err.textContent="Please add your name.";return;}
   if(!phone&&!email){err.className="form-note err";err.textContent="Please add a phone number or email so we can reply.";return;}
-  const subject=`Garland enquiry: ${product}`;
-  const body=`Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nGarland: ${product}\n\n${msg}`;
-  window.location.href=`mailto:${CONFIG.enquiryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  document.getElementById('okMsg').style.display="block";
+  const subject = `Garland enquiry: ${product}`;
+  const body    = `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nItem: ${product}\n\n${msg}`;
+  window.location.href = `mailto:${CONFIG.enquiryEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  document.getElementById('okMsg').style.display = "block";
 });
 
-/* ---------- init ---------- */
-renderFilters();
-renderGrid();
-document.getElementById('yr').textContent=new Date().getFullYear();
+/* ============================================================
+   REVIEWS — load & display
+   ============================================================ */
+async function loadReviews(){
+  const container = document.getElementById('reviews-grid');
+  try{
+    const res     = await fetch('/.netlify/functions/api/reviews');
+    const reviews = await res.json();
+    document.getElementById('reviews-loading').remove();
+    if(!reviews.length){
+      container.innerHTML = '<p class="no-reviews">No reviews yet — be the first to share your experience!</p>';
+      return;
+    }
+    // Show up to 6 on homepage
+    const shown = reviews.slice(0,6);
+    container.innerHTML = shown.map(reviewCardHTML).join("");
+  }catch(e){
+    document.getElementById('reviews-loading').textContent = "Couldn't load reviews right now.";
+  }
+}
+
+function stars(n){
+  return Array.from({length:5},(_,i)=>`<span style="color:${i<n?'#e9c46a':'#d1d5db'}">★</span>`).join('');
+}
+function reviewCardHTML(r){
+  const initials = (r.customerName||'?').split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  return `<div class="review-card">
+    <div class="review-stars">${stars(r.rating||5)}</div>
+    <blockquote>${escHtml(r.reviewText)}</blockquote>
+    <div class="review-meta">
+      <div class="review-avatar">${initials}</div>
+      <div>
+        <div class="name">${escHtml(r.customerName)}</div>
+        ${r.productName ? `<div class="product">${escHtml(r.productName)}</div>` : ''}
+      </div>
+    </div>
+  </div>`;
+}
+function escHtml(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ============================================================
+   REVIEWS — star input UX
+   ============================================================ */
+(function(){
+  const labels = document.querySelectorAll('#star-input label');
+  function updateStars(){
+    const checked = document.querySelector('#star-input input:checked');
+    const val     = checked ? parseInt(checked.value) : 5;
+    labels.forEach((l,i)=>l.classList.toggle('selected', i < val));
+  }
+  document.querySelectorAll('#star-input input').forEach(r=>{
+    r.addEventListener('change', updateStars);
+  });
+  updateStars();
+})();
+
+/* ============================================================
+   REVIEWS — submit form
+   ============================================================ */
+document.getElementById('submitReviewBtn').addEventListener('click', async ()=>{
+  const name   = document.getElementById('rv-name').value.trim();
+  const text   = document.getElementById('rv-text').value.trim();
+  const product= document.getElementById('rv-product').value;
+  const ratingEl = document.querySelector('#star-input input:checked');
+  const rating = ratingEl ? parseInt(ratingEl.value) : 5;
+  const errEl  = document.getElementById('reviewErr');
+  errEl.textContent = "";
+  if(!name){errEl.className="form-note err";errEl.textContent="Please enter your name.";return;}
+  if(!text){errEl.className="form-note err";errEl.textContent="Please write your review.";return;}
+
+  const btn = document.getElementById('submitReviewBtn');
+  btn.textContent = "Submitting…";
+  btn.disabled    = true;
+  try{
+    const r = await fetch('/.netlify/functions/api/reviews',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ customerName:name, rating, reviewText:text, productName:product })
+    });
+    if(r.ok){
+      document.getElementById('reviewOk').style.display = "block";
+      document.getElementById('rv-name').value  = "";
+      document.getElementById('rv-text').value  = "";
+      document.getElementById('rv-product').value = "";
+    } else {
+      errEl.className="form-note err";errEl.textContent="Something went wrong — please try again.";
+    }
+  }catch(e){
+    errEl.className="form-note err";errEl.textContent="Network error — please try again.";
+  }
+  btn.textContent = "Submit review";
+  btn.disabled    = false;
+});
+
+/* ============================================================
+   PRODUCT MODAL
+   ============================================================ */
+function openModal(encodedId){
+  const id = decodeURIComponent(encodedId);
+  const p  = PRODUCTS.find(x=>(x._id===id)||(x.name===id));
+  if(!p) return;
+
+  // photo
+  const photoEl = document.getElementById('modal-photo');
+  if(p.img){
+    photoEl.innerHTML = `<img src="${p.img}" alt="${p.name}" />`;
+  } else {
+    const [a,b] = CAT_TINT[p.category]||DEFAULT_TINT;
+    photoEl.innerHTML = `<svg class="ph" viewBox="0 0 100 100"><use href="#bloom"/></svg>`;
+    photoEl.style.background = `linear-gradient(160deg,${a},${b})`;
+  }
+
+  document.getElementById('modal-cat').textContent     = p.category;
+  document.getElementById('modal-title').textContent   = p.name;
+  document.getElementById('modal-flowers').textContent = p.flowers;
+  document.getElementById('modal-price').textContent   = p.price || '';
+  document.getElementById('modal-price').style.display = p.price ? 'block' : 'none';
+  document.getElementById('modal-desc').textContent    = p.desc;
+
+  // enquire button wires up to enquiry form
+  document.getElementById('modal-enquire-btn').onclick = ()=>{
+    closeModal();
+    document.getElementById('f-product').value = p.name;
+    document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>document.getElementById('f-name').focus(),500);
+  };
+
+  document.getElementById('productModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+  document.getElementById('productModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('productModal').addEventListener('click', e=>{
+  if(e.target===document.getElementById('productModal')) closeModal();
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ============================================================
+   INIT
+   ============================================================ */
+loadProducts();
+loadReviews();
+document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 
 <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
