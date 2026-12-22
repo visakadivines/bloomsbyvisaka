@@ -515,7 +515,7 @@ function renderFilters(){
   const showTypes = active==="Wearable Florals";
   typeFiltersEl.hidden = !showTypes;
   if(showTypes){
-    const present = WEARABLE_TYPES.filter(x=>PRODUCTS.some(p=>p.category==="Wearable Florals" && p.wearableType===x));
+    const present = WEARABLE_TYPES;
     typeFiltersEl.innerHTML = ["All",...present].map(x=>`<button class="chip small" data-type="${x}" aria-pressed="${x===activeType}">${x}</button>`).join("");
     typeFiltersEl.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{ activeType=ch.dataset.type; renderFilters(); renderGrid(); }));
   } else typeFiltersEl.innerHTML = "";
