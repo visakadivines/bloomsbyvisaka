@@ -453,7 +453,9 @@ function normalizeProduct(p){
     category: p.category || "Other",
     img: p.img || p.image || p.imageUrl || "",
     desc: p.desc || p.description || "",
-    price: p.price || ""
+    price: p.price || "",
+    slug: p.slug || "",
+    _id: p._id
   };
 }
 
@@ -480,6 +482,13 @@ const emptyEl     = document.getElementById('empty');
 let categories    = ["All"];
 let active        = "All";
 
+function preselectProduct(){
+  const name = new URLSearchParams(location.search).get("product");
+  if(!name) return;
+  document.getElementById("f-product").value = name;
+  document.getElementById("enquiry").scrollIntoView();
+}
+
 async function loadProducts(){
   try{
     const res  = await fetch('/.netlify/functions/api/products');
@@ -502,6 +511,7 @@ async function loadProducts(){
   const rvSelect = document.getElementById('rv-product');
   rvSelect.innerHTML = `<option value="">— select a product —</option>` +
     PRODUCTS.map(p=>`<option value="${p.name}">${p.name}</option>`).join("");
+  preselectProduct();
 }
 
 function placeholder(cat){
@@ -512,6 +522,11 @@ function truncate(str, n){
   if (!str) return '';
   return str.length > n ? str.substring(0, n).trimEnd() + '…' : str;
 }
+function slugOf(p){
+  const s = v => String(v||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return s(p.slug || p.name) || String(p._id);
+}
+
 function cardHTML(p){
   const open = p.img
     ? `<div class="photo"><img src="${p.img}" alt="${p.name} — ${p.flowers}" loading="lazy"/>`
@@ -519,7 +534,7 @@ function cardHTML(p){
   const priceHTML = p.price ? `<div class="price">${p.price}</div>` : "";
   const shortDesc = truncate(p.desc, 120);
   const id = encodeURIComponent(p._id || p.name);
-  return `<article class="card" style="cursor:pointer;" onclick="openModal('${id}')" role="button" tabindex="0" aria-label="View ${p.name} details">
+  return `<a class="card" style="text-decoration:none;color:inherit;" href="/products/${slugOf(p)}.html">
     ${open}<span class="tag">${p.category}</span></div>
     <div class="body">
       <span class="flowers">${p.flowers}</span>
@@ -528,7 +543,7 @@ function cardHTML(p){
       ${priceHTML}
       <span class="enquire-link">View details <span class="arr">›</span></span>
     </div>
-  </article>`;
+  </a>`;
 }
 function renderGrid(){
   const list = active==="All" ? PRODUCTS : PRODUCTS.filter(p=>p.category===active);
