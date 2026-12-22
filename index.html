@@ -4,10 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>bloomsbyVisaka — Indian Wedding &amp; Pooja Garlands, Shipped Nationwide</title>
-<meta name="description" content="Handcrafted fresh-flower garlands for Indian weddings, engagements, pooja and festivals — made to order and shipped across the USA. Browse the catalog and send an enquiry." />
+<meta name="description" content="Fresh flower garlands for Indian weddings in USA — varmala and jaimala handmade to order in Plainfield, IL, serving Naperville, Aurora, Bolingbrook, Joliet and Chicago, shipped overnight across the USA." />
+<meta name="keywords" content="indian flowers in usa, fresh flower garlands for indian weddings in usa, North Indian garlands, Indian wedding garland Naperville, varmala Aurora, jaimala Bolingbrook, fresh flower garlands Chicago, Plainfield IL garlands" />
+<meta name="site-version" content="2026-12-22-wearable-related" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap&v=20261222" rel="stylesheet">
 <style>
   :root{
     --blue:#1B3A8F;
@@ -97,6 +99,10 @@
   .chip:hover{border-color:var(--red);}
   .chip[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue);}
 
+  .type-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:-1.8rem 0 2.2rem;}
+  .type-filters[hidden]{display:none;}
+  .chip.small{font-size:.82rem;padding:.35rem .9rem;}
+  .service-line{margin:1rem 0 0;color:#4a423c;font-size:.95rem;}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:30px;}
   .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;}
   .card:hover{transform:translateY(-6px);box-shadow:0 30px 56px -26px rgba(78,14,25,.55);}
@@ -115,72 +121,6 @@
   .card .enquire-link:hover .arr{transform:translateX(3px);}
   .empty{color:var(--muted);font-style:italic;padding:2rem 0;}
   .soon{margin-top:2.6rem;font-size:.9rem;color:var(--muted);}
-
-  /* PRODUCT MODAL */
-  .modal-overlay{position:fixed;inset:0;background:rgba(19,40,106,.55);backdrop-filter:blur(4px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s;}
-  .modal-overlay.open{opacity:1;pointer-events:all;}
-  .modal-box{position:relative;background:#fff;border-radius:20px;width:100%;max-width:820px;max-height:90vh;overflow-y:auto;box-shadow:0 40px 80px -20px rgba(19,40,106,.5);display:grid;grid-template-columns:1fr 1fr;transform:translateY(16px);transition:transform .28s;}
-  .modal-overlay.open .modal-box{transform:translateY(0);}
-  .modal-photo{aspect-ratio:3/4;position:relative;background:linear-gradient(160deg,var(--blue),var(--blue-deep));border-radius:20px 0 0 20px;overflow:hidden;min-height:300px;}
-  .modal-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .modal-photo .ph{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80px;height:80px;opacity:.7;}
-  .modal-body{padding:36px 32px;display:flex;flex-direction:column;}
-  .modal-cat{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--red);margin-bottom:.5rem;}
-  .modal-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:2.1rem;font-weight:700;color:var(--blue);line-height:1.1;margin-bottom:.4rem;}
-  .modal-flowers{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;}
-  .modal-price{font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:1rem;}
-  .modal-desc{font-size:.95rem;color:#4a423c;line-height:1.8;flex:1;margin-bottom:1.4rem;overflow-y:auto;max-height:240px;padding-right:4px;}
-  .modal-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.92);border:none;border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);z-index:10;box-shadow:0 2px 8px rgba(0,0,0,.12);}
-  .modal-close:hover{background:#fff;}
-  .modal-actions{display:flex;gap:.75rem;flex-wrap:wrap;}
-  @media(max-width:640px){
-    .modal-box{grid-template-columns:1fr;}
-    .modal-photo{border-radius:20px 20px 0 0;aspect-ratio:16/9;min-height:180px;}
-    .modal-body{padding:24px 20px;}
-  }
-  .soon b{color:var(--blue);}
-
-  .mission{background:var(--blush);}
-  .mission .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;}
-  .mission h2{font-size:clamp(2rem,4.4vw,3rem);color:var(--blue);margin:.2rem 0 1rem;}
-  .mission p{color:#5a514b;}
-  .pts{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:1.1rem;}
-  .pts li{display:flex;gap:.8rem;align-items:flex-start;}
-  .pts svg{width:22px;height:22px;flex:none;margin-top:4px;stroke:var(--red);}
-  .pts b{display:block;color:var(--ink);font-weight:600;}
-  .pts small{color:var(--muted);}
-  .mission .art{aspect-ratio:4/5;border-radius:20px;background:linear-gradient(155deg,var(--blue),var(--blue-deep));display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);}
-  .mission .art svg{width:52%;height:52%;}
-
-  /* REVIEWS SECTION */
-  .reviews-section{background:#fff;}
-  .reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-bottom:2.6rem;}
-  .review-card{background:var(--cream);border-radius:16px;padding:24px 26px;border:1px solid var(--line);}
-  .review-stars{display:flex;gap:3px;margin-bottom:.8rem;}
-  .review-stars span{font-size:1.1rem;color:#e9c46a;}
-  .review-card blockquote{margin:0 0 1rem;font-size:.97rem;color:#4a423c;line-height:1.65;font-style:italic;}
-  .review-card blockquote::before{content:'"';font-size:1.6rem;color:var(--red);opacity:.5;line-height:0;vertical-align:-.4rem;margin-right:.2rem;}
-  .review-meta{display:flex;align-items:center;gap:.6rem;}
-  .review-avatar{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-size:.9rem;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none;}
-  .review-meta .name{font-weight:600;font-size:.9rem;color:var(--ink);}
-  .review-meta .product{font-size:.8rem;color:var(--muted);}
-  .no-reviews{color:var(--muted);font-style:italic;padding:1rem 0;}
-
-  /* REVIEW FORM */
-  .review-form-wrap{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:32px 36px;max-width:680px;margin-top:2rem;}
-  .review-form-wrap h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.7rem;color:var(--blue);margin:0 0 .4rem;}
-  .review-form-wrap p{font-size:.9rem;color:var(--muted);margin:0 0 1.4rem;}
-  .star-input{display:flex;gap:6px;margin-bottom:18px;}
-  .star-input label{font-size:1.8rem;cursor:pointer;color:#d1d5db;transition:color .15s;line-height:1;}
-  .star-input input{display:none;}
-  .star-input label:hover,.star-input label.selected{color:#e9c46a;}
-  .review-field{margin-bottom:14px;}
-  .review-field label{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px;color:var(--ink);}
-  .review-field input,.review-field textarea,.review-field select{width:100%;padding:.75rem 1rem;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:.95rem;}
-  .review-field textarea{min-height:110px;resize:vertical;}
-  .review-field input:focus,.review-field textarea:focus,.review-field select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red);}
-  .review-ok{display:none;background:#fff;border:1.5px solid var(--red);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1rem;color:var(--blue);font-size:.9rem;}
-  .review-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
 
   .enquiry{background:#fff;}
   .form-card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:38px;max-width:780px;}
@@ -220,6 +160,7 @@
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
   a:focus-visible,button:focus-visible,.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px;}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"BloomsbyVisaka","url":"https://bloomsbyvisaka.com/","telephone":"+1-919-602-8947","email":"soundaryas@bloomsbyvisaka.com","address":{"@type":"PostalAddress","addressLocality":"Plainfield","addressRegion":"IL","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Plainfield"},{"@type":"City","name":"Naperville"},{"@type":"City","name":"Aurora"},{"@type":"City","name":"Bolingbrook"},{"@type":"City","name":"Joliet"},{"@type":"City","name":"Chicago"},{"@type":"Country","name":"United States"}]}</script>
 </head>
 <body>
 
@@ -261,7 +202,8 @@
     <div class="card-glass">
       <span class="eyebrow">Handcrafted · Fresh Flowers · Ships Nationwide</span>
       <h1>Indian Wedding &amp; Pooja Garlands, Made to Order</h1>
-      <p class="lede">Fresh-flower garlands for weddings, engagements, pooja and festivals — handcrafted to order and shipped across the USA. Rose, carnation and custom designs for every ritual, including bridal bouquets, gajra, floral jewellery, corsages and more.</p>
+      <p class="lede">Fresh flower garlands for Indian weddings in USA — varmala, jaimala and haar for weddings, engagements, pooja and festivals, handcrafted to order. Rose, carnation and custom designs for every ritual, including Wearable Florals: bouquets, gajre, veni, jada billa, corsages and floral jewellery.</p>
+      <p class="service-line">Handmade to order in Plainfield, IL — serving Naperville, Aurora, Bolingbrook, Joliet and Chicago, shipped overnight across the USA. Enquiry first, call <a href="tel:+19196028947">(919) 602-8947</a>.</p>
       <div class="cta-row">
         <a class="btn solid" href="#catalog">Explore collection</a>
         <a class="btn ghost" href="#enquiry">Send an enquiry</a>
@@ -285,6 +227,7 @@
       <p>Garlands, bridal bouquets, gajra, floral jewellery, corsages and boutonnieres — all handcrafted to order. Found something you love? Tap <b>Enquire</b> and we'll prepare a quote.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <div class="type-filters" id="type-filters" role="group" aria-label="Filter Wearable Florals by type" hidden></div>
     <div class="grid" id="grid"></div>
     <p class="empty" id="empty" hidden>No items in this category yet — check back soon.</p>
     <p class="soon">More on the way: <b>Tanjore paintings</b> and seasonal collections. The catalog is built to add new categories without rebuilding.</p>
@@ -384,32 +327,13 @@
   </div>
 </section>
 
-<!-- PRODUCT DETAIL MODAL -->
-<div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal-box">
-    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-    <div class="modal-photo" id="modal-photo">
-      <svg class="ph" viewBox="0 0 100 100"><use href="#bloom"/></svg>
-    </div>
-    <div class="modal-body">
-      <div class="modal-cat" id="modal-cat"></div>
-      <div class="modal-name" id="modal-title"></div>
-      <div class="modal-flowers" id="modal-flowers"></div>
-      <div class="modal-price" id="modal-price"></div>
-      <div class="modal-desc" id="modal-desc"></div>
-      <div class="modal-actions">
-        <button class="btn solid" id="modal-enquire-btn">Request a Quote</button>
-      </div>
-    </div>
-  </div>
-</div>
 
 <footer>
   <div class="wrap">
     <div class="cols">
       <div class="col" style="max-width:30ch">
         <a class="logo" href="#top"><span class="b1">bloomsby</span><span class="b2">Visaka</span></a>
-        <p style="margin-top:.8rem">Handcrafted Indian wedding &amp; pooja garlands, made to order and shipped across the USA.</p>
+        <p style="margin-top:.8rem">Handmade to order in Plainfield, IL — serving Naperville, Aurora, Bolingbrook, Joliet and Chicago, shipped overnight across the USA. Varmala, jaimala and pooja garlands, enquiry first.</p>
       </div>
       <div class="col">
         <h4>Contact</h4>
@@ -425,6 +349,7 @@
         <a href="#mission">About</a>
         <a href="#enquiry">Send an enquiry</a>
         <a href="/return-policy.html">Return Policy</a>
+        <a href="/shipping-policy.html">Shipping Policy</a>
       </div>
     </div>
     <div class="legal">© <span id="yr">2026</span> Soundaryas LLC. All rights reserved.</div>
@@ -445,17 +370,36 @@ const CONFIG = {
    ============================================================ */
 let PRODUCTS = [];
 
+const WEARABLE_TYPES = ["Bouquets","Corsage","Boutonniere","Hair Crowns","Hair Florals - Veni Jada Billa","Floral Necklace","Floral Earrings","Floral Bracelets"];
+const WEARABLE_OLD = {"Gajra/Gajre/Bracelet":"Floral Bracelets","Corsages":"Corsage","Boutonnieres":"Boutonniere","Bridal Bouquets":"Bouquets","Floral Jewellery":""};
+function inferWearableType(p){
+  if (WEARABLE_TYPES.includes(p.wearableType)) return p.wearableType;
+  if (WEARABLE_TYPES.includes(p.type)) return p.type;
+  if (p.category in WEARABLE_OLD && WEARABLE_OLD[p.category]) return WEARABLE_OLD[p.category];
+  const s = ((p.name||p.title||"")+" "+(p.flowers||p.material||"")).toLowerCase();
+  if (/gajr|bracelet/.test(s)) return "Floral Bracelets";
+  if (/veni|jada|hair/.test(s)) return "Hair Florals - Veni Jada Billa";
+  if (/crown/.test(s)) return "Hair Crowns";
+  if (/earring/.test(s)) return "Floral Earrings";
+  if (/necklace/.test(s)) return "Floral Necklace";
+  if (/corsage/.test(s)) return "Corsage";
+  if (/boutonniere/.test(s)) return "Boutonniere";
+  if (/bouquet/.test(s)) return "Bouquets";
+  return "";
+}
 function normalizeProduct(p){
+  const wearableType = inferWearableType(p);
+  const isWearable = p.category === "Wearable Florals" || (p.category in WEARABLE_OLD);
   return {
     _id: p._id,
     name: p.name || p.title || "",
     flowers: p.flowers || p.material || "",
-    category: p.category || "Other",
+    category: isWearable ? "Wearable Florals" : (p.category || "Other"),
+    wearableType,
     img: p.img || p.image || p.imageUrl || "",
     desc: p.desc || p.description || "",
     price: p.price || "",
-    slug: p.slug || "",
-    _id: p._id
+    slug: p.slug || ""
   };
 }
 
@@ -472,7 +416,8 @@ const CAT_TINT = {
   "Gajra/Gajre/Bracelet":["#7B5EA7","#4a2d75"],
   "Floral Jewellery":["#C06B2E","#7a3e14"],
   "Corsages":       ["#2E8B57","#1a5c38"],
-  "Boutonnieres":   ["#1B6A8F","#0e3d54"]
+  "Boutonnieres":   ["#1B6A8F","#0e3d54"],
+  "Wearable Florals":["#7B5EA7","#4a2d75"]
 };
 const DEFAULT_TINT = ["#1B3A8F","#13286A"];
 
@@ -481,6 +426,8 @@ const filtersEl   = document.getElementById('filters');
 const emptyEl     = document.getElementById('empty');
 let categories    = ["All"];
 let active        = "All";
+let activeType    = "All";
+const typeFiltersEl = document.getElementById('type-filters');
 
 function preselectProduct(){
   const name = new URLSearchParams(location.search).get("product");
@@ -535,7 +482,7 @@ function cardHTML(p){
   const shortDesc = truncate(p.desc, 120);
   const id = encodeURIComponent(p._id || p.name);
   return `<a class="card" style="text-decoration:none;color:inherit;" href="/products/${slugOf(p)}.html">
-    ${open}<span class="tag">${p.category}</span></div>
+    ${open}<span class="tag">${p.category==="Wearable Florals" && p.wearableType ? p.wearableType : p.category}</span></div>
     <div class="body">
       <span class="flowers">${p.flowers}</span>
       <h3>${p.name}</h3>
@@ -546,7 +493,8 @@ function cardHTML(p){
   </a>`;
 }
 function renderGrid(){
-  const list = active==="All" ? PRODUCTS : PRODUCTS.filter(p=>p.category===active);
+  let list = active==="All" ? PRODUCTS : PRODUCTS.filter(p=>p.category===active);
+  if(active==="Wearable Florals" && activeType!=="All") list = list.filter(p=>p.wearableType===activeType);
   grid.innerHTML = list.map(cardHTML).join("");
   emptyEl.hidden = list.length>0;
   // keyboard support for cards
@@ -560,11 +508,17 @@ function renderFilters(){
   filtersEl.innerHTML = categories.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c===active}">${c}</button>`).join("");
   filtersEl.querySelectorAll('.chip').forEach(ch=>{
     ch.addEventListener('click',()=>{
-      active = ch.dataset.cat;
-      filtersEl.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cat===active));
-      renderGrid();
+      active = ch.dataset.cat; activeType = "All";
+      renderFilters(); renderGrid();
     });
   });
+  const showTypes = active==="Wearable Florals";
+  typeFiltersEl.hidden = !showTypes;
+  if(showTypes){
+    const present = WEARABLE_TYPES.filter(x=>PRODUCTS.some(p=>p.category==="Wearable Florals" && p.wearableType===x));
+    typeFiltersEl.innerHTML = ["All",...present].map(x=>`<button class="chip small" data-type="${x}" aria-pressed="${x===activeType}">${x}</button>`).join("");
+    typeFiltersEl.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{ activeType=ch.dataset.type; renderFilters(); renderGrid(); }));
+  } else typeFiltersEl.innerHTML = "";
 }
 
 /* ============================================================
@@ -679,53 +633,6 @@ document.getElementById('submitReviewBtn').addEventListener('click', async ()=>{
   btn.disabled    = false;
 });
 
-/* ============================================================
-   PRODUCT MODAL
-   ============================================================ */
-function openModal(encodedId){
-  const id = decodeURIComponent(encodedId);
-  const p  = PRODUCTS.find(x=>(x._id===id)||(x.name===id));
-  if(!p) return;
-
-  // photo
-  const photoEl = document.getElementById('modal-photo');
-  if(p.img){
-    photoEl.innerHTML = `<img src="${p.img}" alt="${p.name}" />`;
-  } else {
-    const [a,b] = CAT_TINT[p.category]||DEFAULT_TINT;
-    photoEl.innerHTML = `<svg class="ph" viewBox="0 0 100 100"><use href="#bloom"/></svg>`;
-    photoEl.style.background = `linear-gradient(160deg,${a},${b})`;
-  }
-
-  document.getElementById('modal-cat').textContent     = p.category;
-  document.getElementById('modal-title').textContent   = p.name;
-  document.getElementById('modal-flowers').textContent = p.flowers;
-  document.getElementById('modal-price').textContent   = p.price || '';
-  document.getElementById('modal-price').style.display = p.price ? 'block' : 'none';
-  document.getElementById('modal-desc').textContent    = p.desc;
-
-  // enquire button wires up to enquiry form
-  document.getElementById('modal-enquire-btn').onclick = ()=>{
-    closeModal();
-    document.getElementById('f-product').value = p.name;
-    document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});
-    setTimeout(()=>document.getElementById('f-name').focus(),500);
-  };
-
-  document.getElementById('productModal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeModal(){
-  document.getElementById('productModal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-document.getElementById('modalClose').addEventListener('click', closeModal);
-document.getElementById('productModal').addEventListener('click', e=>{
-  if(e.target===document.getElementById('productModal')) closeModal();
-});
-document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
 
 /* ============================================================
    INIT

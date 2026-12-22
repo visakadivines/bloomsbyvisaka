@@ -27,7 +27,13 @@ collections:
           - { label: "Bridal", value: "Bridal" }
           - { label: "Pooja & Festival", value: "Pooja & Festival" }
           - { label: "Fragrant Soaps", value: "Fragrant Soaps" }
+          - { label: "Wearable Florals", value: "Wearable Florals" }
           - { label: "Condolence", value: "Condolence" }
+      - label: "Wearable Florals Type"
+        name: "wearableType"
+        widget: "select"
+        required: false
+        options: ["Bouquets", "Corsage", "Boutonniere", "Hair Crowns", "Hair Florals - Veni Jada Billa", "Floral Necklace", "Floral Earrings", "Floral Bracelets"]
       - { label: "Description", name: "desc", widget: "text" }
       - { label: "Price (optional)", name: "price", widget: "string", required: false }
       - { label: "Product Photo", name: "img", widget: "image", required: false }

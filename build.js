@@ -48,6 +48,7 @@ if (fs.existsSync(garlandsDir)) {
           name: data.name || '',
           flowers: data.flowers || '',
           category: data.category || 'Wedding',
+          wearableType: data.wearableType || '',
           img: data.img || '',
           desc: data.desc || data.description || '',
           price: data.price || ''

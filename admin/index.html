@@ -239,6 +239,7 @@
           <option value="Pooja & Festival">Pooja &amp; Festival</option>
           <option value="Fragrant Soaps">Fragrant Soaps</option>
           <option value="Tanjore Art">Tanjore Art</option>
+          <option value="Wearable Florals">Wearable Florals</option>
           <option value="Condolence">Condolence</option>
         </select>
         <select id="filter-status" onchange="filterProducts()">
@@ -305,8 +306,24 @@
               <option value="Pooja & Festival">Pooja &amp; Festival</option>
               <option value="Fragrant Soaps">Fragrant Soaps</option>
               <option value="Tanjore Art">Tanjore Art</option>
-              <option value="Condolence">Condolence</option>
+              <option value="Wearable Florals">Wearable Florals</option>
+          <option value="Condolence">Condolence</option>
             </select>
+          </div>
+          <div class="form-group">
+            <label>Wearable Florals type</label>
+            <select id="edit-wearable-type">
+              <option value="">— not wearable / choose type —</option>
+              <option value="Bouquets">Bouquets</option>
+              <option value="Corsage">Corsage</option>
+              <option value="Boutonniere">Boutonniere</option>
+              <option value="Hair Crowns">Hair Crowns</option>
+              <option value="Hair Florals - Veni Jada Billa">Hair Florals - Veni Jada Billa</option>
+              <option value="Floral Necklace">Floral Necklace</option>
+              <option value="Floral Earrings">Floral Earrings</option>
+              <option value="Floral Bracelets">Floral Bracelets</option>
+            </select>
+            <span class="hint">For Wearable Florals: bouquets, corsage, boutonniere, hair crowns, veni/jada billa, necklace, earrings, bracelets (gajre).</span>
           </div>
           <div class="form-group">
             <label>Status</label>
@@ -373,7 +390,7 @@
           </div>
           <div class="form-group">
             <label>Price (USD, optional)</label>
-            <input type="text" id="edit-price" placeholder="e.g. Starting from $85" />
+            <input type="text" id="edit-price" placeholder="e.g. Starting from $125 each" />
           </div>
         </div>
       </div>
@@ -457,6 +474,28 @@
   let editingProduct = null;
   let uploadedImageUrl = '';
   let selectedIds = new Set();
+  const WEARABLE_TYPES = ["Bouquets","Corsage","Boutonniere","Hair Crowns","Hair Florals - Veni Jada Billa","Floral Necklace","Floral Earrings","Floral Bracelets"];
+  const WEARABLE_OLD = {"Gajra/Gajre/Bracelet":"Floral Bracelets","Corsages":"Corsage","Boutonnieres":"Boutonniere","Bridal Bouquets":"Bouquets","Floral Jewellery":""};
+  function normalizeWearable(p){
+    if (p.category in WEARABLE_OLD) {
+      if (!WEARABLE_TYPES.includes(p.wearableType)) p.wearableType = WEARABLE_OLD[p.category] || inferWearableType(p);
+      p.category = "Wearable Florals";
+    }
+    return p;
+  }
+  function inferWearableType(p){
+    const s = ((p.name||"")+" "+(p.flowers||"")).toLowerCase();
+    if (/gajr|bracelet/.test(s)) return "Floral Bracelets";
+    if (/veni|jada|hair/.test(s)) return "Hair Florals - Veni Jada Billa";
+    if (/crown/.test(s)) return "Hair Crowns";
+    if (/earring/.test(s)) return "Floral Earrings";
+    if (/necklace/.test(s)) return "Floral Necklace";
+    if (/corsage/.test(s)) return "Corsage";
+    if (/boutonniere/.test(s)) return "Boutonniere";
+    if (/bouquet/.test(s)) return "Bouquets";
+    return "";
+  }
+
 
   // ── LOGIN ──────────────────────────────────────────────────────────────────
   function login() {
@@ -531,7 +570,7 @@
   // ── PRODUCTS ───────────────────────────────────────────────────────────────
   async function loadProducts() {
     const r = await fetch(`${API}/admin/products`, { headers: { Authorization: `Bearer ${TOKEN}` } });
-    allProducts = await r.json();
+    allProducts = (await r.json()).map(normalizeWearable);
     document.getElementById('products-count').textContent = `${allProducts.length} items`;
     renderProductsTable(allProducts);
     updateSelectedCount();
@@ -604,7 +643,7 @@
         <td><input type="checkbox" class="row-checkbox" data-id="${p._id}" ${selectedIds.has(p._id) ? 'checked' : ''} onchange="toggleRowSelect(this)" /></td>
         <td>${p.img ? `<img src="${p.img}" onerror="this.style.display='none'" />` : '<div style="width:48px;height:48px;background:#f3f4f6;border-radius:6px;"></div>'}</td>
         <td style="font-weight:600;max-width:280px;">${p.name || '—'}</td>
-        <td style="color:var(--muted);font-size:0.85rem;">${p.category || '—'}</td>
+        <td style="color:var(--muted);font-size:0.85rem;">${p.category || '—'}${p.wearableType ? ' · '+p.wearableType : ''}</td>
         <td><span class="status-badge status-${p.status || 'draft'}">${p.status || 'draft'}</span></td>
         <td style="color:var(--muted);">${p.sortOrder || 0}</td>
         <td style="color:var(--muted);font-size:0.8rem;">${p.updatedAt ? new Date(p.updatedAt).toLocaleDateString() : '—'}</td>
@@ -666,6 +705,7 @@
     });
     document.getElementById('edit-price').value    = '';
     document.getElementById('edit-category').value = 'Wedding';
+    document.getElementById('edit-wearable-type').value = '';
     document.getElementById('edit-status').value   = 'draft';
     document.getElementById('edit-sort').value     = '0';
     document.getElementById('edit-desc').value     = '';
@@ -691,6 +731,7 @@
     document.getElementById('edit-slug').value          = p.slug || '';
     document.getElementById('edit-flowers').value       = p.flowers || '';
     document.getElementById('edit-category').value      = p.category || 'Wedding';
+    document.getElementById('edit-wearable-type').value = p.wearableType || '';
     document.getElementById('edit-status').value        = p.status || 'draft';
     document.getElementById('edit-price').value         = p.price || '';
     document.getElementById('edit-sort').value          = p.sortOrder || 0;
@@ -722,6 +763,7 @@
       slug:         document.getElementById('edit-slug').value,
       flowers:      document.getElementById('edit-flowers').value,
       category:     document.getElementById('edit-category').value,
+      wearableType: document.getElementById('edit-category').value === 'Wearable Florals' ? document.getElementById('edit-wearable-type').value : '',
       status:       document.getElementById('edit-status').value,
       price:        priceVal || '',
       sortOrder:    parseInt(document.getElementById('edit-sort').value) || 0,
