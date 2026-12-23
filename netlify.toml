@@ -18,6 +18,12 @@
   status = 200
 
 [[redirects]]
+  from = "/catalog"
+  to = "/.netlify/functions/product/catalog"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/products/*"
   to = "/.netlify/functions/product/:splat"
   status = 200
@@ -50,3 +56,53 @@
   for = "/admin/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+[[redirects]]
+  from = "/north-indian-garlands"
+  to = "/.netlify/functions/product/north-indian-garlands"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/wedding-garlands"
+  to = "/.netlify/functions/product/wedding-garlands"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/wearable-florals"
+  to = "/.netlify/functions/product/wearable-florals"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/temple-pooja-garlands"
+  to = "/.netlify/functions/product/temple-pooja-garlands"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/fragrant-soaps"
+  to = "/.netlify/functions/product/fragrant-soaps"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/shipping-policy.html"
+  to = "/shipping-policy"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/shipping-policy"
+  to = "/shipping-policy.html"
+  status = 200
+
+[[redirects]]
+  from = "/return-policy.html"
+  to = "/return-policy"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/return-policy"
+  to = "/return-policy.html"
+  status = 200
