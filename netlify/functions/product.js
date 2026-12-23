@@ -154,7 +154,7 @@ exports.handler = async (event) => {
 
     if (/catalog/.test(event.path)) {
       const byCat={}; list.forEach(x=>{(byCat[normCat(x)] ||= []).push(x)});
-      const sections=Object.entries(byCat).map(([cat,items])=>`<section><h2>${esc(cat)}</h2><ul>${items.map(x=>`<li><a href="/products/${slugOf(x)}.html">${esc(x.name||x.title||'Product')}</a> ${esc(x.price||'')}</li>`).join('')}</ul></section>`).join('');
+      const sections=Object.entries(byCat).sort((a,b)=>(a[0]==='Fragrant Soaps')-(b[0]==='Fragrant Soaps')).map(([cat,items])=>`<section><h2>${esc(cat)}</h2><ul>${items.map(x=>`<li><a href="/products/${slugOf(x)}.html">${esc(x.name||x.title||'Product')}</a> ${esc(x.price||'')}</li>`).join('')}</ul></section>`).join('');
       return reply(200,'text/html; charset=utf-8',`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fresh Flower Garlands Catalog | Indian Flowers in USA — BloomsbyVisaka</title><meta name="description" content="Fresh flower garlands for Indian weddings in USA, North Indian varmala jaimala, wearable florals, temple garlands and soaps. Handmade Plainfield IL, shipped across USA, enquiry first."><link rel="canonical" href="${SITE}/catalog"></head><body><header><a href="/">bloomsbyVisaka</a></header><main><h1>Fresh Flower Garlands for Indian Weddings in USA</h1><p>Handmade to order in Plainfield, IL, shipped overnight across the USA. Enquiry first: call 919-602-8947.</p>${sections}</main></body></html>`);
     }
 
