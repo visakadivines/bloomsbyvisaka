@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.bloomsbyvisaka.com/sitemap.xml
+Sitemap: https://bloomsbyvisaka.com/sitemap.xml
