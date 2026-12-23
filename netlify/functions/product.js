@@ -66,8 +66,8 @@ function page(p, slug, related = { items: [], heading: 'You may also like' }) {
   const url = `${SITE}/products/${slug}.html`;
   const src = imgSrc(p, slug);
   const absImg = src && (src.startsWith('http') ? src : SITE + src);
-  const title = p.seoTitle || p.metaTitle || `${name} | Blooms by Visaka`;
-  const meta = p.seoDescription || p.metaDescription || desc.slice(0, 155) || `${name}: handcrafted to order, shipped across the USA.`;
+  const title = p.seoTitle || p.metaTitle || `${name} | BloomsbyVisaka`;
+  let meta = p.seoDescription || p.metaDescription || desc.slice(0, 155).replace(/\s+\S*$/,'') || `${name}: handcrafted to order, shipped across the USA.`;
   // Google needs a numeric price: use the leading amount, but skip ranges and "From $45"
   const price = /\$\s?(\d[\d,]*(\.\d{2})?)(?![\d,.])(?!\s*(-|–|—\s*\$|to\b|\+))/.exec(p.price || '');
   const ld = price && JSON.stringify({
@@ -114,7 +114,7 @@ h1{font:700 2.4rem/1.15 'Cormorant Garamond',serif;color:#13286A;margin:.2rem 0}
 <body>
 <header><a class="brand" href="/">bloomsby<span style="color:#C8202E">Visaka</span></a></header>
 <main>
-${src ? `<div><img src="${esc(src)}" alt="${esc(name + (flowers ? ', ' + flowers : ''))}"></div>` : ''}
+${src ? `<div><img src="${esc(src)}" alt="${esc(name + (flowers ? ', ' + flowers : '') + ' — BloomsbyVisaka fresh handmade in Plainfield IL, shipped across USA')}"></div>` : ''}
 <div>
 <a href="/#collection">All products</a>
 <h1>${esc(name)}</h1>
@@ -126,7 +126,7 @@ ${src ? `<div><img src="${esc(src)}" alt="${esc(name + (flowers ? ', ' + flowers
 <a class="btn" href="/?product=${esc(encodeURIComponent(name))}#enquiry">Enquire</a>
 </div>
 </main>
-${related.items.length ? `<section class="related"><h2>${esc(related.heading)}</h2><div class="rgrid">${related.items.map(r=>{const rs=slugOf(r),rn=r.name||r.title||'Garland',ri=imgSrc(r,rs);return `<a class="rcard" href="/products/${rs}.html">${ri?`<img src="${esc(ri)}" alt="${esc(rn)}" loading="lazy">`:''}<div><span>${esc(normCat(r))}</span><h3>${esc(rn)}</h3><p class="price">${esc(r.price||'')}</p></div></a>`;}).join('')}</div></section>` : ''}
+${related.items.length ? `<section class="related"><h2>${esc(related.heading)}</h2><div class="rgrid">${related.items.map(r=>{const rs=slugOf(r),rn=r.name||r.title||'Garland',ri=imgSrc(r,rs);return `<a class="rcard" href="/products/${rs}.html">${ri?`<img src="${esc(ri)}" alt="${esc(rn + ' — BloomsbyVisaka fresh handmade garland, shipped across USA')}" loading="lazy">`:''}<div><span>${esc(normCat(r))}</span><h3>${esc(rn)}</h3><p class="price">${esc(r.price||'')}</p></div></a>`;}).join('')}</div></section>` : ''}
 </body>
 </html>`;
 }
@@ -141,9 +141,25 @@ exports.handler = async (event) => {
           image: { $cond: [{ $regexMatch: { input: { $ifNull: ['$img',''] }, regex: '^data:' } }, '', '$img'] },
           hasImg: { $cond: [{ $gt: [{ $strLenCP: { $ifNull: ['$img',''] } }, 0] }, true, false] } } }
     ]).toArray();
+    const seenSlug=new Set(); const deduped=list.filter(x=>{const s=slugOf(x); if(seenSlug.has(s))return false; seenSlug.add(s); return true;}); list.length=0; list.push(...deduped);
+
+
+
+    const CATS={'north-indian-garlands':['North Indian Garlands in USA',x=>/north indian|varmala|jaimala/i.test(hay(x))],'wedding-garlands':['Fresh Indian Wedding Garlands',x=>/wedding/i.test(normCat(x))],'wearable-florals':['Wearable Florals — Gajre Veni Corsage Bouquet',x=>normCat(x)==='Wearable Florals'],'temple-pooja-garlands':['Temple Pooja Garlands',x=>/temple|pooja/i.test(hay(x)+normCat(x))],'fragrant-soaps':['Handmade Fragrant Soaps',x=>normCat(x)==='Fragrant Soaps']};
+    const catSlug=event.path.split('/').filter(Boolean).pop();
+    if (CATS[catSlug]) {
+      const [title,fn]=CATS[catSlug]; const items=list.filter(fn);
+      return reply(200,'text/html; charset=utf-8',`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | BloomsbyVisaka</title><meta name="description" content="${esc(title)} handmade to order in Plainfield IL, shipped across USA. Enquiry first call 919-602-8947."><link rel="canonical" href="${SITE}/${catSlug}"></head><body><a href="/">bloomsbyVisaka</a> <a href="/catalog">Catalog</a><h1>${esc(title)}</h1><p>Handmade Plainfield IL, ships USA, enquiry first.</p><ul>${items.map(x=>`<li><a href="/products/${slugOf(x)}.html">${esc(x.name||x.title||'Product')}</a> ${esc(x.price||'')}</li>`).join('')}</ul></body></html>`);
+    }
+
+    if (/catalog/.test(event.path)) {
+      const byCat={}; list.forEach(x=>{(byCat[normCat(x)] ||= []).push(x)});
+      const sections=Object.entries(byCat).map(([cat,items])=>`<section><h2>${esc(cat)}</h2><ul>${items.map(x=>`<li><a href="/products/${slugOf(x)}.html">${esc(x.name||x.title||'Product')}</a> ${esc(x.price||'')}</li>`).join('')}</ul></section>`).join('');
+      return reply(200,'text/html; charset=utf-8',`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fresh Flower Garlands Catalog | Indian Flowers in USA — BloomsbyVisaka</title><meta name="description" content="Fresh flower garlands for Indian weddings in USA, North Indian varmala jaimala, wearable florals, temple garlands and soaps. Handmade Plainfield IL, shipped across USA, enquiry first."><link rel="canonical" href="${SITE}/catalog"></head><body><header><a href="/">bloomsbyVisaka</a></header><main><h1>Fresh Flower Garlands for Indian Weddings in USA</h1><p>Handmade to order in Plainfield, IL, shipped overnight across the USA. Enquiry first: call 919-602-8947.</p>${sections}</main></body></html>`);
+    }
 
     if (/sitemap/.test(event.path)) {
-      const urls = [`${SITE}/`, `${SITE}/return-policy`, `${SITE}/shipping-policy.html`].map(u => `<url><loc>${u}</loc></url>`)
+      const urls = [`${SITE}/`, `${SITE}/catalog`, `${SITE}/north-indian-garlands`, `${SITE}/wedding-garlands`, `${SITE}/wearable-florals`, `${SITE}/temple-pooja-garlands`, `${SITE}/fragrant-soaps`, `${SITE}/return-policy`, `${SITE}/shipping-policy`].map(u => `<url><loc>${u}</loc></url>`)
         .concat(list.map(p => `<url><loc>${SITE}/products/${slugOf(p)}.html</loc>${p.updatedAt ? `<lastmod>${new Date(p.updatedAt).toISOString().slice(0, 10)}</lastmod>` : ''}</url>`));
       return reply(200, 'application/xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>`);
     }
