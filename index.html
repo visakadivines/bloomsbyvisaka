@@ -442,12 +442,12 @@ async function loadProducts(){
   try{
     const res  = await fetch('/.netlify/functions/api/products');
     const data = await res.json();
-    PRODUCTS   = (Array.isArray(data) ? data : []).map(normalizeProduct);
+    PRODUCTS   = (Array.isArray(data) ? data : []).map(normalizeProduct).sort((a,b)=>(a.category==='Fragrant Soaps')-(b.category==='Fragrant Soaps'));
   }catch(e){
     console.error('Failed to load products', e);
     PRODUCTS = [];
   }
-  categories = ["All", ...[...new Set(PRODUCTS.map(p=>p.category))]];
+  categories = ["All", ...[...new Set(PRODUCTS.map(p=>p.category))].sort((a,b)=>(a==="Fragrant Soaps")-(b==="Fragrant Soaps"))];
   renderFilters();
   renderGrid();
 
@@ -478,7 +478,7 @@ function slugOf(p){
 
 function cardHTML(p){
   const open = p.img
-    ? `<div class="photo"><img src="${p.img}" alt="${p.name} — ${p.flowers} — BloomsbyVisaka fresh handmade in Plainfield IL, shipped across USA" loading="lazy"/>`
+    ? `<div class="photo" style="background:#f3e9e4"><img src="${p.img}" alt="${p.name} — ${p.flowers} — BloomsbyVisaka fresh handmade in Plainfield IL, shipped across USA" loading="lazy" decoding="async" onerror="this.style.display='none'"/>`
     : placeholder(p.category);
   const priceHTML = p.price ? `<div class="price">${p.price}</div>` : "";
   const shortDesc = truncate(p.desc, 120);
