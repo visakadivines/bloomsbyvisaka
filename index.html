@@ -444,6 +444,9 @@ const grid        = document.getElementById('grid');
 const filtersEl   = document.getElementById('filters');
 const emptyEl     = document.getElementById('empty');
 let categories    = ["All"];
+const CATEGORY_ORDER = ["Wedding","Engagement","Bridal","Pooja & Festival","Wearable Florals","Fragrant Soaps"];
+const CATEGORY_LABELS = {"Wedding":"Wedding Garlands","Engagement":"Engagement Garlands","Bridal":"Bridal Garlands","Pooja & Festival":"Temple & Pooja Garlands"};
+const categoryLabel = c => CATEGORY_LABELS[c] || c;
 let active        = "All";
 let activeType    = "All";
 const typeFiltersEl = document.getElementById('type-filters');
@@ -464,7 +467,9 @@ async function loadProducts(){
     console.error('Failed to load products', e);
     PRODUCTS = [];
   }
-  categories = ["All", ...[...new Set(PRODUCTS.map(p=>p.category))].sort((a,b)=>(a==="Fragrant Soaps")-(b==="Fragrant Soaps"))];
+  const present = new Set(PRODUCTS.map(p=>p.category));
+  if(present.has("Wedding") || present.has("Bridal")) present.add("Engagement");
+  categories = ["All", ...CATEGORY_ORDER.filter(c=>present.has(c)), ...[...present].filter(c=>!CATEGORY_ORDER.includes(c))];
   renderFilters();
   renderGrid();
 
@@ -501,7 +506,7 @@ function cardHTML(p){
   const shortDesc = truncate(p.desc, 120);
   const id = encodeURIComponent(p._id || p.name);
   return `<a class="card" style="text-decoration:none;color:inherit;" href="/products/${slugOf(p)}.html">
-    ${open}<span class="tag">${p.category==="Wearable Florals" && p.wearableType ? p.wearableType : p.category}</span></div>
+    ${open}<span class="tag">${p.category==="Wearable Florals" && p.wearableType ? p.wearableType : categoryLabel(p.category)}</span></div>
     <div class="body">
       <span class="flowers">${p.flowers}</span>
       <h3>${p.name}</h3>
@@ -513,7 +518,19 @@ function cardHTML(p){
 }
 function renderGrid(){
   if(!PRODUCTS.length){ emptyEl.hidden = true; return; }
-  let list = active==="All" ? PRODUCTS : PRODUCTS.filter(p=>p.category===active);
+  let list;
+  if(active==="All"){
+    const mixCats = ["Wedding","Bridal","Pooja & Festival","Wearable Florals"];
+    const queues = mixCats.map(c=>PRODUCTS.filter(p=>p.category===c));
+    list = [];
+    while(queues.some(q=>q.length)) queues.forEach(q=>{ if(q.length) list.push(q.shift()); });
+    list.push(...PRODUCTS.filter(p=>!mixCats.includes(p.category) && p.category!=="Fragrant Soaps"));
+    list.push(...PRODUCTS.filter(p=>p.category==="Fragrant Soaps"));
+  } else if(active==="Engagement"){
+    list = PRODUCTS.filter(p=>p.category==="Wedding" || p.category==="Bridal");
+  } else {
+    list = PRODUCTS.filter(p=>p.category===active);
+  }
   if(active==="Wearable Florals" && activeType!=="All") list = list.filter(p=>p.wearableType===activeType);
   grid.innerHTML = list.map(cardHTML).join("");
   emptyEl.textContent = list.length ? "" : "No items in this category yet — check back soon.";
@@ -526,7 +543,7 @@ function renderGrid(){
   });
 }
 function renderFilters(){
-  filtersEl.innerHTML = categories.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c===active}">${c}</button>`).join("");
+  filtersEl.innerHTML = categories.map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c===active}">${categoryLabel(c)}</button>`).join("");
   filtersEl.querySelectorAll('.chip').forEach(ch=>{
     ch.addEventListener('click',()=>{
       active = ch.dataset.cat; activeType = "All";
