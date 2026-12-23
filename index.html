@@ -122,6 +122,11 @@
   .card .enquire-link .arr{transition:transform .2s;}
   .card .enquire-link:hover .arr{transform:translateX(3px);}
   .empty{color:var(--muted);font-style:italic;padding:2rem 0;}
+  .catalog-fallback{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem;}
+  .catalog-fallback p{margin:.2rem 0 1rem;color:var(--muted);}
+  .catalog-fallback nav{display:flex;flex-wrap:wrap;gap:.6rem;}
+  .catalog-fallback a{border:1.5px solid var(--line);border-radius:999px;padding:.5rem 1rem;color:var(--blue);text-decoration:none;font-weight:600;background:#fff;}
+  .catalog-fallback a:hover{border-color:var(--red);}
   .soon{margin-top:2.6rem;font-size:.9rem;color:var(--muted);}
 
   .enquiry{background:#fff;}
@@ -161,7 +166,7 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
   a:focus-visible,button:focus-visible,.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px;}
-.mission .pts{list-style:none;padding:0}.mission .pts li{display:flex;gap:.6rem;margin:.8rem 0}.mission .pts b{display:block}.mission .pts small{display:block}.mission .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.mission .art{min-height:320px}.review-ok{display:none}.mission .pts svg{width:20px;height:20px;flex:none;stroke:var(--blue);margin-top:4px}.mission .art img{width:100%;height:420px;object-fit:cover;border-radius:20px}.mission h2{font-size:clamp(2rem,4vw,3rem);color:var(--blue);margin:.1rem 0 .8rem}.review-form-wrap{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:32px;margin-top:2rem}.review-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.review-field{margin-bottom:16px}.review-field label{display:block;font-size:.85rem;font-weight:500;margin-bottom:7px}.review-field input,.review-field textarea,.review-field select{width:100%;padding:.8rem 1rem;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-family:inherit}</style>
+.mission .pts{list-style:none;padding:0}.mission .pts li{display:flex;gap:.6rem;margin:.8rem 0}.mission .pts b{display:block}.mission .pts small{display:block}.mission .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.mission .art{min-height:320px}.review-ok{display:none}.mission .pts svg{width:20px;height:20px;flex:none;stroke:var(--blue);margin-top:4px}.mission .art img{width:100%;height:420px;object-fit:cover;border-radius:20px}.mission h2{font-size:clamp(2rem,4vw,3rem);color:var(--blue);margin:.1rem 0 .8rem}.review-form-wrap{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:32px;margin-top:2rem}.review-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.review-field{margin-bottom:16px}.review-field label{display:block;font-size:.85rem;font-weight:500;margin-bottom:7px}.review-field input,.review-field textarea,.review-field select{width:100%;padding:.8rem 1rem;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-family:inherit}.star-input{display:flex;gap:.4rem;align-items:center}.star-input input{width:auto!important}.star-input label{font-size:1.4rem;color:#E8A020;cursor:pointer;margin:0!important}.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}.review-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.review-stars{color:#E8A020}.enquiry .form-card{margin:0 auto}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["Florist","LocalBusiness"],"name":"BloomsbyVisaka","url":"https://bloomsbyvisaka.com/","telephone":"+1-919-602-8947","email":"soundaryas@bloomsbyvisaka.com","address":{"@type":"PostalAddress","addressLocality":"Plainfield","addressRegion":"IL","addressCountry":"US"},"sameAs":["https://www.instagram.com/bloomsbyvisaka","https://www.etsy.com/shop/BloomsbyVisaka"],"areaServed":[{"@type":"City","name":"Plainfield"},{"@type":"City","name":"Naperville"},{"@type":"City","name":"Aurora"},{"@type":"City","name":"Bolingbrook"},{"@type":"City","name":"Joliet"},{"@type":"City","name":"Chicago"},{"@type":"Country","name":"United States"}]}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR6Z43N367"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LR6Z43N367');</script><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-THDN6KP6');</script></head>
 <body>
@@ -226,12 +231,24 @@
     <div class="sec-head">
       <span class="eyebrow">The collection</span>
       <h2>Our full catalog</h2>
-      <p>Garlands, bridal bouquets, gajra, floral jewellery, corsages and boutonnieres — all handcrafted to order. Found something you love? Tap <b>Enquire</b> and we'll prepare a quote.</p>
+      <p>Garlands, bridal bouquets, gajra, floral jewellery, corsages and boutonnieres — all handcrafted to order. Found something you love? Tap <b>Enquire</b> and we'll prepare a quote. <a href="/catalog">View the full catalog</a>.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
     <div class="type-filters" id="type-filters" role="group" aria-label="Filter Wearable Florals by type" hidden></div>
-    <div class="grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>No items in this category yet — check back soon.</p>
+    <div class="grid" id="grid">
+      <div class="catalog-fallback" id="catalog-fallback">
+        <p>Browse fresh flower garlands, varmala, jaimala, gajre, veni, temple garlands and handmade soaps — handmade to order in Plainfield, IL and shipped overnight across the USA.</p>
+        <nav aria-label="Browse the BloomsbyVisaka catalog">
+          <a href="/catalog">Full catalog</a>
+          <a href="/wedding-garlands">Wedding garlands</a>
+          <a href="/north-indian-garlands">North Indian garlands</a>
+          <a href="/wearable-florals">Wearable florals</a>
+          <a href="/temple-pooja-garlands">Temple &amp; pooja garlands</a>
+          <a href="/fragrant-soaps">Fragrant soaps</a>
+        </nav>
+      </div>
+    </div>
+    <p class="empty" id="empty" hidden></p>
     <p class="soon">More on the way: <b>Tanjore paintings</b> and seasonal collections. The catalog is built to add new categories without rebuilding.</p>
   </div>
 </section>
@@ -495,9 +512,11 @@ function cardHTML(p){
   </a>`;
 }
 function renderGrid(){
+  if(!PRODUCTS.length){ emptyEl.hidden = true; return; }
   let list = active==="All" ? PRODUCTS : PRODUCTS.filter(p=>p.category===active);
   if(active==="Wearable Florals" && activeType!=="All") list = list.filter(p=>p.wearableType===activeType);
   grid.innerHTML = list.map(cardHTML).join("");
+  emptyEl.textContent = list.length ? "" : "No items in this category yet — check back soon.";
   emptyEl.hidden = list.length>0;
   // keyboard support for cards
   document.querySelectorAll('.card').forEach(card=>{
