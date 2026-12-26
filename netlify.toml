@@ -106,3 +106,21 @@
   from = "/return-policy"
   to = "/return-policy.html"
   status = 200
+
+[[redirects]]
+  from = "/indian-wedding-garlands-usa"
+  to = "/.netlify/functions/product/indian-wedding-garlands-usa"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/wedding-maalai"
+  to = "/.netlify/functions/product/wedding-maalai"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/wedding-garlands-shipping-usa"
+  to = "/.netlify/functions/product/wedding-garlands-shipping-usa"
+  status = 200
+  force = true
