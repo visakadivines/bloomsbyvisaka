@@ -124,3 +124,9 @@
   to = "/.netlify/functions/product/wedding-garlands-shipping-usa"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/tanjore-paintings"
+  to = "/.netlify/functions/product/tanjore-paintings"
+  status = 200
+  force = true
