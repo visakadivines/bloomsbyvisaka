@@ -74,7 +74,7 @@ function page(p, slug, related = { items: [], heading: 'You may also like' }) {
   const ld = price && JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Product', name, description: desc || meta,
     image: absImg || undefined, brand: { '@type': 'Brand', name: 'BloomsbyVisaka' }, category: normCat(p), areaServed: ['Plainfield','Naperville','Aurora','Bolingbrook','Joliet','Chicago'].map(name=>({'@type':'City',name})).concat([{'@type':'Country',name:'United States'}]),
-    offers: { '@type': 'Offer', url, priceCurrency: 'USD', price: price[1].replace(/,/g, ''), availability: 'https://schema.org/MadeToOrder' }
+    offers: { '@type': 'Offer', url, priceCurrency: 'USD', price: price[1].replace(/,/g, ''), availability: 'https://schema.org/PreOrder', shippingDetails: { '@type': 'OfferShippingDetails', shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'US' }, deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 3, unitCode: 'DAY' }, transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 1, unitCode: 'DAY' } } }, hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'US', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' } }
   }).replace(/</g, '\\u003c');
 
   return `<!DOCTYPE html>
