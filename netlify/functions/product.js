@@ -94,7 +94,7 @@ function shippingRateFor(p) {
 // the old Visaka Divines label (audit 2027-01-01). Design exact, subtle
 // BloomsbyVisaka cursive watermark inside flowers.
 const IMG_OVERRIDES = {
-  'red-rose-white-mum-baby-breath-gajra-pair': '/images/red-rose-white-mum-babys-breath-gajra-pair-bloomsbyvisaka.jpg'
+  'red-rose-white-mum-baby-breath-gajra-pair': '/images/uploads/red-rose-white-mum-babys-breath-gajra-pair-bloomsbyvisaka-720.webp'
 };
 const imgSrc = (p, slug) => {
   if (IMG_OVERRIDES[slug]) return IMG_OVERRIDES[slug];
@@ -102,13 +102,11 @@ const imgSrc = (p, slug) => {
   if (img.startsWith('data:') || (p.hasImg && !img)) return `/product-image/${slug}`;
   return img && !/^(https?:|\/)/.test(img) ? '/' + img : img;
 };
-// Function-served images (/product-image/*, /.netlify/functions/image/*,
-// /image/*) bypass the Netlify Image CDN — transforming them was the
-// fragile step behind the blank photos. Other images still get resized.
+// v31: cards/product use Image-CDN WebP derivatives (480/900) instead of
+// original-size Mongo photos. imgTag falls back to the raw src on error,
+// then a visible placeholder — never a silent blank.
 const thumb = (src, w = 480) => {
-  if (!src || src.startsWith('data:') || src.startsWith('/.netlify/images') ||
-      src.startsWith('/product-image/') || src.startsWith('/.netlify/functions/image/') ||
-      src.startsWith('/image/')) return src;
+  if (!src || src.startsWith('data:') || src.startsWith('/.netlify/images')) return src;
   return `/.netlify/images?url=${encodeURIComponent(src)}&w=${w}&q=70&fm=webp`;
 };
 // On error: fall back to the raw (untransformed) src once; if that also
