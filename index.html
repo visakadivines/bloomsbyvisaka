@@ -1,981 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>bloomsbyVisaka Admin</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --navy: #1B3A8F;
-      --red: #C8202E;
-      --dark: #1a1a2e;
-      --bg: #f5f5f0;
-      --white: #ffffff;
-      --border: #e5e7eb;
-      --muted: #6b7280;
-      --green: #16a34a;
-      --amber: #d97706;
-      --purple: #7c3aed;
-    }
-    body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--dark); }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BloomsbyVisaka — Fresh Wedding Garlands Handmade in Plainfield, IL</title>
+<link rel="canonical" href="https://bloomsbyvisaka.com/" />
+<meta name="description" content="Fresh varmala jaimala garlands handmade to order in Plainfield, IL, shipped overnight USA. Custom enquiry at least 15 days before event.">
+<meta property="og:type" content="website" /><meta property="og:title" content="Indian Wedding & Pooja Garlands in Illinois - BloomsbyVisaka" /><meta property="og:description" content="North Indian varmala jaimala handmade Plainfield IL, shipped across USA. Enquiry first." /><meta property="og:url" content="https://bloomsbyvisaka.com/" /><meta property="og:image" content="https://bloomsbyvisaka.com/images/uploads/blush-pearl-serenity-wedding-garland.jpg" /><meta property="og:image:alt" content="Blush Pearl Serenity fresh wedding garland handmade in Plainfield, IL by BloomsbyVisaka" />
+<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Indian Wedding &amp; Pooja Garlands in Illinois - BloomsbyVisaka" /><meta name="twitter:description" content="Fresh varmala, jaimala and pooja garlands handmade in Plainfield, IL, shipped overnight across the USA. Enquiry first." /><meta name="twitter:image" content="https://bloomsbyvisaka.com/images/uploads/blush-pearl-serenity-wedding-garland.jpg" />
+<meta name="keywords" content="indian flowers in usa, fresh flower garlands for indian weddings in usa, North Indian garlands, Indian wedding garland Naperville, varmala Aurora, jaimala Bolingbrook, fresh flower garlands Chicago, Plainfield IL garlands, fresh garlands for every culture, Sri Lankan wedding garlands, Nepalese wedding garlands, pelli poola dandalu, muhurtham maalai, Nikah garlands, Walima garlands, Parsi wedding garlands, guirnalda de flores para boda, lazo floral, fresh flower wedding lei, Vietnamese wedding garlands, multicultural wedding garlands USA" />
+<meta name="site-version" content="2026-12-22-wearable-related" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap&v=20261222" rel="stylesheet">
+<style>
+  :root{
+    --blue:#1B3A8F;
+    --blue-deep:#13286A;
+    --red:#C8202E;
+    --red-lt:#E2515E;
+    --navy:#1B3A8F;
+    --blush:#EAF0FB;
+    --cream:#F4F6FA;
+    --ink:#23262E;
+    --muted:#646A77;
+    --line:rgba(27,58,143,.16);
+    --shadow:0 22px 48px -26px rgba(19,40,106,.42);
+    --maxw:1180px;
+    --hero-bg:
+      radial-gradient(110% 90% at 82% 18%, rgba(200,32,46,.42), transparent 50%),
+      radial-gradient(120% 120% at 10% 90%, rgba(13,28,82,.66), transparent 55%),
+      linear-gradient(140deg, #16306E 0%, #2A4FA6 100%);
+  }
 
-    /* LOGIN */
-    #login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-    .login-box {
-      background: var(--white); border-radius: 12px; padding: 2.5rem;
-      width: 100%; max-width: 400px; box-shadow: 0 4px 24px rgba(0,0,0,0.1); text-align: center;
-    }
-    .login-box .brand { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.25rem; }
-    .login-box .brand .b1 { color: var(--navy); }
-    .login-box .brand .b2 { color: var(--red); }
-    .login-box p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
-    .login-box input {
-      width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border);
-      border-radius: 6px; font-size: 1rem; margin-bottom: 1rem;
-    }
-    .login-box button {
-      width: 100%; padding: 0.75rem; background: var(--navy); color: white;
-      border: none; border-radius: 6px; font-size: 1rem; font-weight: 600; cursor: pointer;
-    }
-    .login-box .error { color: var(--red); font-size: 0.85rem; margin-top: 0.5rem; }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:#fff;color:var(--ink);
+    font-family:"Poppins",system-ui,sans-serif;font-size:16.5px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 26px;}
 
-    /* LAYOUT */
-    #app { display: none; }
-    header {
-      background: var(--dark); color: white; padding: 0 1.5rem;
-      display: flex; align-items: center; gap: 1.5rem; height: 56px;
-    }
-    .header-brand { font-size: 1.2rem; font-weight: 700; }
-    .header-brand .b1 { color: #93c5fd; }
-    .header-brand .b2 { color: #fca5a5; }
-    .header-badge {
-      background: var(--red); color: white; font-size: 0.7rem;
-      font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
-    }
-    nav { display: flex; gap: 0.25rem; flex: 1; }
-    nav button {
-      background: none; border: none; color: #d1d5db; padding: 0.5rem 1rem;
-      border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 500;
-    }
-    nav button:hover, nav button.active { background: rgba(255,255,255,0.1); color: white; }
-    .header-right { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
-    .header-right a { color: #93c5fd; font-size: 0.85rem; text-decoration: none; }
-    .logout-btn {
-      background: none; border: 1px solid #6b7280; color: #d1d5db;
-      padding: 0.3rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.85rem;
-    }
+  .eyebrow{
+    display:block;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;
+    font-weight:600;color:var(--red);margin:0 0 .9rem;
+  }
 
-    main { padding: 2rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+  .btn{
+    display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;border:none;
+    font-family:inherit;font-size:.95rem;font-weight:500;text-decoration:none;
+    padding:.78rem 1.6rem;border-radius:999px;transition:transform .2s,background .2s,color .2s;
+  }
+  .btn.solid{background:var(--blue);color:#fff;}
+  .btn.solid:hover{background:#2A4FA6;transform:translateY(-1px);}
+  .btn.ghost{background:transparent;color:var(--blue);border:1.6px solid var(--blue);}
+  .btn.ghost:hover{background:var(--blue);color:#fff;}
+  .btn.light{background:#fff;color:var(--blue);}
+  .btn.light:hover{background:#fff;transform:translateY(-1px);}
 
-    /* DASHBOARD */
-    .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 2rem; }
-    .stat-card { background: var(--white); border-radius: 10px; padding: 1.5rem; border: 1px solid var(--border); }
-    .stat-card .num { font-size: 2.5rem; font-weight: 700; color: var(--navy); }
-    .stat-card .label { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; }
-    .stat-card.alert .num { color: var(--red); }
-    .stat-card.review-stat .num { color: var(--purple); }
-    .info-card { background: var(--white); border-radius: 10px; padding: 1.5rem; border: 1px solid var(--border); margin-bottom: 1rem; }
-    .info-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
-    .info-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
-    .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .btn { padding: 0.5rem 1.25rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; cursor: pointer; border: none; }
-    .btn-primary { background: var(--navy); color: white; }
-    .btn-secondary { background: white; color: var(--dark); border: 1px solid var(--border); }
-    .btn-danger { background: #fee2e2; color: var(--red); }
-    .btn-success { background: #dcfce7; color: var(--green); }
-    .btn-small { padding: 0.3rem 0.75rem; font-size: 0.8rem; }
+  header.bar{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;}
+  .logo{font-family:"Poppins",sans-serif;font-weight:600;font-size:1.46rem;letter-spacing:.01em;text-decoration:none;}
+  .logo .b1{color:var(--navy);}
+  .logo .b2{color:var(--red);}
+  nav.links{display:flex;align-items:center;gap:.4rem;}
+  nav.links a{text-decoration:none;font-size:.95rem;color:var(--ink);padding:.5rem .95rem;border-radius:999px;transition:background .2s,color .2s;}
+  nav.links a:hover{color:var(--blue);}
+  nav.links a.here{background:var(--blush);color:var(--blue);font-weight:500;}
+  nav.links .btn{margin-left:.5rem;}
 
-    /* PRODUCTS LIST */
-    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
-    .page-header h2 { font-size: 1.5rem; font-weight: 700; }
-    .page-header p { color: var(--muted); font-size: 0.9rem; }
-    .filters { display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .filters select {
-      padding: 0.5rem 0.75rem; border: 1px solid var(--border);
-      border-radius: 6px; font-size: 0.9rem; background: white;
-    }
-    table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
-    th { background: var(--bg); padding: 0.75rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    td { padding: 0.75rem 1rem; border-top: 1px solid var(--border); font-size: 0.9rem; vertical-align: middle; }
-    td img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
-    .status-badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
-    .status-published { background: #dcfce7; color: var(--green); }
-    .status-draft { background: #fef3c7; color: var(--amber); }
-    .status-pending { background: #ede9fe; color: var(--purple); }
-    .status-approved { background: #dcfce7; color: var(--green); }
+  .hero{position:relative;background:var(--hero-bg);min-height:90vh;display:flex;align-items:center;}
+  .hero .wrap{width:100%;padding-top:60px;padding-bottom:60px;}
+  .card-glass{
+    background:rgba(255,255,255,.86);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.5);border-radius:24px;
+    padding:48px 46px;max-width:640px;box-shadow:0 30px 70px -30px rgba(40,8,14,.6);
+  }
+  .card-glass .eyebrow{color:var(--red);}
+  .card-glass h1{font-size:clamp(2.5rem,5.2vw,4.1rem);color:var(--blue);margin:0 0 1.1rem;}
+  .card-glass .lede{margin:0 0 1.8rem;color:#4a423c;font-size:1.06rem;max-width:52ch;}
+  .card-glass .lede a{color:var(--red);text-underline-offset:3px;}
+  .cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem;}
+  .trust{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.6rem;border-top:1px solid var(--line);padding-top:1.4rem;}
+  .trust .t{display:flex;gap:.65rem;align-items:flex-start;}
+  .trust svg{width:20px;height:20px;flex:none;margin-top:3px;stroke:var(--blue);}
+  .trust b{display:block;font-size:.86rem;font-weight:600;color:var(--ink);line-height:1.3;}
+  .trust small{font-size:.8rem;color:var(--muted);}
 
-    /* EDIT FORM */
-    .form-card { background: white; border-radius: 10px; border: 1px solid var(--border); padding: 1.5rem; margin-bottom: 1rem; }
-    .form-card h3 { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 1.25rem; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
-    .form-group.full { grid-column: 1 / -1; }
-    .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--dark); }
-    .form-group input, .form-group select, .form-group textarea {
-      padding: 0.6rem 0.75rem; border: 1px solid var(--border);
-      border-radius: 6px; font-size: 0.9rem; font-family: inherit;
-    }
-    .form-group textarea { min-height: 100px; resize: vertical; }
-    .form-group .hint { font-size: 0.75rem; color: var(--muted); }
-    .img-preview { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); display: block; margin-bottom: 0.5rem; }
-    .top-bar { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-    .top-bar .back { background: none; border: none; color: var(--navy); cursor: pointer; font-size: 0.9rem; font-weight: 600; }
-    .save-status { font-size: 0.85rem; color: var(--green); font-weight: 600; }
+  section{padding:92px 0;}
+  .sec-head{max-width:62ch;margin-bottom:2.6rem;}
+  .sec-head h2{font-size:clamp(2rem,4.4vw,3rem);color:var(--blue);margin:.1rem 0 .7rem;}
+  .sec-head p{margin:0;color:var(--muted);}
 
-    /* ENQUIRIES */
-    .enquiry-row td:first-child { font-weight: 600; }
-    .new-badge { background: var(--navy); color: white; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  .catalog{background:var(--cream);}
+  .filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.6rem;}
+  .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:.5rem 1.15rem;border-radius:999px;font-size:.9rem;font-family:inherit;cursor:pointer;transition:all .18s;}
+  .chip:hover{border-color:var(--red);}
+  .chip[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue);}
 
-    /* REVIEWS */
-    .review-text-cell { max-width: 300px; font-size: 0.85rem; color: var(--muted); font-style: italic; }
-    .stars-display { color: #e9c46a; letter-spacing: 1px; }
-    .review-actions { display: flex; gap: 0.4rem; }
+  .type-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:-1.8rem 0 2.2rem;}
+  .type-filters[hidden]{display:none;}
+  .chip.small{font-size:.82rem;padding:.35rem .9rem;}
+  .service-line{margin:1rem 0 0;color:#4a423c;font-size:.95rem;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:30px;}
+  .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;}
+  .card:hover{transform:translateY(-6px);box-shadow:0 30px 56px -26px rgba(78,14,25,.55);}
+  .photo{aspect-ratio:3/4;position:relative;display:flex;align-items:flex-start;padding:14px;}
+  .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .photo .ph-bloom{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:96px;height:96px;opacity:.92;}
+  .photo .tag{position:relative;z-index:2;background:rgba(255,255,255,.9);color:var(--blue);font-size:.72rem;font-weight:600;letter-spacing:.04em;padding:.24rem .7rem;border-radius:999px;}
+  .card .body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+  .card .body h3{font-size:1.5rem;color:var(--blue);margin:0;}
+  .card .body .flowers{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--red);}
+  .card .body p{margin:.15rem 0 0;font-size:.92rem;color:var(--muted);flex:1;}
+  .card .price{font-size:.85rem;font-weight:600;color:var(--blue);margin-top:.3rem;}
+  .card .enquire-link{margin-top:1rem;align-self:flex-start;background:none;border:none;padding:0;font-family:inherit;font-size:.92rem;font-weight:600;color:var(--blue);cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;}
+  .card .enquire-link:hover{color:var(--red);}
+  .card .enquire-link .arr{transition:transform .2s;}
+  .card .enquire-link:hover .arr{transform:translateX(3px);}
+  .empty{color:var(--muted);font-style:italic;padding:2rem 0;}
+  .catalog-fallback{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem;}
+  .catalog-fallback p{margin:.2rem 0 1rem;color:var(--muted);}
+  .catalog-fallback nav{display:flex;flex-wrap:wrap;gap:.6rem;}
+  .catalog-fallback a{border:1.5px solid var(--line);border-radius:999px;padding:.5rem 1rem;color:var(--blue);text-decoration:none;font-weight:600;background:#fff;}
+  .catalog-fallback a:hover{border-color:var(--red);}
+  .soon{margin-top:2.6rem;font-size:.9rem;color:var(--muted);}
 
-    /* TOAST */
-    #toast {
-      position: fixed; bottom: 2rem; right: 2rem; background: var(--dark); color: white;
-      padding: 0.75rem 1.25rem; border-radius: 8px; font-size: 0.9rem;
-      opacity: 0; transition: opacity 0.3s; z-index: 9999; pointer-events: none;
-    }
-    #toast.show { opacity: 1; }
+  .enquiry{background:#fff;}
+  .form-card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:38px;max-width:780px;}
+  .ok-msg{display:none;background:#fff;border:1.5px solid var(--red);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.3rem;color:var(--blue);}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:.85rem;font-weight:500;margin-bottom:7px;color:var(--ink);}
+  .field input,.field textarea,.field select{width:100%;padding:.82rem 1rem;border-radius:11px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-size:1rem;}
+  .field textarea{min-height:120px;resize:vertical;}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red);}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .form-note{font-size:.84rem;color:var(--muted);margin:1rem 0 0;}
+  .err{color:#b21f33;font-weight:500;}
 
-    @media (max-width: 900px) {
-      .stats-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 768px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-      .form-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
+  footer{background:var(--blue-deep);color:#F3D9D0;padding:60px 0 40px;}
+  footer .cols{display:flex;flex-wrap:wrap;gap:44px;justify-content:space-between;}
+  footer .logo .b1{color:#fff;}
+  footer .logo .b2{color:var(--red-lt);}
+  footer p{color:#E4BEB3;}
+  footer .col h4{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:#F3D9D0;margin:0 0 .9rem;}
+  footer .col a,footer .col p{display:block;font-size:.94rem;margin:.34rem 0;color:#E4BEB3;text-decoration:none;}
+  footer .col a:hover{color:#fff;}
+  footer .legal{border-top:1px solid rgba(255,255,255,.14);margin-top:38px;padding-top:20px;font-size:.82rem;color:#C79A90;}
+  footer .col.contact a{display:flex;align-items:center;gap:.55rem;}
+  footer .col.contact svg{width:18px;height:18px;flex:none;color:#F3D9D0;}
+  footer .legal a{color:#C79A90;}
 
-<div id="login-screen">
-  <div class="login-box">
-    <div class="brand"><span class="b1">bloomsby</span><span class="b2">Visaka</span></div>
-    <p>Admin Portal</p>
-    <input type="password" id="pwd-input" placeholder="Enter admin password" />
-    <button onclick="login()">Login</button>
-    <div class="error" id="login-error"></div>
-  </div>
-</div>
+  @media (max-width:880px){
+    .mission .cols{grid-template-columns:1fr;gap:34px;}
+    .card-glass{padding:36px 30px;}
+    nav.links a:not(.btn){display:none;}
+    .review-two{grid-template-columns:1fr;}
+  }
+  @media (max-width:560px){
+    .trust{grid-template-columns:1fr;}
+    .two{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+    .hero{min-height:auto;padding:40px 0;}
+    .review-form-wrap{padding:24px 20px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
+  a:focus-visible,button:focus-visible,.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:8px;}
+.mission .pts{list-style:none;padding:0}.mission .pts li{display:flex;gap:.6rem;margin:.8rem 0}.mission .pts b{display:block}.mission .pts small{display:block}.mission .cols{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.mission .art{min-height:320px}.review-ok{display:none}.mission .pts svg{width:20px;height:20px;flex:none;stroke:var(--blue);margin-top:4px}.mission .art img{width:100%;height:420px;object-fit:cover;border-radius:20px}.mission h2{font-size:clamp(2rem,4vw,3rem);color:var(--blue);margin:.1rem 0 .8rem}.review-form-wrap{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:32px;margin-top:2rem}.review-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.review-field{margin-bottom:16px}.review-field label{display:block;font-size:.85rem;font-weight:500;margin-bottom:7px}.review-field input,.review-field textarea,.review-field select{width:100%;padding:.8rem 1rem;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-family:inherit}.star-input{display:flex;gap:.4rem;align-items:center}.star-input input{width:auto!important}.star-input label{font-size:1.4rem;color:#E8A020;cursor:pointer;margin:0!important}.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}.review-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}.review-stars{color:#E8A020}.enquiry .form-card{margin:0 auto}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Florist","LocalBusiness"],"name":"BloomsbyVisaka","url":"https://bloomsbyvisaka.com/","telephone":"+1-919-602-8947","email":"soundaryas@bloomsbyvisaka.com","image":"https://bloomsbyvisaka.com/images/uploads/blush-pearl-serenity-wedding-garland.jpg","priceRange":"$$","address":{"@type":"PostalAddress","addressLocality":"Plainfield","addressRegion":"IL","addressCountry":"US"},"sameAs":["https://www.instagram.com/bloomsbyvisaka","https://www.etsy.com/shop/BloomsbyVisaka","https://www.pinterest.com/bloomsbyvisaka/","https://shop.bloomsbyvisaka.com"],"keywords":"fresh flower garlands, varmala, jaimala, maalai, pelli poola dandalu, muhurtham maalai, Sri Lankan, Nepalese, Nikah, Walima, Parsi, guirnalda de flores para boda, lazo floral, wedding lei, Vietnamese wedding garlands, multicultural weddings USA","areaServed":[{"@type":"City","name":"Plainfield"},{"@type":"City","name":"Naperville"},{"@type":"City","name":"Aurora"},{"@type":"City","name":"Bolingbrook"},{"@type":"City","name":"Joliet"},{"@type":"City","name":"Chicago"},{"@type":"Country","name":"United States"}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LR6Z43N367"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LR6Z43N367');</script><script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-THDN6KP6');</script><script>window.imgFallback=function(el){try{if(!el.dataset.fb){el.dataset.fb='1';var u=new URL(el.src,location.href);var raw=u.searchParams.get('url');if(raw&&raw!==el.getAttribute('src')){el.src=raw;return;}}}catch(e){}el.onerror=null;el.removeAttribute('src');el.alt=((el.alt||'Fresh flower garland')+' — photo unavailable, please enquire');el.style.cssText+=';display:flex;align-items:center;justify-content:center;min-height:180px;padding:16px;text-align:center;color:#1B3A8F;background:#EAF0FB;font:500 14px Poppins,sans-serif';};</script>
+<style>
+.tiles{display:flex;gap:18px;overflow-x:auto;padding:8px 4px 20px;scroll-snap-type:x mandatory}.tile{min-width:270px;max-width:300px;background:#fff;border:1px solid var(--line,#e8ddd5);border-radius:18px;padding:22px;scroll-snap-align:start}.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.feat a{background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit}.feat img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}.feat div{padding:16px}.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.cats a{background:#fff;border-radius:18px;padding:28px;text-decoration:none;color:inherit;text-align:center;font-weight:600}.page{max-width:900px;margin:auto;padding:48px 20px}.socials{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px}.socials a{display:inline-flex;align-items:center;gap:7px}.socials svg,.col.contact svg{width:22px;height:22px;flex:none}footer .legal{margin-top:34px;font-size:.85rem;color:#E4BEB3}
 
-<div id="app">
-  <header>
-    <div class="header-brand"><span class="b1">bloomsby</span><span class="b2">Visaka</span></div>
-    <span class="header-badge">Admin</span>
-    <nav>
-      <button onclick="showPage('dashboard')" id="nav-dashboard" class="active">Dashboard</button>
-      <button onclick="showPage('products')" id="nav-products">Products</button>
-      <button onclick="showPage('enquiries')" id="nav-enquiries">Enquiries <span id="enquiry-badge"></span></button>
-      <button onclick="showPage('reviews')" id="nav-reviews">Reviews <span id="review-badge"></span></button>
-    </nav>
-    <div class="header-right">
-      <a href="https://bloomsbyvisaka.com" target="_blank">View site</a>
-      <button class="logout-btn" onclick="logout()">Logout</button>
-    </div>
-  </header>
-
-  <main>
-    <!-- DASHBOARD -->
-    <div id="page-dashboard">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;">
-        <div>
-          <h2 style="font-size:1.75rem;font-weight:700;">Dashboard</h2>
-          <p style="color:var(--muted);">Manage your catalog, enquiries and customer reviews.</p>
-        </div>
-        <button class="btn btn-primary" onclick="showPage('products')">Manage products</button>
+/* homepage fix preview30 */
+.hero{min-height:auto}.hero .wrap{padding-top:36px;padding-bottom:36px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cats a{padding:0;overflow:hidden;text-align:left;border:1px solid var(--line);box-shadow:0 10px 28px -18px rgba(19,40,106,.45)}
+.cats img{width:100%;height:150px;object-fit:cover;display:block}
+.cats .cat-art{height:150px;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:2rem;color:#fff;background:linear-gradient(140deg,#13286A,#C8202E)}
+.cats span{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.feat a{border:1px solid var(--line);box-shadow:0 10px 28px -20px rgba(19,40,106,.4)}
+.feat h3{font-size:1.18rem;margin:12px 16px 4px;color:var(--blue)}
+.feat p{margin:0 16px 16px;font-weight:600;color:var(--blue)}
+.price-note{text-align:center;color:var(--muted);margin:-6px 0 18px;font-size:.92rem}
+.tiles{align-items:flex-start;padding-bottom:10px}
+.tile{padding:16px 18px;min-width:250px}
+.tile p{margin:.35rem 0;font-size:.93rem;line-height:1.55}
+.tile p:first-child{color:#E8A020;letter-spacing:.12em}
+footer{padding:44px 0 30px}
+footer .cols{display:grid;grid-template-columns:1.35fr 1fr .75fr;gap:36px;justify-content:initial}
+footer .socials{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+@media(max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}footer .cols{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cats{grid-template-columns:1fr 1fr}.cats img,.cats .cat-art{height:110px}footer .cols{grid-template-columns:1fr}}
+.studio-side{width:100%;height:520px;max-height:520px;object-fit:cover;object-position:center;align-self:start;margin-top:24px;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}@media(max-width:1100px){.studio-side{height:320px;max-height:320px}}
+</style></head><body><header class="bar"><div class="wrap"><a class="logo" href="/"><span class="b1">bloomsby</span><span class="b2">Visaka</span></a><nav class="links"><a href="/">Home</a><a href="/catalog">Catalog</a><a href="/reviews.html">Reviews</a><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="https://shop.bloomsbyvisaka.com">Shop online</a><a class="btn solid" href="/enquiry.html">Send an enquiry</a></nav></div></header><main><section class="hero">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch"><div class="card-glass">
+      <span class="eyebrow">Handcrafted · Fresh Flowers · Ships Nationwide</span>
+      <h1>Fresh Flower Garlands for Indian Weddings in USA</h1>
+      <p class="lede">Fresh flower garlands for Indian weddings in USA — varmala, jaimala and haar for weddings, engagements, pooja and festivals, handcrafted to order. Rose, carnation and custom designs for every ritual, including Wearable Florals: bouquets, gajre, veni, jada billa, corsages and floral jewellery.</p>
+      <p class="service-line">Handmade to order in Plainfield, IL — serving Naperville, Aurora, Bolingbrook, Joliet and Chicago, shipped overnight across the USA. Custom enquiries: please allow at least 15 days before your event. Enquiry first, call <a href="tel:+19196028947">(919) 602-8947</a> · <a href="sms:+19196028947">💬 Text</a> · <a href="https://wa.me/19196028947"><svg width="16" height="16" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg> WhatsApp</a>.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="/catalog">Planning ahead — Explore Collections</a> <a class="btn ghost" href="https://shop.bloomsbyvisaka.com">Need it sooner — Shop online</a>
+        <a class="btn ghost" href="/enquiry.html">Send an enquiry</a>
       </div>
-      <div class="stats-grid">
-        <div class="stat-card"><div class="num" id="stat-published">—</div><div class="label">Published</div></div>
-        <div class="stat-card"><div class="num" id="stat-drafts">—</div><div class="label">Drafts</div></div>
-        <div class="stat-card"><div class="num" id="stat-total">—</div><div class="label">All Products</div></div>
-        <div class="stat-card alert"><div class="num" id="stat-enquiries">—</div><div class="label">New Enquiries</div></div>
-        <div class="stat-card review-stat"><div class="num" id="stat-reviews">—</div><div class="label">Pending Reviews</div></div>
+      <div class="trust">
+        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 7c2 0 4-2 4-4-2 0-4 2-4 4Zm0 0c-2 0-4-2-4-4 2 0 4 2 4 4Zm0 0v13"/><circle cx="12" cy="9" r="2.4"/></svg><div><b>Fresh flowers</b><small>Crafted to order</small></div></div>
+        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="m12 3 2.2 5.2L20 9l-4 3.6L17 19l-5-3-5 3 1-6.4L4 9l5.8-.8L12 3Z"/></svg><div><b>Custom designs</b><small>For every ritual and prayer</small></div></div>
+        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17.5" cy="17" r="1.6"/></svg><div><b>Ships nationwide</b><small>Across the USA</small></div></div>
+        <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M4 5h16v11H8l-4 3z"/></svg><div><b>Enquire anytime</b><small>Quick, friendly reply</small></div></div>
       </div>
-      <div class="info-card">
-        <h3>Pending customer reviews</h3>
-        <p id="review-summary">Loading…</p>
-        <button class="btn btn-secondary" onclick="showPage('reviews')">Moderate reviews</button>
-      </div>
-      <div class="info-card">
-        <h3>Garland enquiries</h3>
-        <p id="enquiry-summary">Loading…</p>
-        <button class="btn btn-secondary" onclick="showPage('enquiries')">View enquiries</button>
-      </div>
-      <div class="info-card">
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="newProduct()">New product</button>
-          <button class="btn btn-secondary" onclick="showPage('products')">View all products</button>
-          <a href="https://bloomsbyvisaka.com" target="_blank" class="btn btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;">Open website</a>
-          <a href="https://bloomsbyvisaka.com/testimonials.html" target="_blank" class="btn btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;">View testimonials page</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- PRODUCTS LIST -->
-    <div id="page-products" style="display:none;">
-      <div class="page-header">
-        <div>
-          <h2>Products</h2>
-          <p id="products-count"></p>
-        </div>
-        <div style="display:flex;gap:0.75rem;">
-          <button class="btn btn-secondary" id="publish-selected-btn" onclick="publishSelected()" style="display:none;">Publish selected (<span id="selected-count">0</span>)</button>
-          <button class="btn btn-primary" onclick="newProduct()">New product</button>
-        </div>
-      </div>
-      <div class="filters">
-        <select id="filter-category" onchange="filterProducts()">
-          <option value="">All categories</option>
-          <option value="Wedding">Wedding</option>
-          <option value="Bridal">Bridal</option>
-          <option value="Bridal Bouquets">Bridal Bouquets</option>
-          <option value="Gajra/Gajre/Bracelet">Gajra/Gajre/Bracelet</option>
-          <option value="Floral Jewellery">Floral Jewellery</option>
-          <option value="Corsages">Corsages</option>
-          <option value="Boutonnieres">Boutonnieres</option>
-          <option value="Pooja & Festival">Pooja &amp; Festival</option>
-          <option value="Fragrant Soaps">Fragrant Soaps</option>
-          <option value="Tanjore Art">Tanjore Art</option>
-          <option value="Wearable Florals">Wearable Florals</option>
-          <option value="Condolence">Condolence</option>
-        </select>
-        <select id="filter-status" onchange="filterProducts()">
-          <option value="">All statuses</option>
-          <option value="published">Published</option>
-          <option value="draft">Draft</option>
-        </select>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th><input type="checkbox" id="select-all-checkbox" onchange="toggleSelectAll(this)" /></th>
-            <th></th>
-            <th>Title</th>
-            <th>Category</th>
-            <th>Status</th>
-            <th>Sort</th>
-            <th>Updated</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="products-table-body"></tbody>
-      </table>
-    </div>
-
-    <!-- EDIT/NEW PRODUCT -->
-    <div id="page-edit" style="display:none;">
-      <div class="top-bar">
-        <button class="back" onclick="showPage('products')">← Back to products</button>
-        <span id="edit-status-label" class="status-badge"></span>
-        <span class="save-status" id="save-status"></span>
-        <div style="margin-left:auto;display:flex;gap:0.75rem;">
-          <button class="btn btn-secondary" onclick="showPage('products')">Cancel</button>
-          <button class="btn btn-primary" onclick="saveProduct()" id="save-btn">Save product</button>
-        </div>
-      </div>
-      <h2 id="edit-title" style="font-size:1.5rem;font-weight:700;margin-bottom:0.25rem;">Edit product</h2>
-      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">Choose a product image below, then click <strong>Save product</strong> — the file uploads and saves in one step.</p>
-
-      <input type="hidden" id="edit-id" />
-
-      <div class="form-card">
-        <h3>Basics</h3>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Title *</label>
-            <input type="text" id="edit-name" placeholder="e.g. Crimson Opulence" oninput="autoSlug()" />
-          </div>
-          <div class="form-group">
-            <label>Slug *</label>
-            <input type="text" id="edit-slug" placeholder="crimson-opulence" />
-            <span class="hint" id="slug-preview">URL: /products/your-slug.html</span>
-          </div>
-          <div class="form-group">
-            <label>Category</label>
-            <select id="edit-category">
-              <option value="Wedding">Wedding</option>
-              <option value="Bridal">Bridal</option>
-              <option value="Bridal Bouquets">Bridal Bouquets</option>
-              <option value="Gajra/Gajre/Bracelet">Gajra/Gajre/Bracelet</option>
-              <option value="Floral Jewellery">Floral Jewellery</option>
-              <option value="Corsages">Corsages</option>
-              <option value="Boutonnieres">Boutonnieres</option>
-              <option value="Pooja & Festival">Pooja &amp; Festival</option>
-              <option value="Fragrant Soaps">Fragrant Soaps</option>
-              <option value="Tanjore Art">Tanjore Art</option>
-              <option value="Wearable Florals">Wearable Florals</option>
-          <option value="Condolence">Condolence</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Wearable Florals type</label>
-            <select id="edit-wearable-type">
-              <option value="">— not wearable / choose type —</option>
-              <option value="Bouquets">Bouquets</option>
-              <option value="Corsage">Corsage</option>
-              <option value="Boutonniere">Boutonniere</option>
-              <option value="Hair Crowns">Hair Crowns</option>
-              <option value="Hair Florals - Veni Jada Billa">Hair Florals - Veni Jada Billa</option>
-              <option value="Floral Necklace">Floral Necklace</option>
-              <option value="Floral Earrings">Floral Earrings</option>
-              <option value="Floral Bracelets">Floral Bracelets</option>
-            </select>
-            <span class="hint">For Wearable Florals: bouquets, corsage, boutonniere, hair crowns, veni/jada billa, necklace, earrings, bracelets (gajre).</span>
-          </div>
-          <div class="form-group">
-            <label>Status</label>
-            <select id="edit-status">
-              <option value="draft">Draft</option>
-              <option value="published">Published</option>
-            </select>
-            <span class="hint">Only <strong>Published</strong> appears on the live website.</span>
-          </div>
-          <div class="form-group">
-            <label>Sort order (advanced)</label>
-            <input type="number" id="edit-sort" value="0" />
-            <span class="hint">Lower numbers appear first on the catalog page.</span>
-          </div>
-          <div class="form-group">
-            <label>Flowers / Material</label>
-            <input type="text" id="edit-flowers" placeholder="e.g. Red rose & gold bead" />
-          </div>
-          <div class="form-group full">
-            <label>Card description (hub grid) *
-              <button type="button" onclick="aiAssistDesc()" title="AI assist" style="background:none;border:none;cursor:pointer;color:var(--navy);margin-left:6px;font-size:1rem;" title="AI assist description">✏️</button>
-            </label>
-            <textarea id="edit-desc" placeholder="Short description shown as a snippet on the catalog listing. The full product page copy is generated on save." oninput="syncMetaDesc()"></textarea>
-            <span class="hint">Shown as a short snippet on the catalog listing page; the full text appears on the product page.</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="form-card">
-        <h3>Product Image</h3>
-        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Choose an image file, then click <strong>Save product</strong>. The file is uploaded and stored in one step — no separate upload button.</p>
-        <div style="display:flex;gap:1.5rem;align-items:flex-start;flex-wrap:wrap;">
-          <div id="img-preview-wrap" style="width:140px;min-height:140px;background:var(--bg);border-radius:8px;border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:0.8rem;color:var(--muted);">
-            <img id="img-preview" src="" style="display:none;width:120px;height:120px;object-fit:cover;border-radius:6px;" />
-            <span id="img-placeholder">No image yet<br/><small>Choose a file below; then click <b>Save product</b></small></span>
-          </div>
-          <div style="flex:1;min-width:200px;">
-            <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:6px;">Replace image</label>
-            <input type="file" id="img-upload" accept="image/jpeg,image/png,image/webp" onchange="handleImageUpload(event)" />
-            <div class="hint" style="margin-top:6px;">JPEG, PNG, or WebP · max 6 MB. Leave empty to keep the current image.</div>
-            <input type="text" id="edit-img-url" placeholder="Or paste image URL" style="margin-top:10px;width:100%;padding:0.6rem 0.75rem;border:1px solid var(--border);border-radius:6px;font-size:0.85rem;" oninput="previewUrlImage()" />
-          </div>
-        </div>
-      </div>
-
-      <div class="form-card">
-        <h3>SEO &amp; Pricing</h3>
-        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">SEO fields update from <strong>Title</strong> and <strong>Card description</strong> as you type. Product-page copy (body HTML) is generated on save — no separate editor.</p>
-        <button type="button" class="btn btn-secondary" onclick="regenerateSEO()" style="margin-bottom:1.25rem;">Regenerate SEO from basics</button>
-        <div class="form-grid">
-          <div class="form-group full">
-            <label>Meta title</label>
-            <input type="text" id="edit-meta-title" placeholder="Auto-filled from title" />
-          </div>
-          <div class="form-group full">
-            <label>Meta description
-              <button type="button" onclick="aiAssistMeta()" style="background:none;border:none;cursor:pointer;color:var(--navy);margin-left:6px;font-size:1rem;" title="AI assist meta description">✏️</button>
-            </label>
-            <textarea id="edit-meta-desc" placeholder="Auto-filled from card description" style="min-height:70px;"></textarea>
-          </div>
-          <div class="form-group full">
-            <label>Meta keywords</label>
-            <input type="text" id="edit-meta-keywords" placeholder="e.g. Indian wedding garland, fresh flower garland, rose garland USA" />
-          </div>
-          <div class="form-group">
-            <label>Price (USD, optional)</label>
-            <input type="text" id="edit-price" placeholder="e.g. Starting from $125 each" />
-          </div>
-        </div>
-      </div>
-
-      <!-- bottom save bar -->
-      <div style="background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;margin-top:1rem;">
-        <span style="font-size:0.9rem;color:var(--muted);">Ready to save?</span>
-        <div style="display:flex;gap:0.75rem;align-items:center;">
-          <button class="btn btn-primary" onclick="saveProduct()">Save product</button>
-          <button class="btn btn-secondary" onclick="showPage('products')">Cancel</button>
-          <span class="save-status" id="save-status-bottom"></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ENQUIRIES -->
-    <div id="page-enquiries" style="display:none;">
-      <div class="page-header">
-        <div>
-          <h2>Enquiries</h2>
-          <p>Submissions from the enquiry form on the public site.</p>
-        </div>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Received</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Event Date</th>
-            <th>Message</th>
-            <th>Status</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody id="enquiries-table-body"></tbody>
-      </table>
-    </div>
-
-    <!-- REVIEWS -->
-    <div id="page-reviews" style="display:none;">
-      <div class="page-header">
-        <div>
-          <h2>Customer Reviews</h2>
-          <p>Approve reviews to show them on the website. Reject to delete.</p>
-        </div>
-      </div>
-      <div class="filters">
-        <select id="filter-review-status" onchange="filterReviews()">
-          <option value="">All reviews</option>
-          <option value="pending">Pending approval</option>
-          <option value="approved">Approved</option>
-        </select>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Customer</th>
-            <th>Rating</th>
-            <th>Product</th>
-            <th>Review</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="reviews-table-body"></tbody>
-      </table>
-    </div>
-
-  </main>
-</div>
-
-<div id="toast"></div>
-
-<script>
-  const API = '/.netlify/functions/api';
-  let TOKEN = '';
-  let allProducts = [];
-  let allReviews = [];
-  let editingProduct = null;
-  let uploadedImageUrl = '';
-  let selectedIds = new Set();
-  const WEARABLE_TYPES = ["Bouquets","Corsage","Boutonniere","Hair Crowns","Hair Florals - Veni Jada Billa","Floral Necklace","Floral Earrings","Floral Bracelets"];
-  const WEARABLE_OLD = {"Gajra/Gajre/Bracelet":"Floral Bracelets","Corsages":"Corsage","Boutonnieres":"Boutonniere","Bridal Bouquets":"Bouquets","Floral Jewellery":""};
-  function normalizeWearable(p){
-    if (p.category in WEARABLE_OLD) {
-      if (!WEARABLE_TYPES.includes(p.wearableType)) p.wearableType = WEARABLE_OLD[p.category] || inferWearableType(p);
-      p.category = "Wearable Florals";
-    }
-    return p;
-  }
-  function inferWearableType(p){
-    const s = ((p.name||"")+" "+(p.flowers||"")).toLowerCase();
-    if (/gajr|bracelet/.test(s)) return "Floral Bracelets";
-    if (/veni|jada|hair/.test(s)) return "Hair Florals - Veni Jada Billa";
-    if (/crown/.test(s)) return "Hair Crowns";
-    if (/earring/.test(s)) return "Floral Earrings";
-    if (/necklace/.test(s)) return "Floral Necklace";
-    if (/corsage/.test(s)) return "Corsage";
-    if (/boutonniere/.test(s)) return "Boutonniere";
-    if (/bouquet/.test(s)) return "Bouquets";
-    return "";
-  }
-
-
-  // ── LOGIN ──────────────────────────────────────────────────────────────────
-  function login() {
-    const pwd = document.getElementById('pwd-input').value;
-    TOKEN = pwd;
-    fetch(`${API}/admin/stats`, { headers: { Authorization: `Bearer ${TOKEN}` } })
-      .then(r => {
-        if (r.ok) {
-          document.getElementById('login-screen').style.display = 'none';
-          document.getElementById('app').style.display = 'block';
-          loadDashboard();
-        } else {
-          document.getElementById('login-error').textContent = 'Incorrect password.';
-          TOKEN = '';
-        }
-      }).catch(() => {
-        document.getElementById('login-error').textContent = 'Connection error. Try again.';
-      });
-  }
-
-  document.getElementById('pwd-input').addEventListener('keydown', e => { if (e.key === 'Enter') login(); });
-
-  function logout() {
-    TOKEN = '';
-    document.getElementById('login-screen').style.display = 'flex';
-    document.getElementById('app').style.display = 'none';
-  }
-
-  // ── NAVIGATION ─────────────────────────────────────────────────────────────
-  function showPage(page) {
-    ['dashboard','products','edit','enquiries','reviews'].forEach(p => {
-      document.getElementById(`page-${p}`).style.display = p === page ? 'block' : 'none';
-    });
-    ['dashboard','products','enquiries','reviews'].forEach(p => {
-      const btn = document.getElementById(`nav-${p}`);
-      if (btn) btn.classList.toggle('active', p === page);
-    });
-    if (page === 'dashboard')  loadDashboard();
-    if (page === 'products')   loadProducts();
-    if (page === 'enquiries')  loadEnquiries();
-    if (page === 'reviews')    loadReviews();
-  }
-
-  // ── DASHBOARD ──────────────────────────────────────────────────────────────
-  async function loadDashboard() {
-    const r = await fetch(`${API}/admin/stats`, { headers: { Authorization: `Bearer ${TOKEN}` } });
-    const s = await r.json();
-    document.getElementById('stat-published').textContent  = s.published;
-    document.getElementById('stat-drafts').textContent     = s.drafts;
-    document.getElementById('stat-total').textContent      = s.total;
-    document.getElementById('stat-enquiries').textContent  = s.newEnquiries;
-    document.getElementById('stat-reviews').textContent    = s.pendingReviews ?? 0;
-
-    document.getElementById('enquiry-summary').textContent =
-      s.newEnquiries > 0 ? `${s.newEnquiries} new enquiry awaiting your reply.` : 'No new enquiries.';
-
-    document.getElementById('review-summary').textContent =
-      (s.pendingReviews ?? 0) > 0
-        ? `${s.pendingReviews} review${s.pendingReviews > 1 ? 's' : ''} waiting for your approval.`
-        : 'No pending reviews.';
-
-    if (s.newEnquiries > 0) {
-      document.getElementById('enquiry-badge').innerHTML =
-        `<span style="background:var(--red);color:white;border-radius:999px;padding:1px 6px;font-size:0.7rem;margin-left:4px;">${s.newEnquiries}</span>`;
-    }
-    if ((s.pendingReviews ?? 0) > 0) {
-      document.getElementById('review-badge').innerHTML =
-        `<span style="background:var(--purple);color:white;border-radius:999px;padding:1px 6px;font-size:0.7rem;margin-left:4px;">${s.pendingReviews}</span>`;
-    }
-  }
-
-  // ── PRODUCTS ───────────────────────────────────────────────────────────────
-  async function loadProducts() {
-    const r = await fetch(`${API}/admin/products`, { headers: { Authorization: `Bearer ${TOKEN}` } });
-    allProducts = (await r.json()).map(normalizeWearable);
-    document.getElementById('products-count').textContent = `${allProducts.length} items`;
-    renderProductsTable(allProducts);
-    updateSelectedCount();
-  }
-
-  function filterProducts() {
-    const cat    = document.getElementById('filter-category').value;
-    const status = document.getElementById('filter-status').value;
-    let filtered = allProducts;
-    if (cat)    filtered = filtered.filter(p => p.category === cat);
-    if (status) filtered = filtered.filter(p => p.status === status);
-    renderProductsTable(filtered);
-  }
-
-  function toggleSelectAll(checkbox) {
-    const rowBoxes = document.querySelectorAll('.row-checkbox');
-    rowBoxes.forEach(cb => {
-      cb.checked = checkbox.checked;
-      if (checkbox.checked) selectedIds.add(cb.dataset.id);
-      else selectedIds.delete(cb.dataset.id);
-    });
-    updateSelectedCount();
-  }
-
-  function toggleRowSelect(checkbox) {
-    if (checkbox.checked) selectedIds.add(checkbox.dataset.id);
-    else selectedIds.delete(checkbox.dataset.id);
-    updateSelectedCount();
-  }
-
-  function updateSelectedCount() {
-    const btn = document.getElementById('publish-selected-btn');
-    document.getElementById('selected-count').textContent = selectedIds.size;
-    btn.style.display = selectedIds.size > 0 ? 'inline-block' : 'none';
-  }
-
-  async function publishSelected() {
-    if (selectedIds.size === 0) return;
-    if (!confirm(`Publish ${selectedIds.size} selected product(s)?`)) return;
-    const btn = document.getElementById('publish-selected-btn');
-    btn.textContent = 'Publishing…';
-    btn.disabled = true;
-    let success = 0, failed = 0;
-    for (const id of [...selectedIds]) {
-      try {
-        const r = await fetch(`${API}/admin/products/${id}`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
-          body: JSON.stringify({ status: 'published' })
-        });
-        if (r.ok) success++; else failed++;
-      } catch (e) { failed++; }
-    }
-    selectedIds.clear();
-    showToast(`Published ${success} product(s)${failed ? `, ${failed} failed` : ''}.`);
-    btn.disabled = false;
-    btn.innerHTML = 'Publish selected (<span id="selected-count">0</span>)';
-    document.getElementById('select-all-checkbox').checked = false;
-    loadProducts();
-  }
-
-  function renderProductsTable(products) {
-    const tbody = document.getElementById('products-table-body');
-    if (products.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:2rem;">No products found.</td></tr>';
-      return;
-    }
-    tbody.innerHTML = products.map(p => `
-      <tr>
-        <td><input type="checkbox" class="row-checkbox" data-id="${p._id}" ${selectedIds.has(p._id) ? 'checked' : ''} onchange="toggleRowSelect(this)" /></td>
-        <td>${p.img ? `<img src="${p.img}" onerror="this.style.display='none'" />` : '<div style="width:48px;height:48px;background:#f3f4f6;border-radius:6px;"></div>'}</td>
-        <td style="font-weight:600;max-width:280px;">${p.name || '—'}</td>
-        <td style="color:var(--muted);font-size:0.85rem;">${p.category || '—'}${p.wearableType ? ' · '+p.wearableType : ''}</td>
-        <td><span class="status-badge status-${p.status || 'draft'}">${p.status || 'draft'}</span></td>
-        <td style="color:var(--muted);">${p.sortOrder || 0}</td>
-        <td style="color:var(--muted);font-size:0.8rem;">${p.updatedAt ? new Date(p.updatedAt).toLocaleDateString() : '—'}</td>
-        <td>
-          <button class="btn btn-secondary btn-small" onclick="editProduct('${p._id}')">Edit</button>
-          <button class="btn btn-danger btn-small" style="margin-left:4px;" onclick="deleteProduct('${p._id}','${(p.name||'').replace(/'/g,"\\'")}')">Delete</button>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  function autoSlug() {
-    const name = document.getElementById('edit-name').value;
-    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-    const slugEl = document.getElementById('edit-slug');
-    // only auto-fill if blank or matches previous auto-fill
-    if (!slugEl.dataset.manual) slugEl.value = slug;
-    document.getElementById('slug-preview').textContent = `URL: /products/${slug || 'your-slug'}.html`;
-  }
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const slugEl = document.getElementById('edit-slug');
-    if (slugEl) slugEl.addEventListener('input', () => { slugEl.dataset.manual = '1'; });
-  });
-
-  function syncMetaDesc() {
-    const desc = document.getElementById('edit-desc').value;
-    const metaDesc = document.getElementById('edit-meta-desc');
-    if (!metaDesc.dataset.manual) metaDesc.value = desc.substring(0, 160);
-  }
-
-  function regenerateSEO() {
-    const name = document.getElementById('edit-name').value;
-    const desc = document.getElementById('edit-desc').value;
-    document.getElementById('edit-meta-title').value = name ? `${name} — bloomsbyVisaka` : '';
-    document.getElementById('edit-meta-desc').value  = desc.substring(0, 160);
-    delete document.getElementById('edit-meta-desc').dataset.manual;
-    showToast('SEO fields regenerated from basics.');
-  }
-
-  function previewUrlImage() {
-    const url = document.getElementById('edit-img-url').value.trim();
-    const preview = document.getElementById('img-preview');
-    const placeholder = document.getElementById('img-placeholder');
-    if (url) { preview.src = url; preview.style.display = 'block'; if(placeholder) placeholder.style.display='none'; }
-    else { preview.style.display = 'none'; if(placeholder) placeholder.style.display='block'; }
-  }
-
-  function aiAssistDesc() { showToast('AI assist: Fill in Title first, then it will suggest a description.'); }
-  function aiAssistMeta() { showToast('AI assist: Fill in the card description first, then regenerate SEO.'); }
-
-  function newProduct() {
-    editingProduct = null;
-    uploadedImageUrl = '';
-    ['edit-id','edit-name','edit-slug','edit-flowers','edit-img-url',
-     'edit-meta-title','edit-meta-desc','edit-meta-keywords'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) { el.value = ''; delete el.dataset.manual; }
-    });
-    document.getElementById('edit-price').value    = '';
-    document.getElementById('edit-category').value = 'Wedding';
-    document.getElementById('edit-wearable-type').value = '';
-    document.getElementById('edit-status').value   = 'draft';
-    document.getElementById('edit-sort').value     = '0';
-    document.getElementById('edit-desc').value     = '';
-    const preview = document.getElementById('img-preview');
-    const placeholder = document.getElementById('img-placeholder');
-    preview.style.display = 'none';
-    if (placeholder) placeholder.style.display = 'block';
-    document.getElementById('slug-preview').textContent = 'URL: /products/your-slug.html';
-    document.getElementById('edit-title').textContent   = 'New product';
-    document.getElementById('edit-status-label').textContent  = 'Draft';
-    document.getElementById('edit-status-label').className    = 'status-badge status-draft';
-    document.getElementById('save-status').textContent = '';
-    showPage('edit');
-  }
-
-  function editProduct(id) {
-    const p = allProducts.find(x => x._id === id);
-    if (!p) return;
-    editingProduct = p;
-    uploadedImageUrl = '';
-    document.getElementById('edit-id').value            = p._id;
-    document.getElementById('edit-name').value          = p.name || '';
-    document.getElementById('edit-slug').value          = p.slug || '';
-    document.getElementById('edit-flowers').value       = p.flowers || '';
-    document.getElementById('edit-category').value      = p.category || 'Wedding';
-    document.getElementById('edit-wearable-type').value = p.wearableType || '';
-    document.getElementById('edit-status').value        = p.status || 'draft';
-    document.getElementById('edit-price').value         = p.price || '';
-    document.getElementById('edit-sort').value          = p.sortOrder || 0;
-    document.getElementById('edit-desc').value          = p.desc || p.description || '';
-    document.getElementById('edit-img-url').value       = p.img || '';
-    document.getElementById('edit-meta-title').value    = p.metaTitle || '';
-    document.getElementById('edit-meta-desc').value     = p.metaDesc || '';
-    document.getElementById('edit-meta-keywords').value = p.metaKeywords || '';
-    const slug = p.slug || '';
-    document.getElementById('slug-preview').textContent = `URL: /products/${slug || 'your-slug'}.html`;
-    const preview = document.getElementById('img-preview');
-    const placeholder = document.getElementById('img-placeholder');
-    if (p.img) { preview.src = p.img; preview.style.display = 'block'; if(placeholder) placeholder.style.display='none'; }
-    else { preview.style.display = 'none'; if(placeholder) placeholder.style.display='block'; }
-    document.getElementById('edit-title').textContent = 'Edit product';
-    const sl = p.status || 'draft';
-    document.getElementById('edit-status-label').textContent = sl.charAt(0).toUpperCase() + sl.slice(1);
-    document.getElementById('edit-status-label').className   = `status-badge status-${sl}`;
-    document.getElementById('save-status').textContent = '';
-    showPage('edit');
-  }
-
-  async function saveProduct() {
-    const id     = document.getElementById('edit-id').value;
-    const imgUrl = uploadedImageUrl || document.getElementById('edit-img-url').value;
-    const priceVal = document.getElementById('edit-price').value;
-    const data   = {
-      name:         document.getElementById('edit-name').value,
-      slug:         document.getElementById('edit-slug').value,
-      flowers:      document.getElementById('edit-flowers').value,
-      category:     document.getElementById('edit-category').value,
-      wearableType: document.getElementById('edit-category').value === 'Wearable Florals' ? document.getElementById('edit-wearable-type').value : '',
-      status:       document.getElementById('edit-status').value,
-      price:        priceVal || '',
-      sortOrder:    parseInt(document.getElementById('edit-sort').value) || 0,
-      desc:         document.getElementById('edit-desc').value,
-      img:          imgUrl,
-      metaTitle:    document.getElementById('edit-meta-title').value,
-      metaDesc:     document.getElementById('edit-meta-desc').value,
-      metaKeywords: document.getElementById('edit-meta-keywords').value,
-    };
-    if (!data.name) { showToast('Product title is required'); return; }
-    document.getElementById('save-btn').textContent = 'Saving…';
-    document.getElementById('save-btn').disabled    = true;
-    const url    = id ? `${API}/admin/products/${id}` : `${API}/admin/products`;
-    const method = id ? 'PUT' : 'POST';
-    const r = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
-      body: JSON.stringify(data)
-    });
-    document.getElementById('save-btn').textContent = 'Save product';
-    document.getElementById('save-btn').disabled    = false;
-    if (r.ok) {
-      const saved = '✓ All changes saved';
-      document.getElementById('save-status').textContent = saved;
-      const bottom = document.getElementById('save-status-bottom');
-      if (bottom) bottom.textContent = saved;
-      showToast(id ? 'Product updated!' : 'Product created!');
-      if (!id) {
-        const result = await r.json();
-        document.getElementById('edit-id').value = result._id;
-        editingProduct = result;
-      }
-    } else {
-      showToast('Error saving product. Try again.');
-    }
-  }
-
-  async function deleteProduct(id, name) {
-    if (!confirm(`Delete "${name}"? This cannot be undone.`)) return;
-    await fetch(`${API}/admin/products/${id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${TOKEN}` } });
-    showToast('Product deleted');
-    loadProducts();
-  }
-
-  // ── IMAGE UPLOAD ───────────────────────────────────────────────────────────
-  // Shrink photos in the browser before saving: longest side 1200px, JPEG.
-  // Keeps the original if it is already smaller or cannot be processed.
-  async function shrinkImage(file) {
-    try {
-      const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
-      const scale = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(bmp.width * scale);
-      canvas.height = Math.round(bmp.height * scale);
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#fff'; // transparent areas become white in JPEG
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.82));
-      return blob && blob.size < file.size ? blob : file;
-    } catch (e) {
-      return file;
-    }
-  }
-
-  async function handleImageUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const photo = await shrinkImage(file);
-    const reader = new FileReader();
-    reader.onload = async (e) => {
-      const base64 = e.target.result.split(',')[1];
-      showToast('Uploading image…');
-      const r = await fetch('/.netlify/functions/upload', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
-        body: JSON.stringify({ imageData: base64, fileName: file.name, mimeType: photo.type })
-      });
-      if (r.ok) {
-        const result = await r.json();
-        uploadedImageUrl = result.url;
-        document.getElementById('edit-img-url').value = result.url;
-        const preview = document.getElementById('img-preview');
-        preview.src = e.target.result;
-        preview.style.display = 'block';
-        showToast('Image uploaded!');
-      } else {
-        showToast('Image upload failed');
-      }
-    };
-    reader.readAsDataURL(photo);
-  }
-
-  // ── ENQUIRIES ──────────────────────────────────────────────────────────────
-  async function loadEnquiries() {
-    const r = await fetch(`${API}/admin/enquiries`, { headers: { Authorization: `Bearer ${TOKEN}` } });
-    const enquiries = await r.json();
-    const tbody = document.getElementById('enquiries-table-body');
-    if (enquiries.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:2rem;">No enquiries yet.</td></tr>';
-      return;
-    }
-    tbody.innerHTML = enquiries.map(e => `
-      <tr class="enquiry-row">
-        <td style="font-size:0.8rem;">${new Date(e.createdAt).toLocaleDateString()}</td>
-        <td>${e.name || '—'}</td>
-        <td style="color:var(--muted);">${e.email || '—'}</td>
-        <td>${e.eventDate || '—'}</td>
-        <td style="max-width:250px;color:var(--muted);font-size:0.85rem;">${(e.message || '').substring(0, 80)}${(e.message || '').length > 80 ? '…' : ''}</td>
-        <td>${e.status === 'new' ? '<span class="new-badge">New</span>' : '<span style="color:var(--muted);font-size:0.85rem;">Seen</span>'}</td>
-        <td><button class="btn btn-secondary btn-small" onclick="markSeen('${e._id}')">Mark seen</button></td>
-      </tr>
-    `).join('');
-  }
-
-  async function markSeen(id) {
-    await fetch(`${API}/admin/enquiries/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
-      body: JSON.stringify({ status: 'seen' })
-    });
-    loadEnquiries();
-  }
-
-  // ── REVIEWS ────────────────────────────────────────────────────────────────
-  async function loadReviews() {
-    const r = await fetch(`${API}/admin/reviews`, { headers: { Authorization: `Bearer ${TOKEN}` } });
-    allReviews = await r.json();
-    renderReviewsTable(allReviews);
-  }
-
-  function filterReviews() {
-    const filter = document.getElementById('filter-review-status').value;
-    let filtered = allReviews;
-    if (filter === 'pending')  filtered = allReviews.filter(r => !r.approved);
-    if (filter === 'approved') filtered = allReviews.filter(r =>  r.approved);
-    renderReviewsTable(filtered);
-  }
-
-  function renderStars(n) {
-    return '★'.repeat(n) + '☆'.repeat(5 - n);
-  }
-
-  function renderReviewsTable(reviews) {
-    const tbody = document.getElementById('reviews-table-body');
-    if (reviews.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:2rem;">No reviews found.</td></tr>';
-      return;
-    }
-    tbody.innerHTML = reviews.map(r => `
-      <tr>
-        <td style="font-size:0.8rem;white-space:nowrap;">${new Date(r.createdAt).toLocaleDateString()}</td>
-        <td style="font-weight:600;">${escHtml(r.customerName || '—')}</td>
-        <td><span class="stars-display" title="${r.rating} out of 5">${renderStars(r.rating || 5)}</span></td>
-        <td style="color:var(--muted);font-size:0.85rem;">${escHtml(r.productName || '—')}</td>
-        <td class="review-text-cell">"${escHtml((r.reviewText || '').substring(0, 100))}${(r.reviewText || '').length > 100 ? '…' : ''}"</td>
-        <td>
-          <span class="status-badge ${r.approved ? 'status-approved' : 'status-pending'}">
-            ${r.approved ? 'Approved' : 'Pending'}
-          </span>
-        </td>
-        <td>
-          <div class="review-actions">
-            ${!r.approved ? `<button class="btn btn-success btn-small" onclick="approveReview('${r._id}')">✓ Approve</button>` : ''}
-            <button class="btn btn-danger btn-small" onclick="deleteReview('${r._id}')">✕ Delete</button>
-          </div>
-        </td>
-      </tr>
-    `).join('');
-  }
-
-  async function approveReview(id) {
-    const r = await fetch(`${API}/admin/reviews/${id}/approve`, {
-      method: 'PUT',
-      headers: { Authorization: `Bearer ${TOKEN}` }
-    });
-    if (r.ok) {
-      showToast('Review approved! It is now live on the website.');
-      loadReviews();
-    } else {
-      showToast('Error approving review.');
-    }
-  }
-
-  async function deleteReview(id) {
-    if (!confirm('Delete this review? This cannot be undone.')) return;
-    const r = await fetch(`${API}/admin/reviews/${id}`, {
-      method: 'DELETE',
-      headers: { Authorization: `Bearer ${TOKEN}` }
-    });
-    if (r.ok) {
-      showToast('Review deleted.');
-      loadReviews();
-    } else {
-      showToast('Error deleting review.');
-    }
-  }
-
-  function escHtml(s) {
-    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  }
-
-  // ── TOAST ──────────────────────────────────────────────────────────────────
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
-  }
-
-  // ── INIT ───────────────────────────────────────────────────────────────────
-  showPage('dashboard');
-</script>
-</body>
-</html>
+    </div><figure style="margin:0;display:flex;flex-direction:column;height:100%"><img src="/images/uploads/blush-pearl-serenity-wedding-garland-864.webp" srcset="/images/uploads/blush-pearl-serenity-wedding-garland-640.webp 640w, /images/uploads/blush-pearl-serenity-wedding-garland-864.webp 864w" sizes="(max-width:700px) 92vw, 540px" alt="Blush Pearl Serenity fresh pink rose wedding garland varmala jaimala BloomsbyVisaka handmade Plainfield ships USA" width="864" height="1151" fetchpriority="high" style="width:100%;height:100%;flex:1;object-fit:cover;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35)"><figcaption style="color:#fff;text-align:center;padding:10px;font-family:Poppins,sans-serif">Blush Pearl Serenity</figcaption></figure></div>
+</section><section style="padding:30px 0 22px"><div class="wrap"><h2 style="text-align:center;margin:0 0 18px;font-family:'Cormorant Garamond',Georgia,serif;color:var(--blue)">Shop by category</h2><div class="cats">
+<a href="/wedding-garlands"><img src="/images/uploads/blush-pearl-serenity-wedding-garland-640.webp" alt="Fresh wedding garland varmala jaimala BloomsbyVisaka" loading="lazy" width="640" height="480"><span>Wedding Garlands <b aria-hidden="true">→</b></span></a>
+<a href="/wearable-florals"><img src="/images/uploads/red-rose-white-mum-babys-breath-gajra-pair-bloomsbyvisaka-720.webp" alt="Fresh wearable florals gajra BloomsbyVisaka" loading="lazy" width="720" height="480"><span>Wearable Florals <b aria-hidden="true">→</b></span></a>
+<a href="/temple-pooja-garlands"><img src="/images/uploads/red-rose-petal-gold-wedding-garland-480.webp" alt="Fresh temple and pooja garland BloomsbyVisaka" loading="lazy" width="480" height="480"><span>Temple &amp; Pooja <b aria-hidden="true">→</b></span></a>
+<a href="/tanjore-paintings"><div class="cat-art" aria-hidden="true">Tanjore</div><span>Tanjore <b aria-hidden="true">→</b></span></a>
+<a href="/fragrant-soaps"><img src="/images/uploads/jasmine-soaps-category-480.webp" alt="Handmade jasmine soaps BloomsbyVisaka" loading="lazy" width="480" height="360"><span>Soaps <b aria-hidden="true">→</b></span></a>
+</div><p style="text-align:center"><a href="/catalog">View full catalog — 158 designs</a></p></div></section>
+<section style="padding:14px 0 30px"><div class="wrap"><section aria-label="Featured fresh flower garlands" style="max-width:1100px;margin:auto;padding:0 20px"><h2 style="text-align:center;margin:0 0 10px">Featured Fresh Flower Garlands</h2><p class="price-note">Prices shown as listed — some starting from each, some per pair. Shipping additional.</p><div class="feat"><a href="/products/pink-rose-baby-s-breath-wedding-garland-varmala-jaimala-haar.html" style="text-decoration:none;color:inherit"><img src="/images/uploads/pink-rose-babys-breath-wedding-garland-480.webp" alt="Pink Rose Baby&#x27;s Breath Wedding Garland | Varmala Jaimala Haar — BloomsbyVisaka fresh handmade garland shipped across USA" loading="lazy" onerror="imgFallback(this)" width="480" height="640" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px"><h3>Pink Rose Baby&#x27;s Breath Wedding Garland | Varmala Jaimala Haar</h3><p>Starting from $90 each</p></a><a href="/products/white-mum-pink-carnation-baby-s-breath-wedding-garland-varmala-jaimala-haar.html" style="text-decoration:none;color:inherit"><img src="/images/uploads/white-mum-pink-carnation-babys-breath-wedding-garland-480.webp" alt="White Mum Pink Carnation Baby&#x27;s Breath Wedding Garland | Varmala Jaimala Haar — BloomsbyVisaka fresh handmade garland shipped across USA" loading="lazy" onerror="imgFallback(this)" width="480" height="640" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px"><h3>White Mum Pink Carnation Baby&#x27;s Breath Wedding Garland | Varmala Jaimala Haar</h3><p>Starting from $90 each</p></a><a href="/products/white-purple-mum-wedding-garland.html" style="text-decoration:none;color:inherit"><img src="/images/uploads/white-purple-mum-wedding-garland-480.webp" alt="White Purple Mum Wedding Garland — BloomsbyVisaka fresh handmade garland shipped across USA" loading="lazy" onerror="imgFallback(this)" width="480" height="640" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px"><h3>White Purple Mum Wedding Garland</h3><p>$220 per pair, shipping additional</p></a><a href="/products/pink-magenta-rose-petal-wedding-garland.html" style="text-decoration:none;color:inherit"><img src="/images/uploads/pink-magenta-rose-petal-wedding-garland-480.webp" alt="Pink Magenta Rose Petal Wedding Garland — BloomsbyVisaka fresh handmade garland shipped across USA" loading="lazy" onerror="imgFallback(this)" width="480" height="640" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px"><h3>Pink Magenta Rose Petal Wedding Garland</h3><p>$400 per pair, shipping additional</p></a><a href="/products/coral-rose-petal-babys-breath-wedding-garland.html" style="text-decoration:none;color:inherit"><img src="/images/uploads/coral-rose-petal-babys-breath-wedding-garland-480.webp" alt="Coral Rose Petal Baby&#x27;s Breath Wedding Garland — BloomsbyVisaka fresh handmade garland shipped across USA" loading="lazy" onerror="imgFallback(this)" width="480" height="640" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px"><h3>Coral Rose Petal Baby&#x27;s Breath Wedding Garland</h3><p>$350 per pair, shipping additional</p></a><a href="/products/red-rose-petal-gold-wedding-garland.html" style="text-decoration:none;color:inherit"><img src="/images/uploads/red-rose-petal-gold-wedding-garland-480.webp" alt="Red Rose Petal Gold Wedding Garland — BloomsbyVisaka fresh handmade garland shipped across USA" loading="lazy" onerror="imgFallback(this)" width="480" height="640" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px"><h3>Red Rose Petal Gold Wedding Garland</h3><p>Starting from $150 each</p></a><a href="/products/peach-rose-white-mum-wedding-garland.html" style="text-decoration:none;color:inherit"><img src="/images/uploads/peach-rose-white-mum-wedding-garland-480.webp" alt="Peach Rose White Mum Wedding Garland — BloomsbyVisaka fresh handmade garland shipped across USA" loading="lazy" onerror="imgFallback(this)" width="480" height="640" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px"><h3>Peach Rose White Mum Wedding Garland</h3><p>Starting from $120 each</p></a><a href="/products/blush-rose-baby-breath-wedding-garland.html" style="text-decoration:none;color:inherit"><img src="/images/uploads/blush-rose-baby-breath-wedding-garland-480.webp" alt="Blush Rose Baby Breath Wedding Garland — BloomsbyVisaka fresh handmade garland shipped across USA" loading="lazy" onerror="imgFallback(this)" width="480" height="640" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px"><h3>Blush Rose Baby Breath Wedding Garland</h3><p>Starting from $175 each</p></a></div></section></div></section>
+<section style="padding:14px 0 30px"><div class="wrap"><h2 style="text-align:center;margin:0 0 6px">★★★★★ 5.0 on Etsy (13 reviews)</h2><p class="price-note">6 reviews shown here.</p><div class="tiles"><article class="tile"><p>★★★★★</p><p>Great communication and support through the entire process. Thank you for an amazing garland that made our special day so beautiful.</p><p><strong>Rajbir</strong> · Dec 16, 2026 · Etsy review</p></article><article class="tile"><p>★★★★★</p><p>I'm a florist and needed these for an Indian wedding — they were stunning and much more authentic looking than what I could have made. Thank you!</p><p><strong>Mary</strong> · Nov 12, 2024 · Etsy review</p></article><article class="tile"><p>★★★★★</p><p>PERFECTION! These garlands were absolutely stunning!!!! Do not hesitate to order from this vendor.</p><p><strong>Etsy buyer</strong> · Aug 14, 2024 · Etsy review</p></article><article class="tile"><p>★★★★★</p><p>Excellent garlands. I am extremely happy with the garlands. They looked grand and Majestic. Visaka was very prompt in her response and worked with all our requests.</p><p><strong>Amy</strong> · May 10, 2024 · Etsy review</p></article><article class="tile"><p>★★★★★</p><p>The garlands arrived fresh and well packaged. They were personalized as I had requested. I am VERY pleased with both the customer service and the product. I would recommend this provider without reservations!</p><p><strong>ashok</strong> · May 25, 2022 · Etsy review</p></article><article class="tile"><p>★★★★★</p><p>The garlands were gorgeous! They were assembled with such care and such beautiful large flowers. Thank you! Thank you!</p><p><strong>Lubna</strong> · May 9, 2022 · Etsy review</p></article></div><p style="text-align:center"><a href="/reviews.html">All reviews</a> · <a class="btn solid" href="/submit-review.html">Submit a review</a></p></div></section>
+</main><footer><div class="wrap"><div class="cols"><div class="col" style="max-width:34ch"><a class="logo" href="/"><span class="b1">bloomsby</span><span class="b2">Visaka</span></a><p style="margin-top:.8rem">Journey started in Newark, CA in 2017; handmade to order in Plainfield, IL from 2026, shipped overnight across the USA. Enquiry first.</p><div class="socials"><a href="https://www.instagram.com/bloomsbyvisaka" target="_blank" rel="noopener" aria-label="Instagram"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset=".85" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4.5" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.6" cy="7.4" r="1.2" fill="#fff"/></svg>Instagram</a><a href="https://www.tiktok.com/@bloomsbyvisaka" target="_blank" rel="noopener" aria-label="TikTok"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="6" fill="#fff"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.6 5.8A5.5 5.5 0 0 1 5.5 15c0-3.2 2.7-5.7 6-5.4v3.1c-1.5-.3-2.9.7-2.9 2.2 0 1.3 1 2.3 2.3 2.3 1.5 0 2.6-1.1 2.6-3V3h3.1z" fill="#25F4EE" transform="translate(-.7,.7)"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.6 5.8A5.5 5.5 0 0 1 5.5 15c0-3.2 2.7-5.7 6-5.4v3.1c-1.5-.3-2.9.7-2.9 2.2 0 1.3 1 2.3 2.3 2.3 1.5 0 2.6-1.1 2.6-3V3h3.1z" fill="#FE2C55" transform="translate(.7,-.7)"/><path d="M16.6 3c.4 2 1.8 3.6 3.9 3.9v3c-1.5 0-2.9-.5-3.9-1.3v6.6c0 3.4-2.4 5.8-5.6 5.8A5.5 5.5 0 0 1 5.5 15c0-3.2 2.7-5.7 6-5.4v3.1c-1.5-.3-2.9.7-2.9 2.2 0 1.3 1 2.3 2.3 2.3 1.5 0 2.6-1.1 2.6-3V3h3.1z" fill="#000"/></svg>TikTok</a><a href="https://www.facebook.com/bloomsbyvisaka" target="_blank" rel="noopener" aria-label="Facebook"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M15.5 21v-6.2h2.1l.3-2.4h-2.4V10.8c0-.7.2-1.2 1.2-1.2h1.3V7.5c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.7H10.7v2.4h2.2V21h2.6z" fill="#fff"/></svg>Facebook</a><a href="https://www.youtube.com/@bloomsbyvisaka" target="_blank" rel="noopener" aria-label="YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="4" width="22" height="16" rx="4.5" fill="#FF0000"/><path d="m10 8.8 5.2 3.2L10 15.2z" fill="#fff"/></svg>YouTube</a><a href="https://wa.me/19196028947" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z" fill="#fff" transform="translate(2.4 2.4) scale(.8)"/></svg>WhatsApp</a></div></div><div class="col contact"><h4>Contact</h4><a href="tel:+19196028947"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="6" fill="#fff"/><path d="M7.2 4.5h2.7l1.3 3.8-1.7 1.6a11.5 11.5 0 0 0 4.6 4.6l1.6-1.7 3.8 1.3v2.7c0 .6-.5 1.2-1.1 1.2C11.6 17.6 6.4 12.4 6 5.6c0-.6.5-1.1 1.2-1.1z" fill="#1B3A8F"/></svg>(919) 602-8947</a><a href="sms:+19196028947"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="6" fill="#fff"/><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8l-5 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="#34B7F1"/><circle cx="8.2" cy="10.5" r="1.2" fill="#fff"/><circle cx="12" cy="10.5" r="1.2" fill="#fff"/><circle cx="15.8" cy="10.5" r="1.2" fill="#fff"/></svg>Text</a><a href="https://wa.me/19196028947" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z" fill="#fff" transform="translate(2.4 2.4) scale(.8)"/></svg>WhatsApp</a><a href="mailto:soundaryas@bloomsbyvisaka.com"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="1" width="22" height="22" rx="6" fill="#fff"/><rect x="4" y="6.5" width="16" height="11" rx="1.5" fill="#C8202E"/><path d="m4.8 7.2 7.2 5.4 7.2-5.4" fill="none" stroke="#fff" stroke-width="1.8"/></svg>soundaryas@bloomsbyvisaka.com</a><p>Made in USA · Ships nationwide</p></div><div class="col"><h4>Explore</h4><a href="/catalog">Catalog</a><a href="/reviews.html">Reviews</a><a href="/submit-review.html">Submit a review</a><a href="/about.html">About</a><a href="/enquiry.html">Send an enquiry</a><a href="/faq.html">FAQ</a><a href="/return-policy">Return Policy</a><a href="/shipping-policy">Shipping Policy</a><a href="https://shop.bloomsbyvisaka.com">Shop online</a></div></div><div class="legal">© <span id="yr">2027</span> Soundaryas LLC. All rights reserved.</div></div></footer><div style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:8px"><a href="sms:+19196028947" style="background:#13286A;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font:600 14px Poppins,sans-serif">Text</a><a href="https://wa.me/19196028947" style="background:#25D366;color:#fff;padding:10px 14px;border-radius:999px;text-decoration:none;font:600 14px Poppins,sans-serif">WhatsApp</a></div></body></html>
