@@ -3,6 +3,10 @@
 // image-CDN bypass + visible fallback, 15-day website preorder lead in
 // schema/copy, differentiated category pages, styled 404, Our Mission
 // excluded from listings, duplicate slugs logged instead of silent.
+// v33-fix (2027-01-01): product photos come from Admin/Mongo only —
+// no static catalog image folder/map. Cards/product pages request a
+// Netlify Image CDN WebP transform of the Admin photo and fall back
+// to the raw Admin photo, then a visible placeholder, on error.
 const { MongoClient, ObjectId } = require('mongodb');
 
 const SITE = 'https://bloomsbyvisaka.com';
@@ -10,13 +14,26 @@ const SHOP = 'https://shop.bloomsbyvisaka.com';
 const PHONE = '919-602-8947';
 let client = null;
 
+// Fail fast on a stale/dead Mongo connection instead of hanging the
+// page or photo request until the platform timeout (30s 504s seen in
+// census 2027-01-01): ping with a 2s cap, short server-selection and
+// socket timeouts, then reconnect once.
+const MONGO_OPTS = { serverSelectionTimeoutMS: 5000, connectTimeoutMS: 5000,
+  socketTimeoutMS: 8000, maxPoolSize: 10 };
 async function getDb() {
   if (client) {
-    try { await client.db('admin').command({ ping: 1 }); }
-    catch (e) { client = null; }
+    try {
+      await Promise.race([
+        client.db('admin').command({ ping: 1 }),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('ping timeout')), 2000))
+      ]);
+    } catch (e) {
+      try { await client.close(); } catch (_) { /* already gone */ }
+      client = null;
+    }
   }
   if (!client) {
-    const c = new MongoClient(process.env.MONGODB_URI);
+    const c = new MongoClient(process.env.MONGODB_URI, MONGO_OPTS);
     await c.connect();
     client = c;
   }
@@ -90,23 +107,34 @@ function shippingRateFor(p) {
   return null;
 }
 
-// Local image overrides: corrected photos that replace DB images carrying
-// the old Visaka Divines label (audit 2027-01-01). Design exact, subtle
-// BloomsbyVisaka cursive watermark inside flowers.
+// Local image override: ONE corrected photo that replaces a DB image
+// carrying the old Visaka Divines label (audit 2027-01-01). The file is
+// already committed under images/uploads/. Every other product photo
+// comes from Admin/Mongo — do not add a static catalog image map here;
+// new/changed Admin photos must show without a code deploy.
 const IMG_OVERRIDES = {
   'red-rose-white-mum-baby-breath-gajra-pair': '/images/uploads/red-rose-white-mum-babys-breath-gajra-pair-bloomsbyvisaka-720.webp'
 };
+// Raw Admin/Mongo photo URL for a product. Admin stores the photo in
+// img, image or imageUrl as a data: URI, an image-function URL
+// (/.netlify/functions/image/<id> or /image/<id>), a site path, or an
+// external URL. data: photos are served by /product-image/<slug> so
+// the base64 never ships inside HTML/JSON.
 const imgSrc = (p, slug) => {
   if (IMG_OVERRIDES[slug]) return IMG_OVERRIDES[slug];
-  const img = p.img || p.image || p.imageUrl || '';
-  if (img.startsWith('data:') || (p.hasImg && !img)) return `/product-image/${slug}`;
-  return img && !/^(https?:|\/)/.test(img) ? '/' + img : img;
+  const fields = [p.img, p.image, p.imageUrl].filter(v => typeof v === 'string' && v.trim());
+  const url = fields.find(v => !v.startsWith('data:'));
+  if (url) return /^(https?:|\/)/.test(url) ? url : '/' + url;
+  if (fields.length || p.hasImg) return `/product-image/${slug}`;
+  return '';
 };
-// v31: cards/product use Image-CDN WebP derivatives (480/900) instead of
-// original-size Mongo photos. imgTag falls back to the raw src on error,
-// then a visible placeholder — never a silent blank.
+// Cards (480) and product pages (900) use a Netlify Image CDN WebP
+// transform of the Admin/Mongo photo instead of the original-size
+// photo. Already-optimized static files under /images/uploads/ (hero,
+// featured, corrected Gajra) are served as-is. imgTag falls back to
+// the raw Admin photo on error, then a visible placeholder.
 const thumb = (src, w = 480) => {
-  if (!src || src.startsWith('data:') || src.startsWith('/.netlify/images')) return src;
+  if (!src || src.startsWith('data:') || src.startsWith('/.netlify/images') || src.startsWith('/images/uploads/')) return src;
   return `/.netlify/images?url=${encodeURIComponent(src)}&w=${w}&q=70&fm=webp`;
 };
 // On error: fall back to the raw (untransformed) src once; if that also
@@ -120,6 +148,11 @@ function imgTag(src, w, attrs) {
   // itself is backslash-escaped above, so this cannot break out).
   return `<img src="${esc(shown)}" onerror="${esc(fallback).replace(/&#39;/g, "'")}" ${attrs}>`;
 }
+
+// Visible placeholder when Admin has no photo for a design yet —
+// never a silent blank card.
+const imgPlaceholder = (name) =>
+  `<div class="img-missing" style="aspect-ratio:3/4" role="img" aria-label="${esc(name)} — photo coming soon">Photo coming soon<br>please enquire</div>`;
 
 const KEYWORDS = [
   ['rose petal', /rose petal/i], ['carnation', /carnation/i], ['mum', /\bmum/i],
@@ -268,7 +301,7 @@ ${GA}</head>
 <body>
 ${BRAND_HEADER}
 <main>
-${src ? `<div>${imgTag(src, 900, `width="900" height="1200" style="aspect-ratio:3/4" fetchpriority="high" decoding="async" alt="${esc(altFor(p))}"`)}</div>` : ''}
+${src ? `<div>${imgTag(src, 900, `width="900" height="1200" style="aspect-ratio:3/4" fetchpriority="high" decoding="async" alt="${esc(altFor(p))}"`)}</div>` : `<div>${imgPlaceholder(name)}</div>`}
 <div>
 <a href="/catalog">All products</a>
 <h1>${esc(name)}</h1>
@@ -280,7 +313,7 @@ ${policyCopy(p)}
 <a class="btn" href="/?product=${esc(encodeURIComponent(rawName(p)))}#enquiry">Enquire</a>
 </div>
 </main>
-${related.items.length ? `<section class="related"><h2>${esc(related.heading)}</h2><div class="rgrid">${related.items.map(r=>{const rs=slugOf(r),ri=imgSrc(r,rs);return `<a class="rcard" href="/products/${rs}.html">${ri?imgTag(ri, 480, `width="480" height="640" alt="${esc(altFor(r))}" loading="lazy"`):''}<div><span>${esc(normCat(r))}</span><h3>${esc(displayName(r))}</h3><p class="price">${esc(displayPrice(r))}</p></div></a>`;}).join('')}</div></section>` : ''}
+${related.items.length ? `<section class="related"><h2>${esc(related.heading)}</h2><div class="rgrid">${related.items.map(r=>{const rs=slugOf(r),ri=imgSrc(r,rs);return `<a class="rcard" href="/products/${rs}.html">${ri?imgTag(ri, 480, `width="480" height="640" alt="${esc(altFor(r))}" loading="lazy"`):imgPlaceholder(displayName(r))}<div><span>${esc(normCat(r))}</span><h3>${esc(displayName(r))}</h3><p class="price">${esc(displayPrice(r))}</p></div></a>`;}).join('')}</div></section>` : ''}
 <footer><a href="/catalog">Catalog</a><a href="${SHOP}">Shop Online</a><a href="/shipping-policy.html">Shipping Policy</a><a href="/return-policy.html">Return Policy</a><span>Enquiry first: call or text ${PHONE}</span></footer>
 ${FLOATING}</body>
 </html>`;
@@ -288,7 +321,7 @@ ${FLOATING}</body>
 
 function card(x) {
   const ri = imgSrc(x, slugOf(x));
-  return `<a class="card" href="/products/${slugOf(x)}.html">${ri ? imgTag(ri, 480, `width="480" height="640" alt="${esc(altFor(x))}" loading="lazy"`) : ''}<h2>${esc(displayName(x))}</h2><p class="price">${esc(displayPrice(x))}</p></a>`;
+  return `<a class="card" href="/products/${slugOf(x)}.html">${ri ? imgTag(ri, 480, `width="480" height="640" alt="${esc(altFor(x))}" loading="lazy"`) : imgPlaceholder(displayName(x))}<h2>${esc(displayName(x))}</h2><p class="price">${esc(displayPrice(x))}</p></a>`;
 }
 
 function listingPage({ title, metaDesc, canonical, intro, items, sections }) {
@@ -403,8 +436,16 @@ exports.handler = async (event) => {
       { $sort: { sortOrder: 1, createdAt: -1 } },
       { $project: { name:1, title:1, slug:1, updatedAt:1, createdAt:1, category:1, wearableType:1,
           flowers:1, material:1, metaKeywords:1, seoKeywords:1, price:1,
-          image: { $cond: [{ $regexMatch: { input: { $ifNull: ['$img',''] }, regex: '^data:' } }, '', '$img'] },
-          hasImg: { $cond: [{ $gt: [{ $strLenCP: { $ifNull: ['$img',''] } }, 0] }, true, false] } } }
+          // Admin photo may live in img, image or imageUrl. Strip data:
+          // values here (imgSrc routes those to /product-image/<slug>);
+          // URL/path values pass through for the CDN transform.
+          img: { $cond: [{ $regexMatch: { input: { $ifNull: ['$img',''] }, regex: '^data:' } }, '', { $ifNull: ['$img',''] }] },
+          image: { $cond: [{ $regexMatch: { input: { $ifNull: ['$image',''] }, regex: '^data:' } }, '', { $ifNull: ['$image',''] }] },
+          imageUrl: { $cond: [{ $regexMatch: { input: { $ifNull: ['$imageUrl',''] }, regex: '^data:' } }, '', { $ifNull: ['$imageUrl',''] }] },
+          hasImg: { $cond: [{ $gt: [{ $add: [
+            { $strLenCP: { $ifNull: ['$img',''] } },
+            { $strLenCP: { $ifNull: ['$image',''] } },
+            { $strLenCP: { $ifNull: ['$imageUrl',''] } } ] }, 0] }, true, false] } } }
     ]).toArray();
 
     // Duplicate slugs: the first product wins routing/catalog/sitemap and
@@ -474,9 +515,33 @@ exports.handler = async (event) => {
     const p = await products.findOne({ _id: new ObjectId(hit._id) });
 
     if (/product-image|\/image\//.test(event.path)) {
-      const m = /^data:([^;]+);base64,(.+)$/s.exec(p.img || p.image || p.imageUrl || '');
+      const fields = [p.img, p.image, p.imageUrl].filter(v => typeof v === 'string' && v.trim());
+      const dataUri = fields.find(v => v.startsWith('data:'));
+      if (!dataUri) {
+        // Photo stored as a URL/path in Admin: send the browser (and
+        // the Image CDN) straight to it instead of 404ing.
+        const url = fields[0];
+        if (url) return reply(302, 'text/plain', '', {}, { Location: /^(https?:|\/)/.test(url) ? url : '/' + url });
+        return reply(404, 'text/plain', 'No image');
+      }
+      const m = /^data:([^;]+);base64,(.+)$/s.exec(dataUri);
       if (!m) return reply(404, 'text/plain', 'No image');
-      return reply(200, m[1], m[2], { isBase64Encoded: true }, { 'X-Content-Type-Options': 'nosniff' });
+      // Cache the Admin photo at browser + Netlify CDN so repeat views
+      // and CDN transforms do not re-pull the original from Mongo.
+      // One day fresh, stale-while-revalidate after that: an Admin
+      // photo change for the same slug appears within a day.
+      const crypto = require('crypto');
+      const etag = '"' + crypto.createHash('sha1')
+        .update(m[2].slice(0, 4096) + m[2].length).digest('hex') + '"';
+      const imgHeaders = {
+        'X-Content-Type-Options': 'nosniff', ETag: etag,
+        'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800',
+        'Netlify-CDN-Cache-Control': 'public, durable, s-maxage=86400, stale-while-revalidate=604800'
+      };
+      const inm = event.headers['if-none-match'] || event.headers['If-None-Match'];
+      if (inm === etag) return { statusCode: 304, headers: imgHeaders, body: '' };
+      return { statusCode: 200, headers: { 'Content-Type': m[1], ...imgHeaders },
+        body: m[2], isBase64Encoded: true };
     }
     return reply(200, 'text/html; charset=utf-8', page(p, slug, relatedFor(p, visible)), {}, dupHeaders);
   } catch (err) {
@@ -489,6 +554,9 @@ exports.page = page;
 exports.relatedFor = relatedFor;
 exports.slugOf = slugOf;
 exports.thumb = thumb;
+exports.imgSrc = imgSrc;
+exports.imgTag = imgTag;
+exports.IMG_OVERRIDES = IMG_OVERRIDES;
 exports.cleanText = cleanText;
 exports.cleanDesc = cleanDesc;
 exports.displayPrice = displayPrice;
