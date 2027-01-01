@@ -130,3 +130,8 @@
   to = "/.netlify/functions/product/tanjore-paintings"
   status = 200
   force = true
+
+[[headers]]
+  for = "/images/uploads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
