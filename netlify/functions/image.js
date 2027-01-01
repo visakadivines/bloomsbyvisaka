@@ -8,30 +8,20 @@ const crypto = require('crypto');
 const MONGO_URI = process.env.MONGODB_URI;
 const DB_NAME = process.env.MONGODB_DB || 'bloomsbyvisaka';
 let cachedClient = null;
-// Fail fast on a stale/dead Mongo connection instead of hanging the
-// photo request until the platform timeout (30s 504s in census
-// 2027-01-01): ping with a 2s cap, short timeouts, reconnect once.
-const MONGO_OPTS = { serverSelectionTimeoutMS: 5000, connectTimeoutMS: 5000,
-  socketTimeoutMS: 8000, maxPoolSize: 10 };
+// Many photo requests run at once and each photo can be large, so give
+// MongoDB time to respond. Short limits here caused 500s (2027-01-01 logs).
+// One connection per function instance keeps the Atlas connection count low.
+const MONGO_OPTS = { serverSelectionTimeoutMS: 20000, connectTimeoutMS: 20000,
+  socketTimeoutMS: 45000, maxPoolSize: 1 };
 async function getDb(forceNew = false) {
   if (forceNew && cachedClient) {
     try { await cachedClient.close(); } catch (e) { /* already gone */ }
     cachedClient = null;
   }
-  if (cachedClient) {
-    try {
-      await Promise.race([
-        cachedClient.db('admin').command({ ping: 1 }),
-        new Promise((_, reject) => setTimeout(() => reject(new Error('ping timeout')), 2000))
-      ]);
-    } catch (e) {
-      try { await cachedClient.close(); } catch (_) { /* already gone */ }
-      cachedClient = null;
-    }
-  }
   if (!cachedClient) {
-    cachedClient = new MongoClient(MONGO_URI, MONGO_OPTS);
-    await cachedClient.connect();
+    const client = new MongoClient(MONGO_URI, MONGO_OPTS);
+    await client.connect();
+    cachedClient = client;
   }
   return cachedClient.db(DB_NAME);
 }
