@@ -135,3 +135,34 @@
   for = "/images/uploads/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[redirects]]
+  from = "/enquiry"
+  to = "/enquiry.html"
+  status = 200
+[[redirects]]
+  from = "/reviews"
+  to = "/reviews.html"
+  status = 200
+[[redirects]]
+  from = "/submit-review"
+  to = "/submit-review.html"
+  status = 200
+[[redirects]]
+  from = "/faq"
+  to = "/faq.html"
+  status = 200
+[[redirects]]
+  from = "/about"
+  to = "/about.html"
+  status = 200
+[[redirects]]
+  from = "/policies/shipping-policy"
+  to = "/shipping-policy"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/policies/return-policy"
+  to = "/return-policy"
+  status = 301
+  force = true
