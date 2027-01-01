@@ -39,12 +39,15 @@ exports.handler = async (event) => {
       return { statusCode: 404, body: 'Image not found' };
     }
 
-    // Return the image as binary
+    // Return the image as binary. Browsers now load these directly (the
+    // Image CDN bypass in product.js), so keep the long cache and stop
+    // content sniffing; fall back if an old record has no mime type.
     return {
       statusCode: 200,
       headers: {
-        'Content-Type': image.mimeType,
-        'Cache-Control': 'public, max-age=31536000', // Cache for 1 year
+        'Content-Type': image.mimeType || 'application/octet-stream',
+        'Cache-Control': 'public, max-age=31536000, immutable', // Cache for 1 year
+        'X-Content-Type-Options': 'nosniff',
         'Access-Control-Allow-Origin': '*'
       },
       body: image.data,

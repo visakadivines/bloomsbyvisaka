@@ -29,6 +29,25 @@ function corsHeaders() {
   };
 }
 
+// Must match slugOf() in index.html / product.js
+const slugify = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const slugOf = p => slugify(p.slug || p.name || p.title) || String(p._id);
+// Strip base64 image data from a public product: point the homepage at the
+// image route instead of shipping the whole photo inside the JSON payload.
+function publicProduct(p) {
+  const slug = slugOf(p);
+  const out = { ...p };
+  let hasBase64 = false;
+  for (const field of ['img', 'image', 'imageUrl']) {
+    if (typeof out[field] === 'string' && out[field].startsWith('data:')) {
+      hasBase64 = true;
+      delete out[field];
+    }
+  }
+  if (hasBase64 && !out.img && !out.image && !out.imageUrl) out.img = `/product-image/${slug}`;
+  return out;
+}
+
 function unauthorized() {
   return { statusCode: 401, headers: corsHeaders(), body: JSON.stringify({ error: 'Unauthorized' }) };
 }
@@ -52,12 +71,26 @@ exports.handler = async (event) => {
 
     // ─── PUBLIC ROUTES ───────────────────────────────────────────────────────
 
-    // PUBLIC: Get published products
+    // PUBLIC: Get published products. Project only the fields the homepage
+    // uses (normalizeProduct in index.html) and never send base64 image
+    // data in the list payload — photos load from /product-image/<slug>.
+    // Admin routes below still return full documents.
     if (path === '/products' && method === 'GET') {
       const status = event.queryStringParameters?.status;
       const query = status ? { status } : { status: 'published' };
-      const products = await db.collection('products').find(query).sort({ sortOrder: 1, createdAt: -1 }).toArray();
-      return { statusCode: 200, headers: corsHeaders(), body: JSON.stringify(products) };
+      const products = await db.collection('products').find(query)
+        .sort({ sortOrder: 1, createdAt: -1 })
+        .project({ name: 1, title: 1, slug: 1, category: 1, wearableType: 1, type: 1,
+          flowers: 1, material: 1, desc: 1, description: 1, price: 1,
+          img: 1, image: 1, imageUrl: 1 })
+        .toArray();
+      // Our Mission is not a product; the homepage already filters it, and
+      // it stays out of the enquiry/review selects this way too.
+      const visible = products
+        .filter(p => slugOf(p) !== 'our-mission' &&
+          String(p.name || p.title || '').trim().toLowerCase() !== 'our mission')
+        .map(publicProduct);
+      return { statusCode: 200, headers: corsHeaders(), body: JSON.stringify(visible) };
     }
 
     // PUBLIC: Submit enquiry
