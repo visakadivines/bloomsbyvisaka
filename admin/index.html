@@ -809,9 +809,30 @@
   }
 
   // ── IMAGE UPLOAD ───────────────────────────────────────────────────────────
+  // Shrink photos in the browser before saving: longest side 1200px, JPEG.
+  // Keeps the original if it is already smaller or cannot be processed.
+  async function shrinkImage(file) {
+    try {
+      const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      const scale = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bmp.width * scale);
+      canvas.height = Math.round(bmp.height * scale);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; // transparent areas become white in JPEG
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.82));
+      return blob && blob.size < file.size ? blob : file;
+    } catch (e) {
+      return file;
+    }
+  }
+
   async function handleImageUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
+    const photo = await shrinkImage(file);
     const reader = new FileReader();
     reader.onload = async (e) => {
       const base64 = e.target.result.split(',')[1];
@@ -819,7 +840,7 @@
       const r = await fetch('/.netlify/functions/upload', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${TOKEN}` },
-        body: JSON.stringify({ imageData: base64, fileName: file.name, mimeType: file.type })
+        body: JSON.stringify({ imageData: base64, fileName: file.name, mimeType: photo.type })
       });
       if (r.ok) {
         const result = await r.json();
@@ -833,7 +854,7 @@
         showToast('Image upload failed');
       }
     };
-    reader.readAsDataURL(file);
+    reader.readAsDataURL(photo);
   }
 
   // ── ENQUIRIES ──────────────────────────────────────────────────────────────
